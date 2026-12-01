@@ -18,8 +18,9 @@
     background-size: cover;
   }
 
-  // Wider than the 1920 design: keep the Figma proportion (1920×829) so the image crop and the artwork scale together
-  @media (min-width: 1920px) {
+  // Desktop: always keep the Figma proportion (1920×829). The image crop and every artwork piece are in % of the hero,
+  // so the whole KV scales as one poster — the prism stays behind the shaded "E" and is never cut top/bottom.
+  @media (min-width: 1025px) {
     height: auto;
     aspect-ratio: 1920 / 829;
   }
@@ -131,9 +132,9 @@
     line-height: 1;
     white-space: nowrap;
 
-    // grows with the hero above 1920 (16px at 1920)
-    @media (min-width: 1920px) {
-      font-size: calc(100vw * 16 / 1920);
+    // scales with the hero on desktop (16px at 1920)
+    @media (min-width: 1025px) {
+      font-size: max(11px, calc(100vw * 16 / 1920));
     }
   }
 }
