@@ -297,6 +297,7 @@
 
     & h2 {
       max-width: 680px;
+      text-wrap: wrap; // Figma breaks after "elevate your" — no balanced lines here
     }
   }
 }
@@ -328,17 +329,44 @@
     }
   }
 
+  // Figma: [App Store][Google Play] [QR][QR] on one row (badges top-aligned with the QR boxes)
   &__apps {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: start;
+    align-items: start;
     gap: 12px;
     margin-top: 6px;
+
+    @include view(md-max) {
+      grid-template-columns: repeat(2, auto);
+    }
   }
 
   &__app {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+    display: contents;
+
+    & > a,
+    & .registration-home__qr {
+      grid-row: 1;
+    }
+
+    &:nth-child(1) > a {
+      grid-column: 1;
+    }
+
+    &:nth-child(2) > a {
+      grid-column: 2;
+    }
+
+    &:nth-child(1) .registration-home__qr {
+      grid-column: 3;
+      margin-left: cross-media(0px, $box, 40px);
+    }
+
+    &:nth-child(2) .registration-home__qr {
+      grid-column: 4;
+    }
 
     & > a img {
       display: block;

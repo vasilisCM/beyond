@@ -2276,6 +2276,7 @@ h2,
 }
 .cta-home__panel h2 {
   max-width: 680px;
+  text-wrap: wrap;
 }
 
 .registration-home {
@@ -2303,15 +2304,36 @@ h2,
   margin-top: 6px;
 }
 .registration-home__apps {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: start;
+  align-items: start;
   gap: 12px;
   margin-top: 6px;
 }
+@media only screen and (max-width: 1024px) {
+  .registration-home__apps {
+    grid-template-columns: repeat(2, auto);
+  }
+}
 .registration-home__app {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  display: contents;
+}
+.registration-home__app > a, .registration-home__app .registration-home__qr {
+  grid-row: 1;
+}
+.registration-home__app:nth-child(1) > a {
+  grid-column: 1;
+}
+.registration-home__app:nth-child(2) > a {
+  grid-column: 2;
+}
+.registration-home__app:nth-child(1) .registration-home__qr {
+  grid-column: 3;
+  margin-left: clamp(0px, 3.3898305085vw, 40px);
+}
+.registration-home__app:nth-child(2) .registration-home__qr {
+  grid-column: 4;
 }
 .registration-home__app > a img {
   display: block;
