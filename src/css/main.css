@@ -1932,17 +1932,23 @@ h2,
 }
 
 .glow-ring {
-  width: clamp(380px, 64.8305084746vw, 765px);
-  aspect-ratio: 765/696;
+  width: clamp(480px, 82.4576271186vw, 973px);
+  aspect-ratio: 973/904;
   border-radius: 0;
   background: url("../../assets/img/glow-ring.svg") center/contain no-repeat;
-  opacity: 0.5;
 }
 .glow-ring.glow--left {
   transform: translate(-30%, -50%);
 }
 .glow-ring.glow--right {
-  transform: translate(35%, 10%);
+  transform: translate(21.5%, 10%);
+}
+
+.card,
+.tile,
+.benefits-solution-providers__item {
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
 }
 
 .btn-row--start {

@@ -251,19 +251,27 @@ h2,
 }
 
 .glow-ring {
-  width: cross-media(380px, $box, 765px);
-  aspect-ratio: 765 / 696;
+  // Figma "Group 14" exported whole (blurred shapes + blur margin), so it never ends in a hard edge
+  width: cross-media(480px, $box, 973px);
+  aspect-ratio: 973 / 904;
   border-radius: 0;
   background: url("../../assets/img/glow-ring.svg") center / contain no-repeat;
-  opacity: 0.5;
 
   &.glow--left {
     transform: translate(-30%, -50%);
   }
 
   &.glow--right {
-    transform: translate(35%, 10%);
+    transform: translate(21.5%, 10%); // Figma: ring starts at x≈1260 of 1920, partly behind the right column of boxes
   }
+}
+
+// Glass boxes: translucent fill (per box) + blur of the glows behind them (Figma boxes sit over the glow rings)
+.card,
+.tile,
+.benefits-solution-providers__item {
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
 }
 
 .btn-row--start {
