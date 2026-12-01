@@ -89,7 +89,7 @@
   &__logos {
     position: absolute;
     right: 4.3%;
-    bottom: 1.6%;
+    bottom: 7.9%; // bottom edge in line with the "1–3 APRIL 2027" text of the date artwork
     width: 23%;
 
     @include view(md-max) {
