@@ -72,18 +72,19 @@ $social_icons = array('facebook' => 'ic-fb', 'instagram' => 'ic-ig', 'linkedin' 
       </div>
     </div>
 
-    <!-- Main Menu -->
-    <nav class="main-menu main-menu--closed accent-bg">
-      <?php
-      wp_nav_menu(
-        array(
-          'menu' => "main",
-          'container' => '',
-          'theme_location' => "main",
-          'items_wrap' => '<ul id="" class="main-menu__list" data-lenis-prevent>%3$s</ul>'
-        )
-      );
-      ?>
-      <div class="main-menu__event primary-bg accent text-center uppercase bold button"><?php echo $event_text; ?></div>
-    </nav>
   </header>
+
+  <!-- Main Menu -->
+  <nav class="main-menu main-menu--closed accent-bg">
+    <?php
+    wp_nav_menu(
+      array(
+        'menu' => "main",
+        'container' => '',
+        'theme_location' => "main",
+        'items_wrap' => '<ul id="" class="main-menu__list" data-lenis-prevent>%3$s</ul>'
+      )
+    );
+    ?>
+    <div class="main-menu__event primary-bg accent text-center uppercase bold button"><?php echo $event_text; ?></div>
+  </nav>

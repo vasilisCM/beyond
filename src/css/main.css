@@ -809,20 +809,20 @@ h4 {
   text-decoration: none;
   list-style-type: none;
 }
-.header:has(.hamburger--pressed) {
+body:has(.hamburger--pressed) .header {
   background-color: transparent;
   color: #0f0d3a;
 }
-.header:has(.hamburger--pressed) .header__logo-container img {
+body:has(.hamburger--pressed) .header .header__logo-container img {
   filter: brightness(0);
 }
-.header:has(.hamburger--pressed) .header__social a {
+body:has(.hamburger--pressed) .header .header__social a {
   color: #0f0d3a;
 }
 
 .main-menu {
   position: fixed;
-  z-index: 1;
+  z-index: 99;
   inset: 0;
   display: flex;
   flex-direction: column;
