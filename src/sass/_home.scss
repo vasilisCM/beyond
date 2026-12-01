@@ -7,10 +7,16 @@
   margin-top: cross-media(72px, $box, 121px);
   height: cross-media(560px, $box, 829px);
   background-color: $primary;
-  background-position: center;
-  background-size: cover;
+  // Figma crop of the KV image (desktop): image is 216.37% of the hero width, prism centred under the title
+  background-position: 32.77% 59.13%;
+  background-size: 216.37% auto;
   background-repeat: no-repeat;
   overflow: hidden;
+
+  @include view(md-max) {
+    background-position: center;
+    background-size: cover;
+  }
 
   @include view(xxl) {
     margin-top: cross-media(121px, 3840px, calc(121px * $xxl-scale));

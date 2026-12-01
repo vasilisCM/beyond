@@ -2009,10 +2009,16 @@ h2,
   margin-top: clamp(72px, 10.2542372881vw, 121px);
   height: clamp(560px, 70.2542372881vw, 829px);
   background-color: #010061;
-  background-position: center;
-  background-size: cover;
+  background-position: 32.77% 59.13%;
+  background-size: 216.37% auto;
   background-repeat: no-repeat;
   overflow: hidden;
+}
+@media only screen and (max-width: 1024px) {
+  .hero-home {
+    background-position: center;
+    background-size: cover;
+  }
 }
 @media only screen and (min-width: 1921px) {
   .hero-home {
