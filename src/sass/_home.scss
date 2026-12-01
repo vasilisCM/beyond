@@ -32,19 +32,17 @@
   // Title art box = CONVERT (907×120) + "intelligence into Business" below it (total 907×260)
   &__title {
     position: absolute;
-    left: 50%;
+    left: 24.03%; // Figma x=461.5 of 1920 (not centred) — keeps the shaded part of the "E" just left of the prism edge
     top: 34.6%;
     width: 47.25%;
     aspect-ratio: 907 / 260;
     margin: 0;
-    transform: translateX(-50%);
 
     @include view(md-max) {
       left: $padding-inline-mob;
       top: 96px;
       width: calc(100% - #{$padding-inline-mob * 2});
       max-width: 520px;
-      transform: none;
     }
 
     & img {
