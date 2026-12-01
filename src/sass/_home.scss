@@ -26,7 +26,6 @@
 
   @include view(xxl) {
     margin-top: cross-media(121px, 3840px, calc(121px * $xxl-scale));
-    height: cross-media(829px, 3840px, calc(829px * $xxl-scale));
   }
 
   // Title art box = CONVERT (907×120) + "intelligence into Business" below it (total 907×260)

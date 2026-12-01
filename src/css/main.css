@@ -2029,7 +2029,6 @@ h2,
 @media only screen and (min-width: 1921px) {
   .hero-home {
     margin-top: clamp(121px, 4.0963541667vw, 157.3px);
-    height: clamp(829px, 28.0651041667vw, 1077.7px);
   }
 }
 .hero-home__title {
