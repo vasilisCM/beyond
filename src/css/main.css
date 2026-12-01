@@ -263,6 +263,7 @@ p,
 
 .body {
   overflow-x: hidden;
+  overflow-x: clip;
   background-color: #010061;
   color: #fff;
   font-family: "Manrope", sans-serif;
@@ -270,7 +271,7 @@ p,
 }
 
 main {
-  overflow-x: hidden;
+  overflow: clip;
 }
 
 a {

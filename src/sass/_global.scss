@@ -1,13 +1,15 @@
 .body {
   overflow-x: hidden;
+  overflow-x: clip;
   background-color: $primary;
   color: $white;
   font-family: "Manrope", sans-serif;
   line-height: 1.6;
 }
 
+// clip (not hidden): hides the overflowing glows without turning <main> into a second scroll box
 main {
-  overflow-x: hidden;
+  overflow: clip;
 }
 
 a {
