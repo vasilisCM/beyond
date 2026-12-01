@@ -842,6 +842,14 @@ body:has(.hamburger--pressed) .header .header__social a {
   opacity: 0;
 }
 .main-menu__list {
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  text-decoration: none;
+  list-style-type: none;
+  list-style: none;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -871,6 +879,7 @@ body:has(.hamburger--pressed) .header .header__social a {
   display: none;
 }
 .main-menu__event {
+  font-size: 13px;
   padding-block: clamp(16px, 1.5254237288vw, 18px);
   letter-spacing: 0.09em;
 }

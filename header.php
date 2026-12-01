@@ -86,5 +86,5 @@ $social_icons = array('facebook' => 'ic-fb', 'instagram' => 'ic-ig', 'linkedin' 
       )
     );
     ?>
-    <div class="main-menu__event primary-bg accent text-center uppercase bold button"><?php echo $event_text; ?></div>
+    <div class="main-menu__event primary-bg accent text-center uppercase bold"><?php echo $event_text; ?></div>
   </nav>

@@ -186,6 +186,8 @@
   }
 
   &__list {
+    @include clear-styles;
+    list-style: none;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -220,6 +222,7 @@
   }
 
   &__event {
+    font-size: 13px;
     padding-block: cross-media(16px, $box, 18px);
     letter-spacing: 0.09em;
   }
