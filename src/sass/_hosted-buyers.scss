@@ -98,3 +98,8 @@
     margin-bottom: cross-media(28px, $box, 36px);
   }
 }
+
+// Hero title is wider in Figma on this page (3 lines at 64px)
+.hero-hosted-buyers h1 {
+  max-width: 900px;
+}

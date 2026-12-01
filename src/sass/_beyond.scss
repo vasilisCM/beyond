@@ -138,6 +138,8 @@ h2,
 // Full-width panel: breaks out of the 1140 content column up to 1440 (Figma section panels)
 .panel {
   --panel: min(1440px, 100vw);
+  position: relative;
+  z-index: 1;
   margin-inline: calc((100% - var(--panel)) / 2);
   padding: cross-media(48px, $box, 96px) calc((var(--panel) - 100%) / 2);
 
@@ -253,7 +255,7 @@ h2,
   aspect-ratio: 765 / 696;
   border-radius: 0;
   background: url("../../assets/img/glow-ring.svg") center / contain no-repeat;
-  opacity: 0.8;
+  opacity: 0.5;
 
   &.glow--left {
     transform: translate(-30%, -50%);

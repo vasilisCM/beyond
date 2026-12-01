@@ -1830,6 +1830,8 @@ h2,
 
 .panel {
   --panel: min(1440px, 100vw);
+  position: relative;
+  z-index: 1;
   margin-inline: calc((100% - var(--panel)) / 2);
   padding: clamp(48px, 8.1355932203vw, 96px) calc((var(--panel) - 100%) / 2);
 }
@@ -1933,7 +1935,7 @@ h2,
   aspect-ratio: 765/696;
   border-radius: 0;
   background: url("../../assets/img/glow-ring.svg") center/contain no-repeat;
-  opacity: 0.8;
+  opacity: 0.5;
 }
 .glow-ring.glow--left {
   transform: translate(-30%, -50%);
@@ -2791,6 +2793,10 @@ h2,
   margin-bottom: clamp(28px, 3.0508474576vw, 36px);
 }
 
+.hero-hosted-buyers h1 {
+  max-width: 900px;
+}
+
 @media only screen and (max-width: 1024px) {
   .hero-exhibitor-solutions-catalogue .btn-row {
     flex-direction: column;
@@ -3148,4 +3154,24 @@ h2,
 .announcement-programme__buttons .btn--outline:hover {
   background-color: #0f0d3a;
   color: #fff;
+}
+
+.formats-programme__symbol {
+  position: absolute;
+  z-index: 0;
+  right: 0;
+  top: 50%;
+  width: clamp(300px, 47.4576271186vw, 560px);
+  transform: translate(28%, -42%);
+  pointer-events: none;
+}
+@media only screen and (min-width: 1921px) {
+  .formats-programme__symbol {
+    width: clamp(560px, 18.9583333333vw, 728px);
+  }
+}
+.formats-programme__symbol img {
+  display: block;
+  width: 100%;
+  height: auto;
 }

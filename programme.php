@@ -32,7 +32,7 @@
     $list = $formats['list'];
     ?>
     <div class="glow glow--left" aria-hidden="true"></div>
-    <div class="glow glow-ring glow--right" aria-hidden="true"></div>
+    <div class="formats-programme__symbol hidden-mobile" aria-hidden="true"><img src="<?php echo get_template_directory_uri(); ?>/assets/img/card-icon.svg" alt=""></div>
     <div class="boxed centered formats-programme__container">
       <?php if ($list) { ?>
         <div class="cards formats-programme__list">
