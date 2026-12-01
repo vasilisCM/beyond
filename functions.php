@@ -3,6 +3,10 @@
 // API Modules
 include_once(get_template_directory() . '/api/load-more-posts.php');
 
+// No Gutenberg: classic editor for posts/pages, classic widgets
+add_filter('use_block_editor_for_post', '__return_false');
+add_filter('use_widgets_block_editor', '__return_false');
+
 // Menus
 function theme_menus()
 {
