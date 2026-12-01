@@ -255,7 +255,7 @@ h2,
   width: cross-media(480px, $box, 973px);
   aspect-ratio: 973 / 904;
   border-radius: 0;
-  background: url("../../assets/img/glow-ring.svg") center / contain no-repeat;
+  background: url("../../assets/img/glow-ring-full.svg") center / contain no-repeat;
 
   &.glow--left {
     transform: translate(-30%, -50%);
