@@ -16,6 +16,9 @@ if (function_exists('acf_add_options_page')) {
 
 // No Gutenberg: classic editor for posts/pages, classic widgets
 add_filter('use_block_editor_for_post', '__return_false');
+
+// Keep full-size uploads (WP otherwise shrinks images wider than 2560px) — the Home hero image is zoomed in and needs the extra pixels on 4K screens
+add_filter('big_image_size_threshold', '__return_false');
 add_filter('use_widgets_block_editor', '__return_false');
 
 // Menus

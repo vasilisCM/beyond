@@ -18,6 +18,12 @@
     background-size: cover;
   }
 
+  // Wider than the 1920 design: keep the Figma proportion (1920×829) so the image crop and the artwork scale together
+  @media (min-width: 1920px) {
+    height: auto;
+    aspect-ratio: 1920 / 829;
+  }
+
   @include view(xxl) {
     margin-top: cross-media(121px, 3840px, calc(121px * $xxl-scale));
     height: cross-media(829px, 3840px, calc(829px * $xxl-scale));
@@ -126,8 +132,9 @@
     line-height: 1;
     white-space: nowrap;
 
-    @include view(xxl) {
-      font-size: cross-media(16px, 3840px, calc(16px * $xxl-scale));
+    // grows with the hero above 1920 (16px at 1920)
+    @media (min-width: 1920px) {
+      font-size: calc(100vw * 16 / 1920);
     }
   }
 }

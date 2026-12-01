@@ -2020,6 +2020,12 @@ h2,
     background-size: cover;
   }
 }
+@media (min-width: 1920px) {
+  .hero-home {
+    height: auto;
+    aspect-ratio: 1920/829;
+  }
+}
 @media only screen and (min-width: 1921px) {
   .hero-home {
     margin-top: clamp(121px, 4.0963541667vw, 157.3px);
@@ -2119,9 +2125,9 @@ h2,
   line-height: 1;
   white-space: nowrap;
 }
-@media only screen and (min-width: 1921px) {
+@media (min-width: 1920px) {
   .hero-home__logos-label {
-    font-size: clamp(16px, 0.5416666667vw, 20.8px);
+    font-size: 0.8333333333vw;
   }
 }
 
