@@ -3,6 +3,17 @@
 // API Modules
 include_once(get_template_directory() . '/api/load-more-posts.php');
 
+// ACF Options page (Global)
+if (function_exists('acf_add_options_page')) {
+  acf_add_options_page(array(
+    'page_title' => 'Global',
+    'menu_title' => 'Global',
+    'menu_slug'  => 'global',
+    'capability' => 'edit_posts',
+    'redirect'   => false,
+  ));
+}
+
 // No Gutenberg: classic editor for posts/pages, classic widgets
 add_filter('use_block_editor_for_post', '__return_false');
 add_filter('use_widgets_block_editor', '__return_false');
@@ -83,7 +94,7 @@ add_filter('body_class', 'custom_body_classes');
 // CSS
 function load_css()
 {
-  wp_enqueue_style('main', get_template_directory_uri() . '/src/css/main.css');
+  wp_enqueue_style('main', get_template_directory_uri() . '/src/css/main.css', array(), filemtime(get_template_directory() . '/src/css/main.css'));
   wp_enqueue_style('temp', get_template_directory_uri() . '/src/css/temp.css');
 }
 add_action('wp_enqueue_scripts', 'load_css');
@@ -93,7 +104,7 @@ add_action('wp_enqueue_scripts', 'load_css');
 function load_js()
 {
   // Global JS
-  wp_enqueue_script('main', get_template_directory_uri() . '/dist/global.bundle.js', array(), false, true);
+  wp_enqueue_script('main', get_template_directory_uri() . '/dist/global.bundle.js', array(), filemtime(get_template_directory() . '/dist/global.bundle.js'), true);
 
   // Localize the script with the WordPress AJAX object
   wp_localize_script('main', 'wordpressObject', array('ajaxUrl' => admin_url('admin-ajax.php')));

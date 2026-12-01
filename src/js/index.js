@@ -3,6 +3,7 @@ import stickyHeader from "./global/stickyHeader.js";
 import hamburgerMenu from "./global/hamburgerMenu.js";
 import backToTop from "./global/backToTop.js";
 import toggleSearchForm from "./global/toggleSearchForm.js";
+import countdown from "./global/countdown.js";
 
 function global() {
   loader(".body", ".loader", ".loader__spinner");
@@ -14,6 +15,7 @@ function global() {
     "main-menu--closed",
   );
   toggleSearchForm();
+  countdown();
   backToTop(".back-to-top", "back-to-top--visible");
 }
 

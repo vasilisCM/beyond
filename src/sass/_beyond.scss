@@ -1,0 +1,265 @@
+// BEYOND shared UI — pieces repeated on several pages (buttons, panels, cards, tiles, glows).
+// Kept in one project file instead of duplicating them in every page file.
+
+// Alpha whites (Figma variables alpha/white-*)
+.white-85 {
+  color: rgba($white, 0.85);
+}
+
+.white-75 {
+  color: rgba($white, 0.75);
+}
+
+.eyebrow {
+  letter-spacing: 0.09em;
+  line-height: 1.4;
+}
+
+h1,
+h2,
+.heading,
+.heading-ml,
+.heading-l {
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.heading-ms {
+  line-height: 1.35;
+}
+
+.screen-reader-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+// Section rhythm (Figma: ~112px between sections on desktop, 64px on mobile)
+.page-section {
+  position: relative;
+  padding-block: cross-media(32px, $box, 56px);
+
+  @include view(xxl) {
+    padding-block: cross-media(56px, 3840px, calc(56px * $xxl-scale));
+  }
+}
+
+.page-section > .boxed,
+.numbers-home > .boxed {
+  position: relative;
+  z-index: 1;
+}
+
+.section-intro {
+  display: flex;
+  flex-direction: column;
+  gap: cross-media(24px, $box, 32px);
+  max-width: 860px;
+  margin-bottom: cross-media(40px, $box, 40px);
+}
+
+.section-heading {
+  max-width: 860px;
+}
+
+// Buttons
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: cross-media(12px, $box, 16px);
+}
+
+.btn {
+  @include clear-styles;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding-inline: 26px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color ease 300ms,
+    color ease 300ms,
+    border-color ease 300ms;
+
+  &--accent {
+    background-color: $accent;
+    color: $ink;
+
+    &:hover {
+      background-color: $white;
+    }
+  }
+
+  &--outline {
+    border: 1.5px solid $white;
+    color: $white;
+
+    &:hover {
+      background-color: $white;
+      color: $ink;
+    }
+  }
+
+  &--ink {
+    background-color: $ink;
+    color: $white;
+
+    &:hover {
+      background-color: $secondary;
+    }
+  }
+}
+
+.arrow-link {
+  color: $white;
+
+  &:after {
+    content: " →";
+    color: $accent;
+    transition: margin ease 300ms;
+  }
+
+  &:hover:after {
+    margin-left: 6px;
+  }
+}
+
+// Full-width panel: breaks out of the 1140 content column up to 1440 (Figma section panels)
+.panel {
+  --panel: min(1440px, 100vw);
+  margin-inline: calc((100% - var(--panel)) / 2);
+  padding: cross-media(48px, $box, 96px) calc((var(--panel) - 100%) / 2);
+
+  @include view(xxl) {
+    --panel: min(calc(1440px * $box-scale), 100vw);
+  }
+}
+
+// Cards
+.cards {
+  display: grid;
+  gap: cross-media(16px, $box, 20px);
+
+  &--3 {
+    grid-template-columns: repeat(3, 1fr);
+
+    @include view(md-max) {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: cross-media(8px, $box, 12px);
+  padding: cross-media(24px, $box, 29px);
+  border-radius: 18px;
+  background-color: rgba($white, 0.1);
+  transition: background ease 300ms;
+
+  &:hover {
+    background-image: linear-gradient(90deg, #1b1b8d 0%, #4334cf 38%, $secondary 70%, #af52c4 100%);
+  }
+
+  &__icon {
+    margin-bottom: cross-media(16px, $box, 48px);
+
+    & img {
+      width: 36px;
+    }
+  }
+
+  & .arrow-link {
+    margin-top: auto;
+    padding-top: cross-media(16px, $box, 24px);
+  }
+}
+
+// Tiles (objectives / industries)
+.tile {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  padding: cross-media(18px, $box, 26px) cross-media(18px, $box, 25px) cross-media(36px, $box, 42px);
+  border: 1px solid rgba($white, 0.35);
+  border-radius: 14px;
+  background-color: rgba($white, 0.05);
+  transition: background ease 300ms;
+
+  &:after {
+    content: "";
+    position: absolute;
+    left: cross-media(18px, $box, 25px);
+    bottom: cross-media(18px, $box, 23px);
+    width: 40px;
+    height: 3px;
+    border-radius: 2px;
+    background-color: $accent;
+  }
+
+  &--center {
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    text-align: center;
+
+    &:after {
+      display: none;
+    }
+  }
+
+  &:hover {
+    background-image: linear-gradient(90deg, #1b1b8d 0%, #4334cf 38%, $secondary 70%, #af52c4 100%);
+  }
+}
+
+// Decorative glows (Figma "Glow · left / right", ellipses + glow ring) — background only
+.glow {
+  position: absolute;
+  z-index: 0;
+  width: cross-media(806px, $box, 1612px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba($secondary, 0.55) 0%, rgba($secondary, 0) 70%);
+  pointer-events: none;
+
+  &--left {
+    left: 0;
+    top: 50%;
+    transform: translate(-60%, -40%);
+  }
+
+  &--right {
+    right: 0;
+    top: 0;
+    transform: translate(55%, -20%);
+  }
+}
+
+.glow-ring {
+  width: cross-media(380px, $box, 765px);
+  aspect-ratio: 765 / 696;
+  border-radius: 0;
+  background: url("../../assets/img/glow-ring.svg") center / contain no-repeat;
+  opacity: 0.8;
+
+  &.glow--left {
+    transform: translate(-30%, -50%);
+  }
+
+  &.glow--right {
+    transform: translate(35%, 10%);
+  }
+}

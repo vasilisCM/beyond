@@ -1,70 +1,74 @@
+<?php
+$newsletter_text = get_field('newsletter_text', 'option');
+$contacts = get_field('contacts', 'option');
+$sponsor = get_field('sponsor', 'option');
+$img = get_template_directory_uri() . '/assets/img';
+?>
 <footer class="footer">
-  <div class="footer__container boxed centered">
-    <!-- Logo -->
-    <div class="footer__logo-container">
-      <a href="<?php echo apply_filters('wpml_home_url', get_home_url()); ?>">
-        <img src="<?php echo get_field('logo', 'option') ?>" alt="">
-      </a>
+  <div class="boxed centered footer__container">
+
+    <!-- Newsletter -->
+    <div class="footer__newsletter text-center">
+      <div class="heading-ms regular accent"><?php echo $newsletter_text; ?></div>
+      <!-- TODO: connect to the newsletter service (not decided yet) -->
+      <form class="footer__newsletter-form" action="#" method="post">
+        <button type="submit" class="footer__newsletter-button white extrabold uppercase"><?php _e('Subscribe here', 'boilerplate'); ?></button>
+        <label class="footer__newsletter-field">
+          <input type="email" name="email" class="footer__newsletter-input text" placeholder="<?php esc_attr_e('Write your e-mail here', 'boilerplate'); ?>" required>
+          <span class="footer__newsletter-arrow secondary" aria-hidden="true">›</span>
+        </label>
+      </form>
     </div>
 
-    <!-- Footer Menu -->
-    <div>
-      <h3>
-        <?php echo get_bloginfo('name') ?>
-      </h3>
-      <nav class="footer-menu">
-        <?php
-        wp_nav_menu(
-          array(
-            'menu' => "footer",
-            'container' => '',
-            'theme_location' => "footer",
-            'items_wrap' => '<ul id="" class="footer-menu__list">%3$s</ul>'
-          )
-        );
-        ?>
-      </nav>
-    </div>
+    <!-- Contacts -->
+    <?php if ($contacts) { ?>
+      <div class="footer__contacts text-center">
+        <div class="heading-ms regular accent"><?php echo $contacts['heading']; ?></div>
+        <?php if ($contacts['list']) { ?>
+          <div class="footer__contacts-list">
+            <?php foreach ($contacts['list'] as $item) { ?>
+              <div>
+                <span><?php echo $item['item']; ?></span>
+                <a class="white bold" href="mailto:<?php echo antispambot($item['text']); ?>"><?php echo antispambot($item['text']); ?></a>
+              </div>
+            <?php } ?>
+          </div>
+        <?php } ?>
+      </div>
+    <?php } ?>
 
-    <!-- Contact Info -->
-    <div>
-      <h3>
-        Πληροφορίες
-      </h3>
-      <ul>
-        <li>
-          <a href="https://maps.app.goo.gl/p694Q2tcT5Y7QYfr5" target="_blank">Some Place, Some City</a>
-        </li>
-        <li>
-          Tel.
-          <a href="tel:2295029965">22950-29965</a>
-        </li>
-      </ul>
-    </div>
-
+    <!-- Platinum sponsor -->
+    <?php if ($sponsor && $sponsor['image']) { ?>
+      <div class="footer__sponsor text-center">
+        <div class="button extrabold uppercase"><?php echo $sponsor['text']; ?></div>
+        <a href="<?php echo $sponsor['link']; ?>" target="_blank" rel="noopener">
+          <img src="<?php echo $sponsor['image']; ?>" alt="">
+        </a>
+      </div>
+    <?php } ?>
   </div>
 
-  <div class="boxed centered">
-    <div>
-      <span>© <?php echo date('Y'); ?> <?php echo get_bloginfo('name'); ?>. All Rights Reserved.</span>
-      <span>
-        Created by
-        <a href="https://conceptmaniax.gr/" target="_blank">ConceptManiax</a>
-      </span>
+  <!-- Location / Organisers -->
+  <div class="footer__partners">
+    <div class="boxed centered footer__partners-container">
+      <div class="footer__partner">
+        <span class="button extrabold"><?php _e('Location', 'boilerplate'); ?></span>
+        <img src="<?php echo $img; ?>/metropolitan.svg" alt="Metropolitan Expo">
+      </div>
+      <div class="footer__partner">
+        <span class="button extrabold"><?php _e('Organised by', 'boilerplate'); ?></span>
+        <img src="<?php echo $img; ?>/organisers.png" alt="BE BEST, HELEXPO, Industry Disruptors">
+      </div>
+    </div>
+  </div>
 
-      <!-- Legal Menu  -->
-      <nav>
-        <?php
-        wp_nav_menu(
-          array(
-            'menu' => "legal",
-            'container' => '',
-            'theme_location' => "legal",
-            'items_wrap' => '<ul id="" class="">%3$s</ul>'
-          )
-        );
-        ?>
-      </nav>
+  <!-- Co-organisers -->
+  <div class="footer__co-organisers white-bg">
+    <div class="boxed centered footer__co-organisers-container text-center">
+      <div class="button extrabold uppercase black"><?php _e('Co-organised by / Under the auspices of', 'boilerplate'); ?></div>
+      <div>
+        <img src="<?php echo $img; ?>/co-organisers.png" alt="">
+      </div>
     </div>
   </div>
 

@@ -1,7 +1,9 @@
 .body {
   overflow-x: hidden;
-  background-color: $secondary;
-  font-family: system-ui;
+  background-color: $primary;
+  color: $white;
+  font-family: "Manrope", sans-serif;
+  line-height: 1.6;
 }
 
 main {

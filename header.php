@@ -1,70 +1,89 @@
 <!DOCTYPE html>
-<html lang="en">
+<html <?php language_attributes(); ?>>
 
 <head>
   <meta charset="UTF-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap" rel="stylesheet">
   <?php wp_head(); ?>
 </head>
 
-<body <?php body_class('body'); ?>>
-  <header class="header">
-    <div class="header__container boxed centered">
+<?php
+$event_date = get_field('event_date', 'option');
+$countdown_text = get_field('countdown_text', 'option');
+$event_text = get_field('event_text', 'option');
+$social = get_field('social', 'option');
+$social_icons = array('facebook' => 'ic-fb', 'instagram' => 'ic-ig', 'linkedin' => 'ic-ln', 'youtube' => 'ic-yt', 'x' => 'ic-x');
+?>
 
+<body <?php body_class('body'); ?>>
+  <header class="header primary-bg">
+    <div class="header__container">
+
+      <!-- Countdown -->
+      <div class="header__countdown hidden-mobile" data-countdown="<?php echo esc_attr($event_date); ?>">
+        <div class="text-s medium"><?php echo $countdown_text; ?></div>
+        <div class="header__countdown-units">
+          <div class="header__countdown-unit">
+            <span class="accent medium" data-countdown-unit="days">000</span>
+            <span class="uppercase medium"><?php _e('Days', 'boilerplate'); ?></span>
+          </div>
+          <div class="header__countdown-unit">
+            <span class="accent medium" data-countdown-unit="hours">00</span>
+            <span class="uppercase medium"><?php _e('Hours', 'boilerplate'); ?></span>
+          </div>
+          <div class="header__countdown-unit">
+            <span class="accent medium" data-countdown-unit="minutes">00</span>
+            <span class="uppercase medium"><?php _e('Minutes', 'boilerplate'); ?></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Logo -->
       <div class="header__logo-container">
-        <a href="<?php echo apply_filters('wpml_home_url', get_home_url()); ?>">
-          <img src="<?php echo get_field('logo', 'option') ?>" alt="">
+        <a href="<?php echo apply_filters('wpml_home_url', get_home_url()); ?>" aria-label="BEYOND">
+          <img src="<?php echo get_template_directory_uri(); ?>/assets/img/logo.svg" alt="BEYOND">
         </a>
       </div>
 
-
-
-      <!-- Main Menu -->
-      <nav class="main-menu main-menu--closed">
-
-        <?php
-        wp_nav_menu(
-          array(
-            'menu' => "main",
-            'container' => '',
-            'theme_location' => "main",
-            'items_wrap' => '<ul id="" class="main-menu__list" data-lenis-prevent>%3$s</ul>'
-          )
-        );
-        ?>
-      </nav>
+      <!-- Socials + Language -->
+      <div class="header__tools hidden-mobile text-s medium">
+        <?php if ($social) { ?>
+          <div class="header__social">
+            <span class="header__label"><?php _e('Join us:', 'boilerplate'); ?></span>
+            <?php foreach ($social as $item) { ?>
+              <a class="<?php echo $social_icons[strtolower($item['label'])]; ?>" href="<?php echo $item['link']; ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr($item['label']); ?>"></a>
+            <?php } ?>
+          </div>
+        <?php } ?>
+        <div class="header__language">
+          <span class="header__label"><?php _e('Select language:', 'boilerplate'); ?></span>
+          <?php do_action('wpml_add_language_selector'); ?>
+          <span class="header__language-current">UK</span>
+        </div>
+      </div>
 
       <!-- Hamburger  -->
-      <div class="hamburger" pressed="false">
+      <div class="hamburger" pressed="false" aria-label="Menu">
         <div class="main-menu__mobile-button hamburger__button"></div>
       </div>
-
-      <!-- Search Toggle -->
-      <div class="search__toggle">
-        <button class="black search__submit-button text primary"></button>
-      </div>
-
-      <!-- Language Switcher -->
-      <div class="language-switcher text-m hidden">
-        <?php do_action('wpml_add_language_selector'); ?>
-      </div>
-
-      <!-- Search Form -->
-      <div class="absolute white-bg search__header search--hidden">
-        <div class="boxed-sm centered full-width relative search__container">
-
-          <form role="search" method="get" action="<?php echo esc_url(home_url('/')); ?>" class="search__form padding-block">
-            <input type="search" class="search__input text-ml" placeholder="<?php echo esc_attr_x('Search', 'placeholder', 'boilerplate'); ?>" value="<?php echo get_search_query(); ?>" name="s" title="<?php echo esc_attr_x('Search for:', 'label', 'boilerplate'); ?>">
-
-            <button type="submit" class="search__submit-button text-ml primary" aria-label="<?php echo esc_attr_x('Search', 'submit button', 'boilerplate'); ?>"></button>
-          </form>
-
-          <div class="search__close-button text-l">
-            &times;
-          </div>
-        </div>
-
-      </div>
     </div>
+
+    <!-- Main Menu -->
+    <nav class="main-menu main-menu--closed accent-bg">
+      <?php
+      wp_nav_menu(
+        array(
+          'menu' => "main",
+          'container' => '',
+          'theme_location' => "main",
+          'items_wrap' => '<ul id="" class="main-menu__list" data-lenis-prevent>%3$s</ul>'
+        )
+      );
+      ?>
+      <div class="main-menu__event primary-bg accent text-center uppercase bold button"><?php echo $event_text; ?></div>
+    </nav>
   </header>
