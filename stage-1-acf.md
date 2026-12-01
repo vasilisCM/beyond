@@ -123,6 +123,14 @@ CONTENT ENTRY (after the JSON + template stub are done):
   5. Images: use what already exists in the Media Library if it matches; otherwise leave the image field empty and list it in the summary — don't download/upload images unless the user asks.
   6. Click Update (saving a draft/updated page on staging is part of this step — no extra confirmation needed for staging; never touch the live site).
 - Finish with a short list: fields filled, fields left empty and why (missing image, unclear text, etc.).
+- Faster way that worked (BEYOND, Dec 2026), still inside the logged-in built-in browser: get a REST nonce from `/wp-admin/admin-ajax.php?action=rest-nonce`, then from a wp-admin tab use `fetch` with header `X-WP-Nonce`:
+  - create pages: POST `/?rest_route=/wp/v2/pages` {title, slug, template, status, menu_order}
+  - fill ACF: POST `/?rest_route=/wp/v2/pages/<id>` {acf: {<group_name>: {...}}} (needs `show_in_rest: 1` on the group; read back with `&context=edit` to verify)
+  - images: Figma `download_assets` raw-image URLs can be fetched from the page (CORS allowed) → POST the blob to `/?rest_route=/wp/v2/media` → use the returned id (featured_media or ACF image field)
+  - menu: POST `/?rest_route=/wp/v2/menus` {name, locations:["main"]}, then `/wp/v2/menu-items` per page
+  - Use `/?rest_route=` instead of `/wp-json/` — it works even before pretty permalinks are set.
+  - Sync ACF Local JSON first (Field Groups → "Sync available" → Import per group).
+- WordPress SVG uploads are blocked by default — icons that are SVG in Figma are better kept in the theme code than as ACF image fields.
 
 FILENAME & TEMPLATE RULES:
 1. Slug: frame name → lowercase, spaces replaced with hyphens (e.g. "Video Gallery" → "video-gallery").
