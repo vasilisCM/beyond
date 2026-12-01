@@ -1,0 +1,7 @@
+node_modules/
+src/css/main.css.map
+ftp-watcher/
+.DS_Store
+.virgo-ftp.json
+.vscode/sftp.json
+.env

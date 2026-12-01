@@ -1,0 +1,93 @@
+# BEYOND (beyond-expo.gr) — Handoff για Claude Code
+Ημερομηνία: 1/12/2026 · Πηγή: Claude project «BEYOND website»
+
+Βάλε αυτό το αρχείο στο repo (π.χ. `docs/beyond-handoff.md`) και ανέφερέ το από το `CLAUDE.md`, ώστε κάθε session του Claude Code να ξεκινά με όλο το ιστορικό.
+
+---
+
+## 1. Το έργο
+- **Πελάτης:** BEYOND (έκθεση). Site: beyond-expo.gr.
+- **Τι κάνουμε:** redesign και μεταφορά του site στους δικούς μας servers (Plesk).
+- **Πλατφόρμα:** WordPress, **custom theme από το μηδέν** (όχι child theme, όχι Gutenberg).
+- **Περιεχόμενο:** νέα κείμενα. Πολλά media μεταφέρονται από το υπάρχον site.
+- **Γλώσσες:** EN έτοιμα στο Figma. Τα ελληνικά εκκρεμούν (τα ελέγχει ο Jack).
+
+## 2. Πού βρίσκεται το design
+- **Figma file key:** `bC2o6eJuE1L3iHozaytmXz`
+- **Σελίδα:** «Design proposal 02» (node `61:1019`)
+- Desktop frames πλάτους 1920 στο y 0. Mobile frames πλάτους 390 στο y 6400, ακριβώς κάτω από το αντίστοιχο desktop (ίδιο x).
+- Ονόματα frames: `Beyond-<Σελίδα> · Desktop · EN` και `Beyond-<Σελίδα> · Mobile · EN`.
+
+### Χάρτης σελίδων (σειρά μενού)
+| # | Σελίδα | Desktop node | Mobile node |
+|---|---|---|---|
+| 1 | Home | 61:1024 | 234:2 |
+| 2 | Menu Open | 184:220 | 234:267 |
+| 3 | About | 179:2 | 231:2 |
+| 4 | Solution Providers | 69:25 | 232:124 |
+| 5 | Hosted Buyers | 71:25 | 233:2 |
+| 6 | Exhibitor Solutions Catalogue | 71:158 | 233:121 |
+| 7 | Visit | 71:279 | 233:230 |
+| 8 | Programme | 180:2 | 232:2 |
+| 9 | Partner (Sponsors – Partners) | 202:623 | 235:2 |
+| 10 | Exhibitors' Catalogue | 206:786 | 236:2 |
+| 11 | Press Kit | 215:1169 | 235:169 |
+| 12 | Archive | 215:1399 | 237:2 |
+| 13 | Press Releases | 215:1660 | 237:108 |
+| 14 | Newsletters | 215:1783 | 237:217 |
+| 15 | Photo Gallery | 215:1906 | 237:314 |
+
+Link για Figma MCP: `https://www.figma.com/design/bC2o6eJuE1L3iHozaytmXz/?node-id=61-1024` (άλλαξε το node-id, με `-` αντί για `:`).
+
+## 3. Σημαντικό για την υλοποίηση από Figma
+- **Τα frames είναι flat:** χωρίς container, χωρίς nested auto-layout. Το design δεν έχει «προετοιμαστεί για dev». Άρα το `get_design_context` θα δώσει απόλυτες θέσεις. Η δομή (container, grid, components) χτίζεται στον κώδικα, όχι αντιγράφεται από το Figma.
+- **Πηγή κειμένων:** τα desktop frames. Τα mobile έχουν τα ίδια κείμενα (ελέγχθηκε 30/11).
+- **Σελίδες-λίστες** (Exhibitors' Catalogue, Press Releases, Newsletters, Archive, Photo Gallery): στο design φαίνονται μόνο οι 5 πρώτες εγγραφές. Στο WP είναι CPT / loops με pagination ή «load more».
+- **Tabs χρονολογίας** (Archive, Press Releases, Newsletters, Photo Gallery): φθίνουσα σειρά από το 2026. Στο WP πρέπει να βγαίνουν δυναμικά από τα έτη που έχουν περιεχόμενο.
+
+### Mobile κανόνες (από το design)
+- Πλάτος 390, padding 20, περιεχόμενο 350, απόσταση ενοτήτων 64.
+- Header: μόνο logo + burger (χωρίς countdown, που υπάρχει στο desktop).
+- Home: το CONVERT μένει πάνω στην εικόνα. Άλλες σελίδες: η εικόνα KV γίνεται λωρίδα πάνω από το κείμενο.
+- Κάρτες στοιβαγμένες στα 350, panels full-bleed, tiles 2 ανά σειρά (industries 3).
+- Tabs χρονολογίας: pills ύψους 40, ίδια χρώματα με desktop. Έως 5 tabs γεμίζουν το πλάτος. Με 6+ οριζόντιο scroll, pills 60 px, το τελευταίο μισοκομμένο στην άκρη.
+- Χωρίς hover και χωρίς QR. Στη θέση των QR μπαίνουν store badges.
+- Footer: φόρμα στοιβαγμένη, co-organisers σε 2 σειρές.
+- Glows: layers «Glow · left» / «Glow · right» πίσω από το περιεχόμενο (όχι στο Menu). Στον κώδικα: decorative background (pseudo-elements ή absolutely positioned, `pointer-events:none`, `aria-hidden`).
+
+## 4. Τεχνικές συμβάσεις agency
+- Custom WordPress theme, page templates με **ACF fields** (WYSIWYG για κείμενα που γράφει ο admin). Όχι Gutenberg blocks.
+- SCSS design system agency: fluid typography με `clamp()`, 8px grid. (Τα χρώματα του BEYOND παίρνονται από το Figma με `get_variable_defs`, όχι τα default της agency.)
+- Asset versioning στο enqueue με `filemtime()` (standard στο boilerplate).
+- Το boilerplate repo έχει markdown οδηγούς για development από Figma μέσω Figma MCP. Ακολουθούνται αυτοί.
+
+## 5. Workflow (αποφασίστηκε Νοέμβριο 2026)
+- Δουλειά σε **Claude Code cloud sessions**, συνήθως μόνο στο `main`.
+- Νέο έργο: GitHub template repo (boilerplate) → σύνδεση στο Claude Code → deploy σε Plesk staging μέσω **Plesk Git webhook**.
+- Οι developers συνεννοούνται πριν πειράξουν το staging. Μπορεί να χρησιμοποιείται και SFTP από VS Code παράλληλα.
+- Το live deploy γίνεται χειροκίνητα.
+- Το `CLAUDE.md` το γράφει ο Διονύσης.
+
+## 6. Κατάσταση design (1/12/2026)
+- **Nod desktop:** project 298 «Web Design». V1 (26/11) και V2 (27/11, 8 σελίδες) στάλθηκαν στον πελάτη. **V3** (και οι 15 σελίδες) είναι σε εσωτερικό review με Χρόνη και Ξενάκη. **Δεν έχει σταλεί στον πελάτη.**
+- **Nod mobile:** project 301 «Web Design · Mobile», V1 με τις 15 σελίδες, εσωτερικό review. Δεν έχει σταλεί.
+- Επόμενα βήματα design: διορθώσεις στα ίδια frames → refresh στο Nod → αποστολή στον πελάτη → έγκριση → προετοιμασία για dev.
+
+## 7. Ανοιχτά θέματα που επηρεάζουν το development
+- **Το design δεν είναι εγκεκριμένο.** Ό,τι χτιστεί τώρα μπορεί να αλλάξει. Ασφαλή να ξεκινήσουν: στήσιμο theme από boilerplate, tokens (χρώματα/typography), header/footer/menu, CPTs και ACF δομή.
+- **Partner mobile** (4.564 px ύψος): grid ή carousel ανά κατηγορία; Ανοιχτό.
+- **Φίλτρα Exhibitors' Catalogue στο mobile:** ανοιχτά ή κλειστά (accordion ή bottom sheet); Ανοιχτό.
+- **Archive:** layers «02 Video · …» χωρίς πραγματικό video. Να διευκρινιστεί αν θα υπάρχει video ή είναι στατικό.
+- **Ελληνικά κείμενα:** εκκρεμούν (Jack). Να προβλεφθεί πολυγλωσσία από την αρχή (string translation στο theme, π.χ. WPML/Polylang, απόφαση ανοιχτή).
+- **Migration media** από το τρέχον beyond-expo.gr: δεν έχει οριστεί τρόπος.
+
+## 7b. Αποφάσεις development (1/12/2026, Διονύσης)
+- **Εύρος:** υλοποιούνται μόνο οι σελίδες 1–8 του χάρτη (Home έως και **Programme**). Οι 9–15 (Partner, Exhibitors' Catalogue, Press Kit, Archive, Press Releases, Newsletters, Photo Gallery) **δεν** γίνονται τώρα.
+- **Δυναμικό περιεχόμενο:** μόνο σελίδες με ACF. Χωρίς custom post types και χωρίς taxonomies.
+- **Hero:** η εικόνα του hero σε κάθε σελίδα είναι πάντα το **featured image** της σελίδας (`get_the_post_thumbnail()`), ακόμα κι αν στο Figma δεν έχει tag `[wp:featured_image]`. Δεν φτιάχνεται ACF πεδίο για αυτήν. Αν στο Figma φαίνεται η ίδια εικόνα παντού, δεν πειράζει: οι εικόνες μπαίνουν χειροκίνητα αργότερα.
+- **Figma χωρίς κανόνες ονομασίας:** το design δεν ακολουθεί το `figma-naming-guide.md`. Αν το ACF βγαίνει μπερδεμένο, σταματάμε και ενημερώνουμε τον Διονύση με το τι πρέπει να ομαδοποιηθεί/μετονομαστεί στο Figma (βλ. «FIGMA QUALITY CHECK» στο `stage-1-acf.md`).
+- **Staging:** https://beyond.conceptmaniax.gr (wp-admin: `/wp-admin/`). Η σύνδεση γίνεται από τον χρήστη στον browser της εφαρμογής και μένει αποθηκευμένη.
+- **Figma MCP:** χρησιμοποιείται η σύνδεση του λογαριασμού Concept Maniax. Ο λογαριασμός Straktor Media δεν έχει πρόσβαση στο αρχείο.
+
+## 8. Προτεινόμενο πρώτο prompt στο Claude Code
+> Διάβασε το `docs/beyond-handoff.md` και τους Figma οδηγούς του boilerplate. Με το Figma MCP πάρε τα variables/styles από το file `bC2o6eJuE1L3iHozaytmXz` και στήσε τα design tokens σε SCSS. Μετά υλοποίησε header, menu (node 184:220) και footer από το Home (61:1024) και το mobile Home (234:2). Μην αντιγράφεις απόλυτες θέσεις: τα frames είναι flat, φτιάξε σωστό container και grid.
