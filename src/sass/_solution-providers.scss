@@ -1,1 +1,183 @@
-// solution-providers page
+// Solution Providers (solution-providers.php)
+
+// Hero: mobile buttons are full width (Figma 350×48, stacked)
+.hero-solution-providers {
+  & .btn-row {
+    @include view(md-max) {
+      flex-direction: column;
+      align-self: stretch;
+    }
+  }
+}
+
+// Benefits: heading + numbered rows (number generated from the loop index)
+.benefits-solution-providers {
+  & .section-heading {
+    margin-bottom: cross-media(24px, $box, 40px);
+
+    @include view(xxl) {
+      margin-bottom: cross-media(40px, 3840px, calc(40px * $xxl-scale));
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: cross-media(12px, $box, 16px);
+
+    @include view(xxl) {
+      gap: cross-media(16px, 3840px, calc(16px * $xxl-scale));
+    }
+  }
+
+  &__item {
+    display: grid;
+    grid-template-columns: cross-media(32px, $box, 40px) 1fr;
+    align-items: center;
+    column-gap: cross-media(12px, $box, 40px);
+    min-height: cross-media(0px, $box, 96px);
+    padding: cross-media(20px, $box, 28px) cross-media(20px, $box, 40px);
+    border: 1px solid rgba($white, 0.35);
+    border-radius: 14px;
+    background-color: rgba($white, 0.05);
+
+    @include view(md-max) {
+      align-items: flex-start;
+    }
+
+    @include view(xxl) {
+      grid-template-columns: cross-media(40px, 3840px, calc(40px * $xxl-scale)) 1fr;
+      column-gap: cross-media(40px, 3840px, calc(40px * $xxl-scale));
+      min-height: cross-media(96px, 3840px, calc(96px * $xxl-scale));
+      padding: cross-media(28px, 3840px, calc(28px * $xxl-scale)) cross-media(40px, 3840px, calc(40px * $xxl-scale));
+    }
+  }
+
+  &__number {
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+
+  &__text {
+    line-height: 1.6;
+
+    @include view(md-max) {
+      font-size: 16px;
+    }
+  }
+}
+
+// CTA: yellow band, 2 centred buttons (desktop 300×60, mobile full width 48 high)
+.cta-solution-providers {
+  padding-top: cross-media(32px, $box, 64px);
+
+  @include view(xxl) {
+    padding-top: cross-media(64px, 3840px, calc(64px * $xxl-scale));
+  }
+
+  &__panel {
+    padding-block: cross-media(40px, $box, 70px);
+
+    @include view(xxl) {
+      padding-block: cross-media(70px, 3840px, calc(70px * $xxl-scale));
+    }
+  }
+
+  &__buttons {
+    gap: cross-media(12px, $box, 24px);
+
+    @include view(md-max) {
+      flex-direction: column;
+    }
+
+    @include view(xxl) {
+      gap: cross-media(24px, 3840px, calc(24px * $xxl-scale));
+    }
+
+    & .btn {
+      width: cross-media(350px, $box, 300px);
+      height: cross-media(48px, $box, 60px);
+
+      @include view(md-max) {
+        width: 100%;
+      }
+
+      @include view(xxl) {
+        width: cross-media(300px, 3840px, calc(300px * $xxl-scale));
+        height: cross-media(60px, 3840px, calc(60px * $xxl-scale));
+      }
+    }
+  }
+
+  // Dark outline button (ink border on yellow)
+  &__btn-outline {
+    border: 1.5px solid $ink;
+    color: $ink;
+
+    &:hover {
+      background-color: $ink;
+      color: $white;
+    }
+  }
+}
+
+// Documents: lavender band with 4 download cards, flush against the CTA band and the footer
+.documents-solution-providers {
+  padding-top: 0;
+  padding-bottom: 0;
+
+  &__panel {
+    padding-block: cross-media(40px, $box, 72px);
+
+    @include view(xxl) {
+      padding-block: cross-media(72px, 3840px, calc(72px * $xxl-scale));
+    }
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: cross-media(8px, $box, 20px);
+
+    @include view(md-max) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include view(xxl) {
+      gap: cross-media(20px, 3840px, calc(20px * $xxl-scale));
+    }
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    gap: cross-media(10px, $box, 24px);
+    min-height: cross-media(120px, $box, 116px);
+    padding: cross-media(20px, $box, 24px) cross-media(18px, $box, 24px);
+    border-radius: 14px;
+    transition: box-shadow ease 300ms;
+
+    @include view(xxl) {
+      gap: cross-media(24px, 3840px, calc(24px * $xxl-scale));
+      min-height: cross-media(116px, 3840px, calc(116px * $xxl-scale));
+      padding: cross-media(24px, 3840px, calc(24px * $xxl-scale));
+    }
+
+    &[href]:hover {
+      box-shadow: 0 8px 24px rgba($ink, 0.12);
+    }
+  }
+
+  &__title {
+    line-height: 1.3;
+
+    @include view(md-max) {
+      font-size: 20px;
+    }
+  }
+
+  &__label {
+    margin-top: auto;
+    font-size: 13px;
+  }
+}

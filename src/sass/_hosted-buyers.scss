@@ -1,1 +1,100 @@
-// hosted-buyers page
+// hosted-buyers page (hosted-buyers.php)
+
+// Hero: content ends 45px above the 667px image on desktop (shared .page-hero leaves 112px)
+.hero-hosted-buyers {
+  &__container {
+    padding-bottom: cross-media(32px, $box, 45px);
+
+    @include view(xxl) {
+      padding-bottom: cross-media(45px, 3840px, calc(45px * $xxl-scale));
+    }
+  }
+}
+
+// Who can apply: heading + one long lead sentence (195px below the hero image on desktop)
+.who-can-apply-hosted-buyers {
+  padding-top: cross-media(32px, $box, 195px);
+
+  @include view(xxl) {
+    padding-top: cross-media(195px, 3840px, calc(195px * $xxl-scale));
+  }
+
+  &__text {
+    max-width: 860px;
+    margin-top: cross-media(14px, $box, 16px);
+  }
+}
+
+// What we offer: 4 numbered cards (card 2's gradient in Figma = .card hover state)
+.what-we-offer-hosted-buyers {
+  &__heading {
+    margin-bottom: cross-media(24px, $box, 40px);
+
+    @include view(xxl) {
+      margin-bottom: cross-media(40px, 3840px, calc(40px * $xxl-scale));
+    }
+  }
+
+  &__cards {
+    grid-template-columns: repeat(4, 1fr);
+
+    @include view(md-max) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__card {
+    gap: cross-media(16px, $box, 20px);
+    min-height: cross-media(0px, $box, 356px);
+    padding-top: cross-media(28px, $box, 36px);
+
+    @include view(xxl) {
+      min-height: cross-media(356px, 3840px, calc(356px * $xxl-scale));
+    }
+  }
+
+  // Icon above the number on desktop, side by side on mobile
+  &__head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: cross-media(12px, $box, 36px);
+
+    @include view(md-max) {
+      flex-direction: row;
+      align-items: center;
+    }
+
+    & .card__icon {
+      margin-bottom: 0;
+    }
+  }
+}
+
+// What we ask: full-bleed gradient band right above the footer
+.what-we-ask-hosted-buyers {
+  padding-top: cross-media(32px, $box, 64px);
+  padding-bottom: cross-media(8px, $box, 20px);
+
+  @include view(xxl) {
+    padding-top: cross-media(64px, 3840px, calc(64px * $xxl-scale));
+    padding-bottom: cross-media(20px, 3840px, calc(20px * $xxl-scale));
+  }
+
+  &__panel {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-block: cross-media(48px, $box, 88px);
+
+    @include view(xxl) {
+      padding-block: cross-media(88px, 3840px, calc(88px * $xxl-scale));
+    }
+  }
+
+  &__text {
+    max-width: 860px;
+    margin-top: cross-media(16px, $box, 18px);
+    margin-bottom: cross-media(28px, $box, 36px);
+  }
+}

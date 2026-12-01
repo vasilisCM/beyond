@@ -1,1 +1,167 @@
-// programme page
+// Programme (programme.php)
+
+// Hero: buttons full width on mobile (Figma mobile: 350px stacked buttons)
+.hero-programme {
+  & .btn-row {
+    @include view(md-max) {
+      flex-direction: column;
+      align-self: stretch;
+    }
+  }
+}
+
+// Formats: 2 cards side by side + every 3rd card full width (horizontal layout on desktop)
+.formats-programme {
+  padding-top: cross-media(32px, $box, 195px);
+
+  @include view(xxl) {
+    padding-top: cross-media(195px, 3840px, calc(195px * $xxl-scale));
+  }
+
+  &__list {
+    grid-template-columns: repeat(2, 1fr);
+
+    @include view(md-max) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__card {
+    gap: cross-media(8px, $box, 12px);
+    padding: cross-media(28px, $box, 44px) cross-media(24px, $box, 44px);
+
+    @include view(xxl) {
+      padding: cross-media(44px, 3840px, calc(44px * $xxl-scale));
+    }
+
+    &:nth-child(3n) {
+      grid-column: 1 / -1;
+
+      @include view(lg-min) {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-content: start;
+        column-gap: cross-media(24px, $box, 40px);
+
+        & > * {
+          grid-column: 1;
+        }
+
+        & .formats-programme__meta {
+          grid-column: 2;
+          grid-row: 1 / span 3;
+          align-self: center;
+          margin-top: 0;
+          padding-top: 0;
+        }
+      }
+
+      & .formats-programme__text {
+        max-width: 600px;
+      }
+
+      & .formats-programme__meta {
+        color: $accent;
+      }
+    }
+  }
+
+  &__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: cross-media(12px, $box, 20px);
+
+    & .card__icon {
+      margin-bottom: 0;
+    }
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    height: 32px;
+    padding-inline: cross-media(14px, $box, 16px);
+    border: 1.5px solid $accent;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  &__title {
+    margin: 0;
+  }
+
+  &__text {
+    line-height: 1.625;
+  }
+
+  // Yellow accent line + audience line, pushed to the card bottom
+  &__meta {
+    display: flex;
+    flex-direction: column;
+    gap: cross-media(12px, $box, 16px);
+    margin-top: auto;
+    padding-top: cross-media(16px, $box, 28px);
+    line-height: 1.5;
+
+    &:before {
+      content: "";
+      width: 40px;
+      height: 3px;
+      border-radius: 2px;
+      background-color: $accent;
+    }
+  }
+}
+
+// Announcement: yellow band touching the footer
+.announcement-programme {
+  padding-top: cross-media(32px, $box, 64px);
+  padding-bottom: 0;
+
+  @include view(xxl) {
+    padding-top: cross-media(64px, 3840px, calc(64px * $xxl-scale));
+  }
+
+  &__panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-block: cross-media(48px, $box, 72px);
+
+    @include view(xxl) {
+      padding-block: cross-media(72px, 3840px, calc(72px * $xxl-scale));
+    }
+
+    @include view(md-max) {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    & h2 {
+      max-width: 520px;
+      margin: 0;
+    }
+  }
+
+  &__buttons {
+    flex-shrink: 0;
+
+    @include view(md-max) {
+      flex-direction: column;
+    }
+
+    // Outline button on yellow: ink border/text (Figma 04 Button)
+    & .btn--outline {
+      border-color: $ink;
+      color: $ink;
+
+      &:hover {
+        background-color: $ink;
+        color: $white;
+      }
+    }
+  }
+}

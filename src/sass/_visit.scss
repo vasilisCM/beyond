@@ -1,1 +1,145 @@
-// visit page
+// Visit (visit.php)
+
+// Visitor pass: gradient card (desktop text left + button right, mobile stacked)
+.pass-visit {
+  padding-top: cross-media(32px, $box, 160px);
+
+  @include view(xxl) {
+    padding-top: cross-media(160px, 3840px, calc(160px * $xxl-scale));
+  }
+
+  &__card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: cross-media(24px, $box, 40px);
+    padding: cross-media(32px, $box, 48px) cross-media(24px, $box, 48px);
+    border-radius: 18px;
+
+    @include view(md-max) {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    @include view(xxl) {
+      gap: cross-media(40px, 3840px, calc(40px * $xxl-scale));
+      padding: cross-media(48px, 3840px, calc(48px * $xxl-scale));
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: cross-media(12px, $box, 16px);
+    max-width: 843px;
+  }
+}
+
+// Practical info: lavender full-bleed panel, 3 info cards + map card
+.practical-info-visit {
+  padding-bottom: cross-media(8px, $box, 30px);
+
+  @include view(xxl) {
+    padding-bottom: cross-media(30px, 3840px, calc(30px * $xxl-scale));
+  }
+
+  &__panel {
+    display: flex;
+    flex-direction: column;
+    gap: cross-media(12px, $box, 20px);
+    padding-block: cross-media(40px, $box, 80px);
+
+    @include view(xxl) {
+      padding-block: cross-media(80px, 3840px, calc(80px * $xxl-scale));
+    }
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: cross-media(12px, $box, 20px);
+
+    @include view(md-max) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-height: cross-media(126px, $box, 180px);
+    padding: cross-media(24px, $box, 32px);
+    border-radius: 14px;
+
+    @include view(md-max) {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    @include view(xxl) {
+      min-height: cross-media(180px, 3840px, calc(180px * $xxl-scale));
+      padding: cross-media(32px, 3840px, calc(32px * $xxl-scale));
+    }
+  }
+
+  &__icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: cross-media(24px, $box, 32px);
+    height: cross-media(24px, $box, 32px);
+
+    & img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: cross-media(4px, $box, 8px);
+  }
+
+  &__map {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: cross-media(220px, $box, 320px);
+    border-radius: 14px;
+    overflow: hidden;
+
+    @include view(xxl) {
+      min-height: cross-media(320px, 3840px, calc(320px * $xxl-scale));
+    }
+  }
+
+  &__iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  &__placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 24px;
+  }
+
+  &__map-icon {
+    margin-bottom: cross-media(10px, $box, 16px);
+
+    & img {
+      display: block;
+    }
+  }
+}

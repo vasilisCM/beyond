@@ -263,3 +263,64 @@ h2,
     transform: translate(35%, 10%);
   }
 }
+
+.btn-row--start {
+  justify-content: flex-start;
+}
+
+// Inner-page hero: featured image (desktop: behind the text, 1920×667 under the header; mobile: 240px strip above the text)
+.page-hero {
+  position: relative;
+  padding: 0;
+  margin-top: cross-media(72px, $box, 121px);
+
+  @include view(xxl) {
+    margin-top: cross-media(121px, 3840px, calc(121px * $xxl-scale));
+  }
+
+  &__image {
+    position: absolute;
+    inset: 0;
+    background-color: $primary;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    @include view(md-max) {
+      position: relative;
+      height: 240px;
+    }
+  }
+
+  &__container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: cross-media(16px, $box, 24px);
+    min-height: cross-media(0px, $box, 667px);
+    padding-top: cross-media(32px, $box, 130px);
+    padding-bottom: cross-media(32px, $box, 112px);
+
+    @include view(xxl) {
+      min-height: cross-media(667px, 3840px, calc(667px * $xxl-scale));
+      padding-top: cross-media(130px, 3840px, calc(130px * $xxl-scale));
+      padding-bottom: cross-media(112px, 3840px, calc(112px * $xxl-scale));
+    }
+
+    & h1 {
+      max-width: 760px;
+      margin: 0;
+      line-height: 1.06;
+    }
+  }
+
+  &__text {
+    max-width: 640px;
+  }
+
+  & .btn-row {
+    margin-top: cross-media(8px, $box, 20px);
+  }
+}

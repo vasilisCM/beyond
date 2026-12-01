@@ -1,1 +1,83 @@
-// exhibitor-solutions-catalogue page
+// Exhibitor Solutions Catalogue (exhibitor-solutions-catalogue.php)
+
+// Hero: buttons go full width on mobile
+.hero-exhibitor-solutions-catalogue {
+  & .btn-row {
+    @include view(md-max) {
+      flex-direction: column;
+      align-self: stretch;
+    }
+  }
+}
+
+// Audiences: 2 cards (first = gradient, second = translucent — fixed styles in Figma)
+.audiences-exhibitor-solutions-catalogue {
+  padding-top: cross-media(32px, $box, 195px);
+  padding-bottom: 0;
+
+  @include view(xxl) {
+    padding-top: cross-media(195px, 3840px, calc(195px * $xxl-scale));
+  }
+
+  &__cards {
+    grid-template-columns: repeat(2, 1fr);
+
+    @include view(md-max) {
+      grid-template-columns: 1fr;
+    }
+
+    & .card {
+      min-height: cross-media(0px, $box, 435px);
+      padding: cross-media(24px, $box, 44px);
+
+      @include view(xxl) {
+        min-height: cross-media(435px, 3840px, calc(435px * $xxl-scale));
+        padding: cross-media(44px, 3840px, calc(44px * $xxl-scale));
+      }
+
+      &:first-child {
+        background-image: linear-gradient(90deg, #1b1b8d 0%, #4334cf 38%, $secondary 70%, #af52c4 100%);
+      }
+    }
+
+    & .card__icon {
+      margin-bottom: cross-media(12px, $box, 20px);
+    }
+  }
+
+  // Label already ends with "→" in the content, so no CSS arrow; yellow accent bar above it
+  &__link {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: auto;
+    padding-top: cross-media(24px, $box, 32px);
+    line-height: 1.5;
+
+    &:before {
+      content: "";
+      width: 40px;
+      height: 3px;
+      border-radius: 2px;
+      background-color: $accent;
+    }
+  }
+}
+
+// CTA: 2 buttons centred under the cards
+.cta-exhibitor-solutions-catalogue {
+  padding-top: cross-media(32px, $box, 56px);
+  padding-bottom: cross-media(32px, $box, 56px);
+
+  @include view(xxl) {
+    padding-top: cross-media(56px, 3840px, calc(56px * $xxl-scale));
+    padding-bottom: cross-media(56px, 3840px, calc(56px * $xxl-scale));
+  }
+
+  & .btn-row {
+    @include view(md-max) {
+      flex-direction: column;
+    }
+  }
+}

@@ -1,0 +1,91 @@
+// About (about.php)
+
+// Intro: H2 left, wysiwyg text right (desktop starts ~195px below the hero)
+.intro-about {
+  padding-top: cross-media(32px, $box, 195px);
+
+  @include view(xxl) {
+    padding-top: cross-media(195px, 3840px, calc(195px * $xxl-scale));
+  }
+
+  &__container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: cross-media(20px, $box, 20px);
+
+    @include view(md-max) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__heading {
+    max-width: 494px;
+  }
+
+  &__text {
+    padding-top: cross-media(0px, $box, 8px);
+
+    & p + p {
+      margin-top: cross-media(16px, $box, 24px);
+    }
+
+    & strong,
+    & b {
+      color: $white;
+      font-weight: 700;
+    }
+  }
+}
+
+// Participants: heading + 3 cards
+.participants-about {
+  &__heading {
+    margin-bottom: cross-media(24px, $box, 40px);
+  }
+
+  & .card {
+    min-height: cross-media(0px, $box, 358px);
+    padding: cross-media(24px, $box, 44px);
+
+    @include view(xxl) {
+      min-height: cross-media(358px, 3840px, calc(358px * $xxl-scale));
+    }
+  }
+
+  & .card__icon {
+    margin-bottom: cross-media(12px, $box, 20px);
+  }
+}
+
+// Why now: full-bleed lavender band, 2 columns of eyebrow + statement
+.why-now-about {
+  &__panel {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: cross-media(32px, $box, 20px);
+
+    @include view(md-max) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: cross-media(12px, $box, 16px);
+  }
+}
+
+// Organisers: centered eyebrow, heading, 2 buttons
+.organisers-about {
+  &__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: cross-media(12px, $box, 16px);
+  }
+
+  & .btn-row {
+    margin-top: cross-media(16px, $box, 24px);
+  }
+}
