@@ -111,27 +111,27 @@ function load_js()
 
   // Home Page
   if (is_front_page()) {
-    wp_enqueue_script('home', get_template_directory_uri() . '/dist/home.bundle.js', array(), null, true);
+    wp_enqueue_script('home', get_template_directory_uri() . '/dist/home.bundle.js', array(), filemtime(get_template_directory() . '/dist/home.bundle.js'), true);
   }
 
   // Posts Page
   elseif (is_home()) {
-    wp_enqueue_script('posts', get_template_directory_uri() . '/dist/posts.bundle.js', array(), null, true);
+    wp_enqueue_script('posts', get_template_directory_uri() . '/dist/posts.bundle.js', array(), filemtime(get_template_directory() . '/dist/posts.bundle.js'), true);
   }
 
   // Single
   elseif (is_singular('post')) {
-    wp_enqueue_script('single', get_template_directory_uri() . '/dist/single.bundle.js', array(), null, true);
+    wp_enqueue_script('single', get_template_directory_uri() . '/dist/single.bundle.js', array(), filemtime(get_template_directory() . '/dist/single.bundle.js'), true);
   }
 
   // About
   elseif (is_page_template('about.php')) {
-    wp_enqueue_script('about', get_template_directory_uri() . '/dist/about.bundle.js', array(), null, true);
+    wp_enqueue_script('about', get_template_directory_uri() . '/dist/about.bundle.js', array(), filemtime(get_template_directory() . '/dist/about.bundle.js'), true);
   }
 
   // Contact
   elseif (is_page_template('contact.php')) {
-    wp_enqueue_script('contact', get_template_directory_uri() . '/dist/contact.bundle.js', array(), null, true);
+    wp_enqueue_script('contact', get_template_directory_uri() . '/dist/contact.bundle.js', array(), filemtime(get_template_directory() . '/dist/contact.bundle.js'), true);
   }
 }
 add_action('wp_enqueue_scripts', 'load_js');
