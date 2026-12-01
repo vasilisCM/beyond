@@ -137,14 +137,18 @@ h2,
 
 // Full-width panel: breaks out of the 1140 content column up to 1440 (Figma section panels)
 .panel {
-  --panel: min(1440px, 100vw);
+  // Figma: the band sticks out 150px on each side of the 1140 column (1440 total) → 13.158% of the column,
+  // so it scales with the column on 2K/4K; never wider than the viewport (mobile: full-bleed to the 20px gutter).
+  // % in margin/padding = the column width, so the same value works for both.
+  --panel-bleed: min(13.158%, calc((100vw - 100%) / 2));
   position: relative;
   z-index: 1;
-  margin-inline: calc((100% - var(--panel)) / 2);
-  padding: cross-media(48px, $box, 96px) calc((var(--panel) - 100%) / 2);
+  margin-inline: calc(var(--panel-bleed) * -1);
+  padding-block: cross-media(48px, $box, 96px);
+  padding-inline: var(--panel-bleed);
 
   @include view(xxl) {
-    --panel: min(calc(1440px * $box-scale), 100vw);
+    padding-block: cross-media(96px, 3840px, calc(96px * $xxl-scale));
   }
 }
 
