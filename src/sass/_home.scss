@@ -150,6 +150,8 @@
   }
 
   &__panel {
+    // the container centres its children (align-items: center), so stretch the panel back to full width → 1440 band
+    align-self: stretch;
     display: flex;
     flex-direction: column;
     align-items: center;
