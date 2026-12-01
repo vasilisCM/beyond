@@ -4,6 +4,7 @@ import hamburgerMenu from "./global/hamburgerMenu.js";
 import backToTop from "./global/backToTop.js";
 import toggleSearchForm from "./global/toggleSearchForm.js";
 import countdown from "./global/countdown.js";
+import counter from "./global/counter.js";
 
 function global() {
   loader(".body", ".loader", ".loader__spinner");
@@ -16,6 +17,7 @@ function global() {
   );
   toggleSearchForm();
   countdown();
+  counter();
   backToTop(".back-to-top", "back-to-top--visible");
 }
 

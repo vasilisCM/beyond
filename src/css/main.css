@@ -2191,14 +2191,15 @@ h2,
 }
 .numbers-home__list {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
   gap: clamp(8px, 1.6949152542vw, 20px);
   margin-top: clamp(24px, 3.3898305085vw, 40px);
 }
 @media only screen and (max-width: 1024px) {
   .numbers-home__list {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px 8px;
+    grid-auto-flow: row;
+    gap: 24px;
   }
 }
 .numbers-home__item {
@@ -2209,6 +2210,9 @@ h2,
   .numbers-home__item {
     padding-inline: 16px;
   }
+}
+.numbers-home__value {
+  font-variant-numeric: tabular-nums;
 }
 .numbers-home__label {
   margin-top: 8px;

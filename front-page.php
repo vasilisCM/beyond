@@ -131,7 +131,7 @@
           <div class="numbers-home__list">
             <?php foreach ($list as $item) { ?>
               <div class="numbers-home__item">
-                <div class="heading-l extrabold secondary"><?php echo $item['item']; ?></div>
+                <div class="heading-l extrabold secondary numbers-home__value" data-counter><?php echo $item['item']; ?></div>
                 <div class="semibold numbers-home__label"><?php echo $item['text']; ?></div>
               </div>
             <?php } ?>
