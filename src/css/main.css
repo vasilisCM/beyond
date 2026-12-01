@@ -271,7 +271,7 @@ p,
 }
 
 main {
-  overflow: clip;
+  overflow-x: clip;
 }
 
 a {

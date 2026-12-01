@@ -7,9 +7,10 @@
   line-height: 1.6;
 }
 
-// clip (not hidden): hides the overflowing glows without turning <main> into a second scroll box
+// clip (not hidden): hides the glows that stick out sideways without turning <main> into a second scroll box.
+// Only the x axis: glows of the last section fade on into the (transparent) footer, as in Figma — no hard line.
 main {
-  overflow: clip;
+  overflow-x: clip;
 }
 
 a {
