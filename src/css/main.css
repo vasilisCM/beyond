@@ -2091,9 +2091,32 @@ h2,
     width: 270px;
   }
 }
-.hero-home__date img, .hero-home__logos img {
+.hero-home__date img {
   display: block;
   width: 100%;
+}
+.hero-home__logos {
+  display: flex;
+  align-items: center;
+  gap: 6.2%;
+  color: #fff;
+}
+.hero-home__logos img {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  height: auto;
+}
+.hero-home__logos-label {
+  flex: none;
+  font-size: clamp(13px, 1.3559322034vw, 16px);
+  line-height: 1;
+  white-space: nowrap;
+}
+@media only screen and (min-width: 1921px) {
+  .hero-home__logos-label {
+    font-size: clamp(16px, 0.5416666667vw, 20.8px);
+  }
 }
 
 .intro-home {

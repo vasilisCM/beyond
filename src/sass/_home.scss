@@ -94,10 +94,35 @@
     }
   }
 
-  &__date img,
-  &__logos img {
+  &__date img {
     display: block;
     width: 100%;
+  }
+
+  // "Organised by" (live text) + transparent logos strip
+  &__logos {
+    display: flex;
+    align-items: center;
+    gap: 6.2%;
+    color: $white;
+
+    & img {
+      display: block;
+      flex: 1;
+      min-width: 0;
+      height: auto;
+    }
+  }
+
+  &__logos-label {
+    flex: none;
+    font-size: cross-media(13px, $box, 16px);
+    line-height: 1;
+    white-space: nowrap;
+
+    @include view(xxl) {
+      font-size: cross-media(16px, 3840px, calc(16px * $xxl-scale));
+    }
   }
 }
 

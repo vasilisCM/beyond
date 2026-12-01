@@ -16,7 +16,8 @@
       <img src="<?php echo $img; ?>/kv-date.svg" alt="">
     </div>
     <div class="hero-home__logos">
-      <img src="<?php echo $img; ?>/kv-organisers.png" alt="">
+      <span class="medium hero-home__logos-label"><?php _e('Organised by', 'boilerplate'); ?></span>
+      <img src="<?php echo $img; ?>/organisers-logos.png" alt="BeBest, HELEXPO, Industry Disruptors">
     </div>
   </section>
 
