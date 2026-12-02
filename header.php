@@ -21,6 +21,7 @@ $social_icons = array('facebook' => 'ic-fb', 'instagram' => 'ic-ig', 'linkedin' 
 ?>
 
 <body <?php body_class('body'); ?>>
+  <?php wp_body_open(); // GTM4WP <noscript> container, other plugins ?>
   <header class="header primary-bg">
     <div class="header__container">
 
