@@ -2147,7 +2147,7 @@ h2,
 }
 .hero-home__controls {
   position: absolute;
-  right: 20px;
+  left: 20px;
   bottom: clamp(20px, 3.3898305085vw, 40px);
   z-index: 2;
   display: flex;
@@ -2155,7 +2155,7 @@ h2,
 }
 @media only screen and (min-width: 1025px) {
   .hero-home__controls {
-    right: clamp(40px, 4.7457627119vw, 56px);
+    left: clamp(40px, 4.7457627119vw, 56px);
   }
 }
 .hero-home__control {

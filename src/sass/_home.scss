@@ -59,17 +59,17 @@
     }
   }
 
-  // Our buttons (bottom right)
+  // Our buttons (bottom left — bottom right belongs to the cookie banner / "Manage consent" tab)
   &__controls {
     position: absolute;
-    right: $padding-inline-mob;
+    left: $padding-inline-mob;
     bottom: cross-media(20px, $box, 40px);
     z-index: 2;
     display: flex;
     gap: 12px;
 
     @include view(lg-min) {
-      right: cross-media(40px, $box, 56px);
+      left: cross-media(40px, $box, 56px);
     }
   }
 
