@@ -3327,3 +3327,96 @@ h2,
   width: 100%;
   height: auto;
 }
+
+.text-page {
+  padding-top: clamp(130px, 17.7966101695vw, 210px);
+}
+@media only screen and (min-width: 1921px) {
+  .text-page {
+    padding-top: clamp(210px, 7.109375vw, 273px);
+  }
+}
+.text-page__container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 2.0338983051vw, 24px);
+}
+.text-page__title {
+  max-width: 860px;
+  margin: 0 0 clamp(16px, 2.7118644068vw, 32px);
+  line-height: 1.06;
+}
+.text-page__content {
+  max-width: 860px;
+  font-size: clamp(16px, 1.5254237288vw, 18px);
+  line-height: 1.7;
+}
+.text-page__content > * + * {
+  margin-top: 1em;
+}
+.text-page__content h2, .text-page__content h3 {
+  margin-top: clamp(32px, 4.0677966102vw, 48px);
+  margin-bottom: 0;
+  color: #fff;
+  font-size: clamp(20px, 2.0338983051vw, 24px);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+.text-page__content h3 {
+  font-size: clamp(18px, 1.6949152542vw, 20px);
+}
+.text-page__content ul, .text-page__content ol {
+  padding-left: 1.2em;
+}
+.text-page__content a {
+  color: #f8f800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  word-break: break-word;
+}
+.text-page__content a:hover {
+  color: #fff;
+}
+.text-page__content strong {
+  color: #fff;
+}
+
+.error-404 {
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+}
+.error-404__container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(16px, 2.0338983051vw, 24px);
+}
+.error-404__code {
+  font-size: clamp(120px, 18.6440677966vw, 220px);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  background-image: linear-gradient(90deg, #4334cf 0%, #7545e7 50%, #af52c4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@media only screen and (min-width: 1921px) {
+  .error-404__code {
+    font-size: clamp(220px, 7.4479166667vw, 286px);
+  }
+}
+.error-404__title {
+  max-width: 760px;
+  margin: 0;
+  line-height: 1.06;
+}
+.error-404__text {
+  max-width: 560px;
+  margin: 0 0 clamp(8px, 1.3559322034vw, 16px);
+}
