@@ -166,23 +166,20 @@
   }
 }
 
-// Big decorative BEYOND symbol on the right (Figma, behind the cards)
-.formats-programme__symbol {
-  position: absolute;
-  z-index: 0;
-  right: 0;
-  top: 50%;
-  width: cross-media(300px, $box, 560px);
-  transform: translate(28%, -42%);
-  pointer-events: none;
-
-  @include view(xxl) {
-    width: cross-media(560px, 3840px, calc(560px * $xxl-scale));
-  }
-
-  & img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
+// Blurred BEYOND mark behind the right-hand cards. Figma: 765×696 at x 1298 / y 823 (frame 1920),
+// i.e. the 973×904 svg box (with blur margin) starts 846px into the 1220px .boxed (padding box) and 264px above the cards.
+// Sized in % of the column so it scales with it; z-index -1 keeps it behind the glass cards (which blur it).
+.formats-programme__container {
+  position: relative;
 }
+
+.formats-programme__ring {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 69.3%; // 846 / 1220
+  width: 79.75%; // 973 / 1220
+  transform: translateY(-29.2%);
+  pointer-events: none;
+}
+

@@ -32,8 +32,9 @@
     $list = $formats['list'];
     ?>
     <div class="glow glow--left" aria-hidden="true"></div>
-    <div class="formats-programme__symbol hidden-mobile" aria-hidden="true"><img src="<?php echo get_template_directory_uri(); ?>/assets/img/card-icon.svg" alt=""></div>
     <div class="boxed centered formats-programme__container">
+      <!-- Blurred BEYOND mark behind the right-hand cards (Figma "Group 14") -->
+      <div class="glow-ring formats-programme__ring hidden-mobile" aria-hidden="true"></div>
       <?php if ($list) { ?>
         <div class="cards formats-programme__list">
           <?php foreach ($list as $item) { ?>
