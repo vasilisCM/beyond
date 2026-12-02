@@ -12,6 +12,7 @@
 </head>
 
 <?php
+require_once get_template_directory() . '/inc/cta.php';
 $event_date = get_field('event_date', 'option');
 $countdown_text = get_field('countdown_text', 'option');
 $event_text = get_field('event_text', 'option');
