@@ -91,3 +91,12 @@ Link για Figma MCP: `https://www.figma.com/design/bC2o6eJuE1L3iHozaytmXz/?nod
 
 ## 8. Προτεινόμενο πρώτο prompt στο Claude Code
 > Διάβασε το `docs/beyond-handoff.md` και τους Figma οδηγούς του boilerplate. Με το Figma MCP πάρε τα variables/styles από το file `bC2o6eJuE1L3iHozaytmXz` και στήσε τα design tokens σε SCSS. Μετά υλοποίησε header, menu (node 184:220) και footer από το Home (61:1024) και το mobile Home (234:2). Μην αντιγράφεις απόλυτες θέσεις: τα frames είναι flat, φτιάξε σωστό container και grid.
+
+## 7c. Tracking, SEO, plugins (staging, Δεκ 2026)
+- **GTM:** `GTM-WCDTW4CX` (ίδιο με το παλιό site) μέσω plugin *GTM4WP*, placement «αυτόματα μετά το `<body>`» (`wp_body_open()` στο header.php).
+- **Meta Pixel `659873933230271`:** φορτώνει μέσα από το GTM container (επιβεβαιωμένο: το `fbevents.js` φορτώνει στο staging χωρίς κώδικα στο θέμα). Δεν μπαίνει δεύτερη φορά σε κώδικα/plugin, για να μη μετράει διπλά.
+- **Site Kit:** εγκατεστημένο, όχι συνδεδεμένο (θα συνδεθεί με το conceptmaniax@gmail.com όταν δοθεί access). Αν το GA4 (`G-3DTY2F08CP`) υπάρχει ήδη στο GTM, στο Site Kit να μη μπει το snippet του GA (διπλή μέτρηση).
+- **Rank Math:** εγκατεστημένο, χωρίς setup ακόμα. Redirects (π.χ. `/about-cookies/` → `/cookie-policy/`) θα γίνουν εκεί στο launch.
+- **Newsletter (παλιό site):** Elementor Pro form «Footer Subscribers EN» → αποθήκευση στο Elementor Submissions + email ειδοποίησης. Καμία απευθείας σύνδεση με Tellody. Στο νέο site η φόρμα του footer δεν είναι ακόμα συνδεδεμένη.
+- **Cookie consent:** το παλιό site έχει Complianz· στο νέο είναι εγκατεστημένο αλλά ανενεργό.
+- **Σελίδες:** Cookie Policy (`/cookie-policy/`, κείμενο από το παλιό `/about-cookies/`, template `page.php`), 404 (`404.php`, χωρίς Figma).
