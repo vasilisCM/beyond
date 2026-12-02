@@ -154,6 +154,11 @@
     & .header__social a {
       color: $ink;
     }
+
+    // Countdown numbers are yellow (.accent) on navy — same dark colour as the rest of the header on the yellow menu
+    & .header__countdown .accent {
+      color: inherit;
+    }
   }
 }
 

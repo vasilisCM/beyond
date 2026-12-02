@@ -811,6 +811,9 @@ body:has(.hamburger--pressed) .header .header__logo-container img {
 body:has(.hamburger--pressed) .header .header__social a {
   color: #0f0d3a;
 }
+body:has(.hamburger--pressed) .header .header__countdown .accent {
+  color: inherit;
+}
 
 .main-menu {
   position: fixed;
