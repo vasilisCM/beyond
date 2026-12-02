@@ -8,7 +8,7 @@ $other_languages = array();
 
 if ($languages) {
   foreach ($languages as $language) {
-    $code = $language['language_code'];
+    $code = strtolower(strtok($language['language_code'], '-')); // "en-us" → "en"
     $language['label'] = strtoupper($code);
     if (isset($language_labels[$code])) {
       $language['label'] = $language_labels[$code];
