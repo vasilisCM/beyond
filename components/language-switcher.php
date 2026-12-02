@@ -2,7 +2,7 @@
 // WPML language switcher (Figma: "Select language: UK ▾"). Languages come from WPML → Languages.
 // Shows the current language; the others open in a small dropdown. A language with no translation of this page is listed but not clickable (becomes a link once the translation exists).
 $languages = apply_filters('wpml_active_languages', null, 'skip_missing=0&orderby=custom');
-$language_labels = array('en' => 'UK', 'el' => 'GR'); // Figma labels; any other language shows its code
+$language_labels = array('en' => 'EN', 'el' => 'GR'); // labels shown in the switcher; any other language shows its code
 $current_language = null;
 $other_languages = array();
 
