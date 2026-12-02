@@ -162,7 +162,7 @@
   margin: cross-media(24px, $box, 48px);
   padding: cross-media(12px, $box, 24px);
   background-color: $accent;
-  color: $white;
+  color: #080360; // arrow colour (design)
   opacity: 0;
   transform: rotate(-90deg);
   transition: opacity ease 0.2s;

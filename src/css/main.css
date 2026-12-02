@@ -1663,7 +1663,7 @@ body:has(.hamburger--pressed) .header .header__social a {
   margin: clamp(24px, 4.0677966102vw, 48px);
   padding: clamp(12px, 2.0338983051vw, 24px);
   background-color: #f8f800;
-  color: #fff;
+  color: #080360;
   opacity: 0;
   transform: rotate(-90deg);
   transition: opacity ease 0.2s;

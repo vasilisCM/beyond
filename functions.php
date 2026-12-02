@@ -25,6 +25,20 @@ add_filter('use_widgets_block_editor', '__return_false');
 add_theme_support('post-thumbnails');
 add_post_type_support('page', 'thumbnail');
 
+// CTA buttons: ACF "Link" field (internal page or external URL) → href (+ target when "Open in a new tab" is ticked)
+// Usage: <a class="btn" <?php cta_attrs($button['link']); ?>>Label</a>
+function cta_attrs($link)
+{
+  if (!is_array($link) || empty($link['url'])) {
+    echo 'href="#"';
+    return;
+  }
+  echo 'href="' . esc_url($link['url']) . '"';
+  if (!empty($link['target'])) {
+    echo ' target="' . esc_attr($link['target']) . '" rel="noopener"';
+  }
+}
+
 // Menus
 function theme_menus()
 {

@@ -19,8 +19,8 @@
       <h1 class="heading-ml regular"><?php echo $heading; ?></h1>
       <div class="text-ml white-85 page-hero__text"><?php echo $text; ?></div>
       <div class="btn-row btn-row--start">
-        <?php if ($button['label']) { ?><a class="btn btn--accent" href="<?php echo $button['link']; ?>"><?php echo $button['label']; ?></a><?php } ?>
-        <?php if ($button_2['label']) { ?><a class="btn btn--outline" href="<?php echo $button_2['link']; ?>"><?php echo $button_2['label']; ?></a><?php } ?>
+        <?php if ($button['label']) { ?><a class="btn btn--accent" <?php cta_attrs($button['link']); ?>><?php echo $button['label']; ?></a><?php } ?>
+        <?php if ($button_2['label']) { ?><a class="btn btn--outline" <?php cta_attrs($button_2['link']); ?>><?php echo $button_2['label']; ?></a><?php } ?>
       </div>
     </div>
   </section>
@@ -42,7 +42,7 @@
               <div class="heading-ms bold"><?php echo $item['item']; ?></div>
               <div><?php echo $item['text']; ?></div>
               <?php if ($item['button']['label']) { ?>
-                <a class="bold white audiences-exhibitor-solutions-catalogue__link" href="<?php echo $item['button']['link']; ?>"><?php echo $item['button']['label']; ?></a>
+                <a class="bold white audiences-exhibitor-solutions-catalogue__link" <?php cta_attrs($item['button']['link']); ?>><?php echo $item['button']['label']; ?></a>
               <?php } ?>
             </div>
           <?php } ?>
@@ -60,8 +60,8 @@
     ?>
     <div class="boxed centered cta-exhibitor-solutions-catalogue__container">
       <div class="btn-row">
-        <?php if ($button['label']) { ?><a class="btn btn--accent" href="<?php echo $button['link']; ?>"><?php echo $button['label']; ?></a><?php } ?>
-        <?php if ($button_2['label']) { ?><a class="btn btn--outline" href="<?php echo $button_2['link']; ?>"><?php echo $button_2['label']; ?></a><?php } ?>
+        <?php if ($button['label']) { ?><a class="btn btn--accent" <?php cta_attrs($button['link']); ?>><?php echo $button['label']; ?></a><?php } ?>
+        <?php if ($button_2['label']) { ?><a class="btn btn--outline" <?php cta_attrs($button_2['link']); ?>><?php echo $button_2['label']; ?></a><?php } ?>
       </div>
     </div>
   </section>

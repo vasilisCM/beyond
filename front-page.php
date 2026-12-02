@@ -48,8 +48,8 @@
         </div>
         <div class="text-ml white-85 intro-home__text"><?php echo $text_3; ?></div>
         <div class="btn-row">
-          <?php if ($button['label']) { ?><a class="btn btn--accent" href="<?php echo $button['link']; ?>"><?php echo $button['label']; ?></a><?php } ?>
-          <?php if ($button_2['label']) { ?><a class="btn btn--outline" href="<?php echo $button_2['link']; ?>"><?php echo $button_2['label']; ?></a><?php } ?>
+          <?php if ($button['label']) { ?><a class="btn btn--accent" <?php cta_attrs($button['link']); ?>><?php echo $button['label']; ?></a><?php } ?>
+          <?php if ($button_2['label']) { ?><a class="btn btn--outline" <?php cta_attrs($button_2['link']); ?>><?php echo $button_2['label']; ?></a><?php } ?>
         </div>
       </div>
     </div>
@@ -77,7 +77,7 @@
               <div class="heading-ms bold"><?php echo $item['item']; ?></div>
               <div class="white-85"><?php echo $item['text']; ?></div>
               <?php if ($item['button']['label']) { ?>
-                <a class="arrow-link bold" href="<?php echo $item['button']['link']; ?>"><?php echo $item['button']['label']; ?></a>
+                <a class="arrow-link bold" <?php cta_attrs($item['button']['link']); ?>><?php echo $item['button']['label']; ?></a>
               <?php } ?>
             </div>
           <?php } ?>
@@ -152,7 +152,7 @@
     <div class="boxed centered cta-home__container">
       <div class="panel accent-bg ink cta-home__panel">
         <h2 class="heading extrabold"><?php echo $heading; ?></h2>
-        <?php if ($button['label']) { ?><a class="btn btn--ink" href="<?php echo $button['link']; ?>"><?php echo $button['label']; ?></a><?php } ?>
+        <?php if ($button['label']) { ?><a class="btn btn--ink" <?php cta_attrs($button['link']); ?>><?php echo $button['label']; ?></a><?php } ?>
       </div>
     </div>
   </section>
@@ -178,7 +178,7 @@
         <div class="registration-home__col">
           <div class="heading extrabold accent"><?php echo $card_heading; ?></div>
           <div class="text-ml"><?php echo $card_text; ?></div>
-          <?php if ($card_button['label']) { ?><a class="btn btn--accent" href="<?php echo $card_button['link']; ?>"><?php echo $card_button['label']; ?></a><?php } ?>
+          <?php if ($card_button['label']) { ?><a class="btn btn--accent" <?php cta_attrs($card_button['link']); ?>><?php echo $card_button['label']; ?></a><?php } ?>
         </div>
         <div class="registration-home__col">
           <div class="heading extrabold accent"><?php echo $card_2_heading; ?></div>

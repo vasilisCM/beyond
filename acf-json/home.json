@@ -162,8 +162,8 @@
                             "label": "Link",
                             "name": "link",
                             "aria-label": "",
-                            "type": "text",
-                            "instructions": "",
+                            "type": "link",
+                            "instructions": "Choose a page of the site or paste an external URL. Tick \"Open in a new tab\" for external links.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -171,12 +171,8 @@
                                 "class": "",
                                 "id": ""
                             },
-                            "default_value": "",
-                            "maxlength": "",
                             "allow_in_bindings": 0,
-                            "placeholder": "",
-                            "prepend": "",
-                            "append": ""
+                            "return_format": "array"
                         }
                     ]
                 },
@@ -222,8 +218,8 @@
                             "label": "Link",
                             "name": "link",
                             "aria-label": "",
-                            "type": "text",
-                            "instructions": "",
+                            "type": "link",
+                            "instructions": "Choose a page of the site or paste an external URL. Tick \"Open in a new tab\" for external links.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -231,12 +227,8 @@
                                 "class": "",
                                 "id": ""
                             },
-                            "default_value": "",
-                            "maxlength": "",
                             "allow_in_bindings": 0,
-                            "placeholder": "",
-                            "prepend": "",
-                            "append": ""
+                            "return_format": "array"
                         }
                     ]
                 }
@@ -426,8 +418,8 @@
                                     "label": "Link",
                                     "name": "link",
                                     "aria-label": "",
-                                    "type": "text",
-                                    "instructions": "",
+                                    "type": "link",
+                                    "instructions": "Choose a page of the site or paste an external URL. Tick \"Open in a new tab\" for external links.",
                                     "required": 0,
                                     "conditional_logic": 0,
                                     "wrapper": {
@@ -435,12 +427,8 @@
                                         "class": "",
                                         "id": ""
                                     },
-                                    "default_value": "",
-                                    "maxlength": "",
                                     "allow_in_bindings": 0,
-                                    "placeholder": "",
-                                    "prepend": "",
-                                    "append": ""
+                                    "return_format": "array"
                                 }
                             ],
                             "parent_repeater": "field_a525de65b2519"
@@ -862,8 +850,8 @@
                             "label": "Link",
                             "name": "link",
                             "aria-label": "",
-                            "type": "text",
-                            "instructions": "",
+                            "type": "link",
+                            "instructions": "Choose a page of the site or paste an external URL. Tick \"Open in a new tab\" for external links.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -871,12 +859,8 @@
                                 "class": "",
                                 "id": ""
                             },
-                            "default_value": "",
-                            "maxlength": "",
                             "allow_in_bindings": 0,
-                            "placeholder": "",
-                            "prepend": "",
-                            "append": ""
+                            "return_format": "array"
                         }
                     ]
                 }
@@ -1016,8 +1000,8 @@
                                     "label": "Link",
                                     "name": "link",
                                     "aria-label": "",
-                                    "type": "text",
-                                    "instructions": "",
+                                    "type": "link",
+                                    "instructions": "Choose a page of the site or paste an external URL. Tick \"Open in a new tab\" for external links.",
                                     "required": 0,
                                     "conditional_logic": 0,
                                     "wrapper": {
@@ -1025,12 +1009,8 @@
                                         "class": "",
                                         "id": ""
                                     },
-                                    "default_value": "",
-                                    "maxlength": "",
                                     "allow_in_bindings": 0,
-                                    "placeholder": "",
-                                    "prepend": "",
-                                    "append": ""
+                                    "return_format": "array"
                                 }
                             ]
                         }
@@ -1214,5 +1194,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1796127089
+    "modified": 1796205612
 }

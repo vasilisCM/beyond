@@ -19,7 +19,7 @@
       <div class="text-ml white-85 page-hero__text"><?php echo $text; ?></div>
       <?php if ($button['label']) { ?>
         <div class="btn-row btn-row--start">
-          <a class="btn btn--accent" href="<?php echo $button['link']; ?>"><?php echo $button['label']; ?></a>
+          <a class="btn btn--accent" <?php cta_attrs($button['link']); ?>><?php echo $button['label']; ?></a>
         </div>
       <?php } ?>
     </div>
@@ -42,7 +42,7 @@
           <h2 class="heading extrabold"><?php echo $heading; ?></h2>
           <div class="text white-85"><?php echo $text_2; ?></div>
         </div>
-        <?php if ($button['label']) { ?><a class="btn btn--accent" href="<?php echo $button['link']; ?>"><?php echo $button['label']; ?></a><?php } ?>
+        <?php if ($button['label']) { ?><a class="btn btn--accent" <?php cta_attrs($button['link']); ?>><?php echo $button['label']; ?></a><?php } ?>
       </div>
     </div>
   </section>
