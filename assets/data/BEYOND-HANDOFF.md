@@ -98,5 +98,7 @@ Link για Figma MCP: `https://www.figma.com/design/bC2o6eJuE1L3iHozaytmXz/?nod
 - **Site Kit:** εγκατεστημένο, όχι συνδεδεμένο (θα συνδεθεί με το conceptmaniax@gmail.com όταν δοθεί access). Αν το GA4 (`G-3DTY2F08CP`) υπάρχει ήδη στο GTM, στο Site Kit να μη μπει το snippet του GA (διπλή μέτρηση).
 - **Rank Math:** εγκατεστημένο, χωρίς setup ακόμα. Redirects (π.χ. `/about-cookies/` → `/cookie-policy/`) θα γίνουν εκεί στο launch.
 - **Newsletter (παλιό site):** Elementor Pro form «Footer Subscribers EN» → αποθήκευση στο Elementor Submissions + email ειδοποίησης. Καμία απευθείας σύνδεση με Tellody. Στο νέο site η φόρμα του footer δεν είναι ακόμα συνδεδεμένη.
-- **Cookie consent:** το παλιό site έχει Complianz· στο νέο είναι εγκατεστημένο αλλά ανενεργό.
+- **Cookie consent (Complianz, free 7.5.9):** ενεργό. Ρυθμίσεις όπως στο παλιό (EU/GDPR, opt-in, Accept / Deny / View preferences, κάτω δεξιά) με χρώματα BEYOND (navy #0f0d3a, κίτρινο Accept, violet toggles). Statistics = «Google Tag Manager fires this script», marketing = ναι (Meta Pixel), cookie document = η σελίδα Cookie Policy. Χωρίς Website Scan / cookiedatabase.org (θέλουν λογαριασμό Complianz).
+  - Τα χρώματα/κείμενα του banner αποθηκεύονται στο banner record (endpoint `do_action/update_banner_data`), όχι στα γενικά fields — αλλάζουν από Consent Banner → Colors/Texts.
+  - **Εκκρεμεί στο GTM container (θέλει access):** τα tags GA4 και Meta Pixel φορτώνουν ακόμα πριν τη συγκατάθεση. Πρέπει να πυροδοτούνται με custom-event triggers `cmplz_event_statistics` (GA4) και `cmplz_event_marketing` (Pixel) αντί για All Pages, ή με Consent Mode.
 - **Σελίδες:** Cookie Policy (`/cookie-policy/`, κείμενο από το παλιό `/about-cookies/`, template `page.php`), 404 (`404.php`, χωρίς Figma).
