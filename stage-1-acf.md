@@ -88,6 +88,7 @@ FIELD TYPE INFERENCE (from Figma layer content):
 - Button/link layer:
   - Visible label text is IDENTICAL across every instance of this button (e.g. every "read more"/"see more" CTA says the exact same word, regardless of destination) → single "page_link" field (name it "link"), NOT a group, NOT plain text. The label is never stored per-instance — at markup stage it always comes from the existing global options field: $button_text = get_field('button_text', 'option'). This is the default/expected case and comes up often — prefer it whenever text repeats.
   - Visible label text varies per instance (different wording per button) → group with label+link subfields, matching the boilerplate's established label+link pattern (see e.g. stage-4's contact_info location/tel fields).
+  - CTA buttons (any button that leads somewhere — page CTAs, hero buttons, card "→" links): the `link` subfield is an ACF **"link"** field (`"type": "link"`, `"return_format": "array"`), never plain text. It lets the editor pick an internal page OR paste an external URL, and tick "Open in a new tab". At markup stage output it with the theme helper `cta_attrs($button['link'])` (inc/cta.php), which prints `href` (+ `target`/`rel` when ticked) and falls back to `href="#"` when empty. Plain "text" stays only for links that are always external and not CTAs (socials, app-store URLs, file/PDF URLs).
   - Single static link, no visible text at all (e.g. a plain URL field) → plain "text" field.
 - Background image → image field, applied via inline style at markup stage (not this stage's concern)
 
@@ -130,6 +131,7 @@ CONTENT ENTRY (after the JSON + template stub are done):
   - menu: POST `/?rest_route=/wp/v2/menus` {name, locations:["main"]}, then `/wp/v2/menu-items` per page
   - Use `/?rest_route=` instead of `/wp-json/` — it works even before pretty permalinks are set.
   - Sync ACF Local JSON first (Field Groups → "Sync available" → Import per group).
+  - After changing a group's JSON, verify on the page edit screen that the new field types actually appear. If a group stays "Saved" and never shows "Sync available", import its JSON through ACF → Tools → Import (it overwrites the group with the same key; content is kept because field keys/names don't change).
 - WordPress SVG uploads are blocked by default — icons that are SVG in Figma are better kept in the theme code than as ACF image fields.
 
 FILENAME & TEMPLATE RULES:
