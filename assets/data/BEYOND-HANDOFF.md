@@ -106,6 +106,8 @@ Link για Figma MCP: `https://www.figma.com/design/bC2o6eJuE1L3iHozaytmXz/?nod
   - **GTM (GTM-WCDTW4CX, λογαριασμός «Helexpo Analytics», access με conceptmaniax@gmail.com):** έτοιμο στο workspace **«BEYOND new site - Complianz consent (publish at launch)»**, ΧΩΡΙΣ publish. Triggers «Complianz - Statistics consent» (`cmplz_event_statistics`) → tag «Beyond Tag - G-3DTY2F08CP»· «Complianz - Marketing consent» (`cmplz_event_marketing`) → tag «Facebook Pixel». Δοκιμασμένο σε Preview στο staging (πριν consent: τίποτα· Accept: GA4 + Pixel· επόμενη σελίδα: ξανά· Deny: τίποτα).
   - ⚠️ **ΣΤΟ LAUNCH: Submit/Publish αυτό το workspace.** Όχι νωρίτερα: το παλιό live site δεν στέλνει `cmplz_event_*` (το Complianz του φορτώνει το GA μόνο του), άρα θα σταματούσαν GA + Pixel στο live.
 - **Σελίδες:** Cookie Policy (`/cookie-policy/`, κείμενο από το παλιό `/about-cookies/`, template `page.php`), 404 (`404.php`, χωρίς Figma).
+- **Privacy Policy:** EN `/privacy-policy/` (ID 3) + GR μετάφραση WPML `/el/privacy-policy/` (ID 300), κείμενο από τα PDF της HELEXPO (Έκδοση 2, 01/03/2026) χωρίς εξώφυλλο/περιεχόμενα. Δηλωμένη στο Complianz ως Privacy Statement (link στο banner).
+- **Solution Providers:** τα 2 «Download the exhibitor kit» → `BEYOND-2027-InfoKit-EN.pdf` (Media ID 298). Τα 4 PDF της ενότητας Documents εκκρεμούν. Σε κουμπιά CTA, link σε .pdf κατεβάζει το αρχείο (`download`).
 
 ## 7d. Hero αρχικής = video (Δεκ 2026)
 - ACF «Hero | Home» (`hero__home`): video_type (Vimeo/YouTube), vimeo (ID ή ID/hash), youtube (link ή ID), video_fallback_image (poster· αλλιώς featured image).
