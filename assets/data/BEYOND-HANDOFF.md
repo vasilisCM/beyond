@@ -102,3 +102,9 @@ Link για Figma MCP: `https://www.figma.com/design/bC2o6eJuE1L3iHozaytmXz/?nod
   - Τα χρώματα/κείμενα του banner αποθηκεύονται στο banner record (endpoint `do_action/update_banner_data`), όχι στα γενικά fields — αλλάζουν από Consent Banner → Colors/Texts.
   - **Εκκρεμεί στο GTM container (θέλει access):** τα tags GA4 και Meta Pixel φορτώνουν ακόμα πριν τη συγκατάθεση. Πρέπει να πυροδοτούνται με custom-event triggers `cmplz_event_statistics` (GA4) και `cmplz_event_marketing` (Pixel) αντί για All Pages, ή με Consent Mode.
 - **Σελίδες:** Cookie Policy (`/cookie-policy/`, κείμενο από το παλιό `/about-cookies/`, template `page.php`), 404 (`404.php`, χωρίς Figma).
+
+## 7d. Hero αρχικής = video (Δεκ 2026)
+- ACF «Hero | Home» (`hero__home`): video_type (Vimeo/YouTube), vimeo (ID ή ID/hash), youtube (link ή ID), video_fallback_image (poster· αλλιώς featured image).
+- Τρέχον βίντεο: Vimeo `1252007685` (1920×1080). Vimeo: Embed only, embed μόνο σε `beyond.conceptmaniax.gr` + `beyond-expo.gr` (καλύπτει και www).
+- `src/js/logic/heroVideo.js` (@vimeo/player): autoplay muted (οι browsers δεν επιτρέπουν autoplay με ήχο), loop, controls=0, `dnt=1` (χωρίς cookies → παίζει πριν το Complianz), υψηλότερη διαθέσιμη ποιότητα, pause όταν βγαίνει από την οθόνη, χωρίς autoplay σε prefers-reduced-motion. Δικά μας κουμπιά play/pause + ήχος κάτω αριστερά.
+- Τα γραφικά KV (CONVERT…, ημερομηνία, Organised by) αφαιρέθηκαν από το hero — υπάρχουν μέσα στο ίδιο το βίντεο.
