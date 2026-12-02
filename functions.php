@@ -21,6 +21,11 @@ add_filter('use_block_editor_for_post', '__return_false');
 add_filter('big_image_size_threshold', '__return_false');
 add_filter('use_widgets_block_editor', '__return_false');
 
+// Featured image box on pages/posts — inner-page heroes use the featured image as their background
+add_action('after_setup_theme', function () {
+  add_theme_support('post-thumbnails');
+});
+
 // Menus
 function theme_menus()
 {
