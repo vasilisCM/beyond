@@ -1537,7 +1537,7 @@ body:has(.hamburger--pressed) .header .header__social a {
 .lang-switcher--open .lang-switcher__current:after {
   transform: rotate(180deg);
 }
-.lang-switcher__list {
+.lang-switcher .lang-switcher__list {
   margin: 0;
   padding: 0;
   border: none;

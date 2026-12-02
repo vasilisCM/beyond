@@ -985,7 +985,8 @@
     transform: rotate(180deg);
   }
 
-  &__list {
+  // nested selector: beats the header's generic `.header ul` reset
+  & &__list {
     @include clear-styles;
     position: absolute;
     top: 100%;
