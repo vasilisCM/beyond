@@ -1,139 +1,147 @@
 // Home (front-page.php)
 
-// Hero: featured image + KV artwork (desktop 1920×829 under a 121px header; mobile 390×560 under 72px)
+// Hero: fullscreen video (Vimeo / YouTube) under the fixed header, poster image until it plays
 .hero-home {
+  --header-h: #{cross-media(72px, $box, 121px)};
+  --video-ratio: 1.7778; // 16:9 until the player reports the real size
   position: relative;
   padding: 0;
-  margin-top: cross-media(72px, $box, 121px);
-  height: cross-media(560px, $box, 829px);
-  background-color: $primary;
-  // Figma crop of the KV image (desktop): image is 216.37% of the hero width, prism centred under the title
-  background-position: 32.77% 59.13%;
-  background-size: 216.37% auto;
-  background-repeat: no-repeat;
+  margin-top: var(--header-h);
+  height: calc(100svh - var(--header-h));
+  min-height: 320px;
   overflow: hidden;
-
-  @include view(md-max) {
-    background-position: center;
-    background-size: cover;
-  }
-
-  // Desktop: always keep the Figma proportion (1920×829). The image crop and every artwork piece are in % of the hero,
-  // so the whole KV scales as one poster — the prism stays behind the shaded "E" and is never cut top/bottom.
-  @media (min-width: 1025px) {
-    height: auto;
-    aspect-ratio: 1920 / 829;
-  }
+  background-color: $primary;
+  container-type: size;
 
   @include view(xxl) {
-    margin-top: cross-media(121px, 3840px, calc(121px * $xxl-scale));
+    --header-h: #{cross-media(121px, 3840px, calc(121px * $xxl-scale))};
   }
 
-  // Title art box = CONVERT (907×120) + "intelligence into Business" below it (total 907×260)
-  &__title {
+  &__poster {
     position: absolute;
-    left: 24.03%; // Figma x=461.5 of 1920 (not centred) — keeps the shaded part of the "E" just left of the prism edge
-    top: 34.6%;
-    width: 47.25%;
-    aspect-ratio: 907 / 260;
-    margin: 0;
+    inset: 0;
+    z-index: 1;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    transition: opacity ease 600ms;
+  }
 
-    @include view(md-max) {
-      left: $padding-inline-mob;
-      top: 96px;
-      width: calc(100% - #{$padding-inline-mob * 2});
-      max-width: 520px;
-    }
+  &.is-playing &__poster {
+    opacity: 0;
+  }
 
-    & img {
+  // Cover: the player is scaled so it always fills the hero (edges are cropped, like background-size: cover)
+  &__video {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    & iframe,
+    & > div,
+    & [data-hero-player] {
       position: absolute;
-      display: block;
-      height: auto;
+      top: 50%;
+      left: 50%;
+      width: max(100cqw, calc(100cqh * var(--video-ratio)));
+      height: max(100cqh, calc(100cqw / var(--video-ratio)));
+      border: 0;
+      transform: translate(-50%, -50%);
+    }
+
+    // Vimeo puts its iframe inside the mount div: just fill it (YouTube replaces the div with the iframe)
+    & [data-hero-player] iframe {
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      transform: none;
     }
   }
 
-  &__convert {
-    left: 0;
-    top: 0;
-    width: 100%;
-  }
-
-  &__intelligence {
-    left: 15.3%;
-    top: 54.6%;
-    width: 46.4%;
-  }
-
-  &__into {
-    left: 64.4%;
-    top: 65%;
-    width: 7.4%;
-  }
-
-  &__business {
-    left: 64.4%;
-    top: 80.8%;
-    width: 34.7%;
-  }
-
-  &__date {
+  // Our buttons (bottom right)
+  &__controls {
     position: absolute;
-    left: 6.45%;
-    bottom: 7%;
-    width: 24.3%;
-
-    @include view(md-max) {
-      left: $padding-inline-mob;
-      bottom: 105px;
-      width: 290px;
-      max-width: calc(100% - #{$padding-inline-mob * 2});
-    }
-  }
-
-  &__logos {
-    position: absolute;
-    right: 4.3%;
-    bottom: 7.9%; // bottom edge in line with the "1–3 APRIL 2027" text of the date artwork
-    width: 23%;
-
-    @include view(md-max) {
-      left: $padding-inline-mob;
-      right: auto;
-      bottom: 24px;
-      width: 270px;
-    }
-  }
-
-  &__date img {
-    display: block;
-    width: 100%;
-  }
-
-  // "Organised by" (live text) + transparent logos strip
-  &__logos {
+    right: $padding-inline-mob;
+    bottom: cross-media(20px, $box, 40px);
+    z-index: 2;
     display: flex;
-    align-items: center;
-    gap: 6.2%;
-    color: $white;
+    gap: 12px;
 
-    & img {
-      display: block;
-      flex: 1;
-      min-width: 0;
-      height: auto;
+    @include view(lg-min) {
+      right: cross-media(40px, $box, 56px);
     }
   }
 
-  &__logos-label {
-    flex: none;
-    font-size: cross-media(13px, $box, 16px);
-    line-height: 1;
-    white-space: nowrap;
+  &__control {
+    @include clear-styles;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 52px;
+    height: 52px;
+    padding-inline: 14px;
+    border: 1.5px solid rgba($white, 0.7);
+    border-radius: 999px;
+    background-color: rgba($ink, 0.45);
+    color: $white;
+    cursor: pointer;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    transition:
+      background-color ease 300ms,
+      color ease 300ms,
+      border-color ease 300ms;
 
-    // scales with the hero on desktop (16px at 1920)
-    @media (min-width: 1025px) {
-      font-size: max(11px, calc(100vw * 16 / 1920));
+    &:hover,
+    &:focus-visible {
+      border-color: $accent;
+      background-color: $accent;
+      color: $ink;
     }
+
+    &:focus-visible {
+      outline: 2px solid $white;
+      outline-offset: 3px;
+    }
+  }
+
+  &__icon {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+  }
+
+  // Icon states
+  &__icon--play,
+  &.is-playing &__icon--pause {
+    display: block;
+  }
+
+  &__icon--pause,
+  &.is-playing &__icon--play {
+    display: none;
+  }
+
+  &__icon--muted,
+  &__icon--sound {
+    display: none;
+  }
+
+  &.is-muted &__icon--muted,
+  &:not(.is-muted) &__icon--sound {
+    display: block;
+  }
+
+  // "Sound on" hint next to the speaker while muted
+  &__sound-label {
+    display: none;
+    letter-spacing: 0.08em;
+  }
+
+  &.is-muted &__sound-label {
+    display: inline;
   }
 }
 

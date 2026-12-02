@@ -2,7 +2,7 @@ import Carousel from "../logic/carousel.js";
 import Tabs from "../logic/tabs.js";
 import Accordion from "../logic/accordion.js";
 import GalleryLightbox from "../logic/galleryLightbox.js";
-import heroReveal from "../logic/heroReveal.js";
+import heroVideo from "../logic/heroVideo.js";
 
 function home() {
   console.log("Home");
@@ -19,11 +19,8 @@ function home() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  // Hide the hero words while the loader still covers the page, play them once it is gone
-  const reveal = heroReveal([".hero-home__intelligence", ".hero-home__into", ".hero-home__business"]);
+  // Start the hero video right away (it buffers behind the loader)
+  heroVideo();
 
-  document.addEventListener("loaderDone", () => {
-    reveal.play();
-    home();
-  });
+  document.addEventListener("loaderDone", home);
 });

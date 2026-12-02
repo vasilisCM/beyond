@@ -3,22 +3,51 @@
 <?php $img = get_template_directory_uri() . '/assets/img'; ?>
 
 <main>
-  <!-- Hero: featured image + KV artwork -->
-  <section class="first-section hero-home" style="background-image: url('<?php echo get_the_post_thumbnail_url(get_the_ID(), 'full'); ?>');">
-    <h1 class="hero-home__title">
-      <span class="screen-reader-text">CONVERT Intelligence into Business</span>
-      <img class="hero-home__convert" src="<?php echo $img; ?>/kv-convert.svg" alt="">
-      <img class="hero-home__intelligence" src="<?php echo $img; ?>/kv-intelligence.svg" alt="">
-      <img class="hero-home__into" src="<?php echo $img; ?>/kv-into.svg" alt="">
-      <img class="hero-home__business" src="<?php echo $img; ?>/kv-business.svg" alt="">
-    </h1>
-    <div class="hero-home__date">
-      <img src="<?php echo $img; ?>/kv-date.svg" alt="">
-    </div>
-    <div class="hero-home__logos">
-      <span class="medium hero-home__logos-label"><?php _e('Organised by', 'boilerplate'); ?></span>
-      <img src="<?php echo $img; ?>/organisers-logos.png" alt="BeBest, HELEXPO, Industry Disruptors">
-    </div>
+  <!-- Hero: fullscreen video (Vimeo or YouTube). Autoplays muted; our own play/pause + sound buttons -->
+  <?php
+  $hero = get_field('hero__home');
+  $video_type = 'vimeo';
+  $video_id = '';
+  $poster = get_the_post_thumbnail_url(get_the_ID(), 'full');
+  if ($hero) {
+    if ($hero['video_type']) {
+      $video_type = $hero['video_type'];
+    }
+    if ($video_type === 'youtube') {
+      $video_id = trim($hero['youtube']);
+      // Accept a full YouTube link or just the ID
+      if (preg_match('/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/', $video_id, $matches)) {
+        $video_id = $matches[1];
+      }
+    } else {
+      // Accept "123456789", "123456789/hash" or a full vimeo.com link
+      $video_id = preg_replace('#^https?://(www\.)?(player\.)?vimeo\.com/(video/)?#', '', trim($hero['vimeo']));
+      $video_id = trim(preg_replace('#[?\#].*$#', '', $video_id), '/'); // drop ?share=copy etc.
+    }
+    if ($hero['video_fallback_image']) {
+      $poster = $hero['video_fallback_image'];
+    }
+  }
+  ?>
+  <section class="first-section hero-home<?php if ($video_id) { ?> hero-home--video<?php } ?>" data-hero-video="<?php echo esc_attr($video_type); ?>" data-video-id="<?php echo esc_attr($video_id); ?>">
+    <h1 class="screen-reader-text">BEYOND — Convert Intelligence into Business</h1>
+    <div class="hero-home__poster" style="background-image: url('<?php echo esc_url($poster); ?>');" aria-hidden="true"></div>
+    <?php if ($video_id) { ?>
+      <div class="hero-home__video" aria-hidden="true">
+        <div class="hero-home__player" data-hero-player></div>
+      </div>
+      <div class="hero-home__controls">
+        <button class="hero-home__control hero-home__control--play" type="button" data-hero-play aria-label="<?php esc_attr_e('Pause video', 'boilerplate'); ?>" data-label-play="<?php esc_attr_e('Play video', 'boilerplate'); ?>" data-label-pause="<?php esc_attr_e('Pause video', 'boilerplate'); ?>">
+          <svg class="hero-home__icon hero-home__icon--pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
+          <svg class="hero-home__icon hero-home__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" /></svg>
+        </button>
+        <button class="hero-home__control hero-home__control--sound" type="button" data-hero-sound aria-label="<?php esc_attr_e('Turn sound on', 'boilerplate'); ?>" data-label-on="<?php esc_attr_e('Turn sound on', 'boilerplate'); ?>" data-label-off="<?php esc_attr_e('Mute', 'boilerplate'); ?>">
+          <svg class="hero-home__icon hero-home__icon--muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" /><path d="M16 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+          <svg class="hero-home__icon hero-home__icon--sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" /><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+          <span class="hero-home__sound-label button bold uppercase"><?php _e('Sound on', 'boilerplate'); ?></span>
+        </button>
+      </div>
+    <?php } ?>
   </section>
 
   <!-- Intro -->

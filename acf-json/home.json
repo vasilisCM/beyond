@@ -3,6 +3,150 @@
     "title": "Home",
     "fields": [
         {
+            "key": "field_cabaeba8e4f75",
+            "label": "Hero",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_bbb1f282e4228",
+            "label": "Hero | Home",
+            "name": "hero__home",
+            "aria-label": "",
+            "type": "group",
+            "instructions": "Fullscreen video. It starts automatically without sound; visitors can pause it and turn the sound on.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_7b7de0e8e4feb",
+                    "label": "Video source",
+                    "name": "video_type",
+                    "aria-label": "",
+                    "type": "button_group",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "vimeo": "Vimeo",
+                        "youtube": "YouTube"
+                    },
+                    "default_value": "vimeo",
+                    "return_format": "value",
+                    "allow_null": 0,
+                    "allow_in_bindings": 0,
+                    "layout": "horizontal"
+                },
+                {
+                    "key": "field_24cd3e45b9d09",
+                    "label": "Vimeo video ID",
+                    "name": "vimeo",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "The number at the end of the Vimeo link, e.g. 123456789 for vimeo.com/123456789. For an unlisted video, also paste the part after the slash: 123456789/abcdef1234.",
+                    "required": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_7b7de0e8e4feb",
+                                "operator": "==",
+                                "value": "vimeo"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "allow_in_bindings": 0,
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_bc192e2824f4d",
+                    "label": "YouTube video",
+                    "name": "youtube",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "YouTube link or ID (e.g. https://www.youtube.com/watch?v=XXXXXXXXXXX).",
+                    "required": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_7b7de0e8e4feb",
+                                "operator": "==",
+                                "value": "youtube"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "allow_in_bindings": 0,
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_42567a2438592",
+                    "label": "Poster image",
+                    "name": "video_fallback_image",
+                    "aria-label": "",
+                    "type": "image",
+                    "instructions": "Shown until the video starts playing (and if it cannot play). If empty, the page's featured image is used.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "url",
+                    "library": "all",
+                    "min_width": "",
+                    "min_height": "",
+                    "min_size": "",
+                    "max_width": "",
+                    "max_height": "",
+                    "max_size": "",
+                    "mime_types": "",
+                    "allow_in_bindings": 0,
+                    "preview_size": "medium"
+                }
+            ]
+        },
+        {
             "key": "field_b1ef18305be3b",
             "label": "Intro",
             "name": "",
@@ -1194,5 +1338,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1796205612
+    "modified": 1796213905
 }
