@@ -9,6 +9,11 @@ if (!function_exists('cta_attrs')) {
       return;
     }
     echo 'href="' . esc_url($link['url']) . '"';
+    // PDFs (e.g. the exhibitor kit from the Media Library) download instead of opening
+    if (preg_match('/\.pdf$/i', (string) parse_url($link['url'], PHP_URL_PATH))) {
+      echo ' download';
+      return;
+    }
     if (!empty($link['target'])) {
       echo ' target="' . esc_attr($link['target']) . '" rel="noopener"';
     }
