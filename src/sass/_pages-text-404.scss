@@ -65,6 +65,35 @@
     & strong {
       color: $white;
     }
+
+    & em {
+      color: rgba($white, 0.6);
+    }
+
+    // Tables (e.g. Privacy Policy annex): scroll sideways on small screens instead of squeezing
+    & table {
+      display: block;
+      width: 100%;
+      overflow-x: auto;
+      border-collapse: collapse;
+      font-size: cross-media(14px, $box, 16px);
+      line-height: 1.5;
+    }
+
+    & th,
+    & td {
+      min-width: 160px;
+      padding: 12px 16px;
+      border: 1px solid rgba($white, 0.2);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    & th {
+      background-color: rgba($white, 0.08);
+      color: $white;
+      font-weight: 700;
+    }
   }
 }
 

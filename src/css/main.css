@@ -3376,6 +3376,29 @@ h2,
 .text-page__content strong {
   color: #fff;
 }
+.text-page__content em {
+  color: rgba(255, 255, 255, 0.6);
+}
+.text-page__content table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: clamp(14px, 1.3559322034vw, 16px);
+  line-height: 1.5;
+}
+.text-page__content th, .text-page__content td {
+  min-width: 160px;
+  padding: 12px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  text-align: left;
+  vertical-align: top;
+}
+.text-page__content th {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-weight: 700;
+}
 
 .error-404 {
   display: flex;
