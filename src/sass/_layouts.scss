@@ -5,6 +5,11 @@
   top: 0;
   transition: background-color ease 300ms;
 
+  // Logged-in users: sit below the WP admin bar instead of under it
+  .admin-bar & {
+    top: var(--wp-admin--admin-bar--height, 32px);
+  }
+
   &__container {
     position: relative;
     z-index: 2;

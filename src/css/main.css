@@ -668,6 +668,9 @@ h4 {
   top: 0;
   transition: background-color ease 300ms;
 }
+.admin-bar .header {
+  top: var(--wp-admin--admin-bar--height, 32px);
+}
 .header__container {
   position: relative;
   z-index: 2;
