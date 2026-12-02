@@ -23,6 +23,8 @@ add_filter('use_widgets_block_editor', '__return_false');
 
 // Featured image box on pages/posts — inner-page heroes use the featured image as their background
 add_theme_support('post-thumbnails');
+// <title> is printed by WordPress / Rank Math (the theme has no hardcoded <title>)
+add_theme_support('title-tag');
 add_post_type_support('page', 'thumbnail');
 
 // CTA link helper (cta_attrs)
