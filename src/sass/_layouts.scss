@@ -1022,5 +1022,13 @@
       background-color: $lavender;
       color: $secondary;
     }
+
+    // No translation of this page yet: shown, not clickable
+    &--disabled,
+    &--disabled:hover {
+      background-color: transparent;
+      color: rgba($ink, 0.4);
+      cursor: default;
+    }
   }
 }

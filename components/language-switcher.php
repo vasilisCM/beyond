@@ -1,6 +1,6 @@
 <?php
 // WPML language switcher (Figma: "Select language: UK ▾"). Languages come from WPML → Languages.
-// Shows the current language; the others open in a small dropdown. Missing translations link to that language's home page.
+// Shows the current language; the others open in a small dropdown. A language with no translation of this page is listed but not clickable (becomes a link once the translation exists).
 $languages = apply_filters('wpml_active_languages', null, 'skip_missing=0&orderby=custom');
 $language_labels = array('en' => 'UK', 'el' => 'GR'); // Figma labels; any other language shows its code
 $current_language = null;
@@ -31,7 +31,11 @@ if ($languages) {
       <ul class="lang-switcher__list">
         <?php foreach ($other_languages as $language) { ?>
           <li>
-            <a class="lang-switcher__link" href="<?php echo esc_url($language['url']); ?>" hreflang="<?php echo esc_attr($language['default_locale']); ?>" lang="<?php echo esc_attr($language['language_code']); ?>" title="<?php echo esc_attr($language['native_name']); ?>"><?php echo $language['label']; ?></a>
+            <?php if (empty($language['missing'])) { ?>
+              <a class="lang-switcher__link" href="<?php echo esc_url($language['url']); ?>" hreflang="<?php echo esc_attr($language['default_locale']); ?>" lang="<?php echo esc_attr($language['language_code']); ?>" title="<?php echo esc_attr($language['native_name']); ?>"><?php echo $language['label']; ?></a>
+            <?php } else { ?>
+              <span class="lang-switcher__link lang-switcher__link--disabled" aria-disabled="true" title="<?php echo esc_attr($language['native_name']); ?>"><?php echo $language['label']; ?></span>
+            <?php } ?>
           </li>
         <?php } ?>
       </ul>

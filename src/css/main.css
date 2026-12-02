@@ -1577,6 +1577,11 @@ body:has(.hamburger--pressed) .header .header__social a {
   background-color: #f4f2fd;
   color: #7545e7;
 }
+.lang-switcher__link--disabled, .lang-switcher__link--disabled:hover {
+  background-color: transparent;
+  color: rgba(15, 13, 58, 0.4);
+  cursor: default;
+}
 
 .loader {
   display: grid;
