@@ -5,6 +5,7 @@ import backToTop from "./global/backToTop.js";
 import toggleSearchForm from "./global/toggleSearchForm.js";
 import countdown from "./global/countdown.js";
 import counter from "./global/counter.js";
+import languageSwitcher from "./global/languageSwitcher.js";
 
 function global() {
   loader(".body", ".loader", ".loader__spinner");
@@ -18,6 +19,7 @@ function global() {
   toggleSearchForm();
   countdown();
   counter();
+  languageSwitcher();
   backToTop(".back-to-top", "back-to-top--visible");
 }
 

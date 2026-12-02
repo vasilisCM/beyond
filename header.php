@@ -61,9 +61,7 @@ $social_icons = array('facebook' => 'ic-fb', 'instagram' => 'ic-ig', 'linkedin' 
           </div>
         <?php } ?>
         <div class="header__language">
-          <span class="header__label"><?php _e('Select language:', 'boilerplate'); ?></span>
-          <?php do_action('wpml_add_language_selector'); ?>
-          <span class="header__language-current">UK</span>
+          <?php get_template_part('components/language-switcher'); ?>
         </div>
       </div>
 
@@ -87,5 +85,9 @@ $social_icons = array('facebook' => 'ic-fb', 'instagram' => 'ic-ig', 'linkedin' 
       )
     );
     ?>
+    <!-- Mobile: language switcher under the links (desktop shows it in the header) -->
+    <div class="main-menu__language hidden-desktop text-s medium">
+      <?php get_template_part('components/language-switcher'); ?>
+    </div>
     <div class="main-menu__event primary-bg accent text-center uppercase bold"><?php echo $event_text; ?></div>
   </nav>

@@ -121,19 +121,7 @@
     opacity: 0.66;
   }
 
-  &__language-current {
-    font-size: cross-media(14px, $box, 15.7px);
-    letter-spacing: 0.08em;
 
-    &:after {
-      content: "";
-      display: inline-block;
-      margin-left: 8px;
-      border-inline: 5px solid transparent;
-      border-top: 5px solid currentColor;
-      vertical-align: middle;
-    }
-  }
 
   & .hamburger {
     grid-column: 3;
@@ -219,6 +207,13 @@
     & ul {
       display: none;
     }
+  }
+
+  &__language {
+    display: flex;
+    justify-content: center;
+    margin: cross-media(32px, $box, 40px) 0 auto; // right under the links, as in Figma
+    color: $ink;
   }
 
   &__event {
@@ -943,3 +938,83 @@
 
 //   }
 // }
+
+// WPML language switcher (header on desktop, menu overlay on mobile) — Figma "Select language: UK ▾"
+.lang-switcher {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: cross-media(10px, $box, 12px);
+
+  &__label {
+    opacity: 0.66;
+  }
+
+  &__current,
+  &__link {
+    @include clear-styles;
+    color: inherit;
+    font-family: inherit;
+    font-size: cross-media(14px, $box, 15.7px);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 1.3;
+    cursor: pointer;
+
+    @include view(xxl) {
+      font-size: cross-media(15.7px, 3840px, calc(15.7px * $xxl-scale));
+    }
+  }
+
+  &__current:after {
+    content: "";
+    display: inline-block;
+    margin-left: 8px;
+    border-inline: 5px solid transparent;
+    border-top: 5px solid currentColor;
+    vertical-align: middle;
+    transition: transform ease 300ms;
+  }
+
+  &--open &__current:after {
+    transform: rotate(180deg);
+  }
+
+  &__list {
+    @include clear-styles;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 2;
+    min-width: 64px;
+    margin-top: 8px;
+    padding: 6px;
+    list-style: none;
+    border-radius: 10px;
+    background-color: $white;
+    box-shadow: 0 8px 24px rgba($black, 0.2);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: all ease 200ms;
+  }
+
+  &--open &__list {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+
+  &__link {
+    display: block;
+    padding: 6px 12px;
+    border-radius: 6px;
+    color: $ink;
+    text-align: center;
+
+    &:hover {
+      background-color: $lavender;
+      color: $secondary;
+    }
+  }
+}
