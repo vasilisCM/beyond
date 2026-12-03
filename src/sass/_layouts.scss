@@ -1037,3 +1037,52 @@
     }
   }
 }
+
+// Footer bottom (Figma "Footer bottom · Desktop/Mobile"): blue bar, copyright left, legal links right
+.footer-bottom {
+  color: $white;
+  font-size: 14px;
+  line-height: 1.5;
+
+  &__container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 32px;
+    padding-block: 24px;
+
+    @include view(md-max) {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+
+  &__copyright {
+    margin: 0;
+  }
+
+  & a {
+    color: $white;
+    transition: color ease 300ms;
+
+    &:hover {
+      color: $accent;
+    }
+  }
+
+  &__credit {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 32px;
+
+    @include view(md-max) {
+      gap: 8px 24px;
+    }
+  }
+}

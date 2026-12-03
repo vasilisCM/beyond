@@ -72,6 +72,26 @@ $img = get_template_directory_uri() . '/assets/img';
     </div>
   </div>
 
+  <!-- Footer bottom: copyright + legal links (Global → Footer bottom) -->
+  <?php $footer_bottom = get_field('footer_bottom', 'option'); ?>
+  <?php if ($footer_bottom) { ?>
+    <div class="footer-bottom primary-bg">
+      <div class="boxed centered footer-bottom__container">
+        <p class="footer-bottom__copyright">
+          <?php echo esc_html($footer_bottom['copyright']); ?>
+          <?php if (!empty($footer_bottom['credit']['url'])) { ?><a class="footer-bottom__credit" <?php cta_attrs($footer_bottom['credit']); ?>><?php echo esc_html($footer_bottom['credit']['title']); ?></a><?php } ?>
+        </p>
+        <?php if ($footer_bottom['links']) { ?>
+          <nav class="footer-bottom__links" aria-label="<?php esc_attr_e('Legal', 'boilerplate'); ?>">
+            <?php foreach ($footer_bottom['links'] as $item) { ?>
+              <?php if (!empty($item['link']['url'])) { ?><a <?php cta_attrs($item['link']); ?>><?php echo esc_html($item['link']['title']); ?></a><?php } ?>
+            <?php } ?>
+          </nav>
+        <?php } ?>
+      </div>
+    </div>
+  <?php } ?>
+
   <!-- Loader  -->
   <?php include 'components/loader.php'; ?>
 

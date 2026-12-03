@@ -1586,6 +1586,50 @@ body:has(.hamburger--pressed) .header .header__countdown .accent {
   cursor: default;
 }
 
+.footer-bottom {
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.footer-bottom__container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
+  padding-block: 24px;
+}
+@media only screen and (max-width: 1024px) {
+  .footer-bottom__container {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+.footer-bottom__copyright {
+  margin: 0;
+}
+.footer-bottom a {
+  color: #fff;
+  transition: color ease 300ms;
+}
+.footer-bottom a:hover {
+  color: #f8f800;
+}
+.footer-bottom__credit {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.footer-bottom__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 32px;
+}
+@media only screen and (max-width: 1024px) {
+  .footer-bottom__links {
+    gap: 8px 24px;
+  }
+}
+
 .loader {
   display: grid;
   place-content: center;
