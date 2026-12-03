@@ -29,6 +29,7 @@ add_post_type_support('page', 'thumbnail');
 
 // CTA link helper (cta_attrs)
 require_once get_template_directory() . '/inc/cta.php';
+require_once get_template_directory() . '/inc/import-docs.php'; // TEMPORARY
 
 // Menus
 function theme_menus()
