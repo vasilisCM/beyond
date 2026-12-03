@@ -114,3 +114,13 @@ Link για Figma MCP: `https://www.figma.com/design/bC2o6eJuE1L3iHozaytmXz/?nod
 - Τρέχον βίντεο: Vimeo `1252007685` (1920×1080). Vimeo: Embed only, embed μόνο σε `beyond.conceptmaniax.gr` + `beyond-expo.gr` (καλύπτει και www).
 - `src/js/logic/heroVideo.js` (@vimeo/player): autoplay muted (οι browsers δεν επιτρέπουν autoplay με ήχο), loop, controls=0, `dnt=1` (χωρίς cookies → παίζει πριν το Complianz), υψηλότερη διαθέσιμη ποιότητα, pause όταν βγαίνει από την οθόνη, χωρίς autoplay σε prefers-reduced-motion. Δικά μας κουμπιά play/pause + ήχος κάτω αριστερά.
 - Τα γραφικά KV (CONVERT…, ημερομηνία, Organised by) αφαιρέθηκαν από το hero — υπάρχουν μέσα στο ίδιο το βίντεο.
+
+## 7e. Ελληνικά (WPML) & νέα κείμενα (03/12/2026)
+- Πηγή κειμένων: `BEYOND_2027_Nea_Keimena_Site.docx` + `Nea_keimena_Beyond_about_programm_1.docx` (ο πελάτης). Αγγλικά = προεπιλογή, ελληνικά = μετάφραση WPML στο `/el/`.
+- EN αλλαγές από το docx: Home τίτλος με κόμμα, «European solution providers», «Defence & Dual-Use»· Solution Providers +«Strategic positioning…», «European AI Solutions Catalogue»· Hosted Buyers «health and defence», «Apply as a hosted buyer»· Catalogue κείμενο/κουμπί «Get listed», **τίτλος σελίδας → «European AI Solutions Catalogue»** (slug ίδιο). Ορθογραφία EN ενιαία σε British (organised, specialised, personalised…). Global: emails footer διορθώθηκαν (Solution Providers: beyond@helexpo.gr, Partnerships: info@be-best.gr), newsletter «…every two weeks.»
+- GR σελίδες (IDs): Αρχική 303, Σχετικά 305, Πάροχοι Λύσεων 307, Hosted Buyers 309, Κατάλογος 319, Επίσκεψη 321, Πρόγραμμα 323, Πολιτική Απορρήτου 300, Πολιτική Cookies 332 (κείμενο από το παλιό /el/about-cookies/). Ίδια slugs με τα EN. Μενού: WPML Menus sync. Global (ACF options) έχει ξεχωριστές τιμές ανά γλώσσα — συμπληρωμένες.
+- Theme strings (_e/__ 'boilerplate'): `languages/el.po` + `el.mo` (`load_theme_textdomain`). Νέα string → πρόσθεσέ το και ξαναφτιάξε το .mo.
+- Δεν μπήκαν (δεν υπάρχουν πεδία/design ή είναι σε [ ] = «όταν επιβεβαιωθούν»): 4η κάρτα Home «Showcase your product / Get listed», πακέτο Solution Provider [€5,000] / shared showcase / founding rate [date], Visit Business & Group Pass [price] + «You don't pay to get in…», κουμπιά «Get your Business Pass · Bring your team» στο Visit.
+- Redirect: παλιό Startup Village (`/beyond-startup-village-2026-be-part-of-innovation/`, `/startup-application-form-beyond-startup-village/`) → `/solution-providers/`.
+- ⚠️ Εκκρεμεί: Complianz banner στα ελληνικά — θέλει WPML String Translation, που σταμάτησε («not enough PHP memory» → αύξηση memory_limit στο Plesk).
+- ⚠️ Εκκρεμεί μετά το deploy: εισαγωγή PDF Documents (EN/GR) με το προσωρινό `inc/import-docs.php` (/wp-admin/?beyond_import_docs=1) και μετά αφαίρεσή του + `assets/import/`.
