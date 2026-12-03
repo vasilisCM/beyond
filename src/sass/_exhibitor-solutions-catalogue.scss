@@ -46,7 +46,7 @@
     }
   }
 
-  // Label already ends with "→" in the content, so no CSS arrow; yellow accent bar above it
+  // The "→" is split off the label in the template so it can slide on hover; yellow accent bar above it
   &__link {
     display: flex;
     flex-direction: column;
@@ -63,6 +63,16 @@
       border-radius: 2px;
       background-color: $accent;
     }
+  }
+
+  &__arrow {
+    display: inline-block;
+    transition: transform ease 300ms;
+  }
+
+  &__link:hover &__arrow,
+  &__link:focus-visible &__arrow {
+    transform: translateX(6px);
   }
 }
 

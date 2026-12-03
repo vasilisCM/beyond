@@ -3029,6 +3029,13 @@ h2,
   border-radius: 2px;
   background-color: #f8f800;
 }
+.audiences-exhibitor-solutions-catalogue__arrow {
+  display: inline-block;
+  transition: transform ease 300ms;
+}
+.audiences-exhibitor-solutions-catalogue__link:hover .audiences-exhibitor-solutions-catalogue__arrow, .audiences-exhibitor-solutions-catalogue__link:focus-visible .audiences-exhibitor-solutions-catalogue__arrow {
+  transform: translateX(6px);
+}
 
 .cta-exhibitor-solutions-catalogue {
   padding-top: clamp(32px, 4.7457627119vw, 56px);

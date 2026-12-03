@@ -42,7 +42,7 @@
               <div class="heading-ms bold"><?php echo $item['item']; ?></div>
               <div><?php echo $item['text']; ?></div>
               <?php if ($item['button']['label']) { ?>
-                <a class="bold white audiences-exhibitor-solutions-catalogue__link" <?php cta_attrs($item['button']['link']); ?>><?php echo $item['button']['label']; ?></a>
+                <a class="bold white audiences-exhibitor-solutions-catalogue__link" <?php cta_attrs($item['button']['link']); ?>><span><?php echo esc_html(trim(rtrim(trim($item['button']['label']), '→'))); ?> <span class="audiences-exhibitor-solutions-catalogue__arrow" aria-hidden="true">→</span></span></a>
               <?php } ?>
             </div>
           <?php } ?>
