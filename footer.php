@@ -78,7 +78,7 @@ $img = get_template_directory_uri() . '/assets/img';
     <div class="footer-bottom primary-bg">
       <div class="boxed centered footer-bottom__container">
         <p class="footer-bottom__copyright">
-          <?php echo esc_html($footer_bottom['copyright']); ?>
+          <?php echo esc_html(preg_replace('/©\s*\d{4}/u', '©' . date('Y'), $footer_bottom['copyright'])); // year always current ?>
           <?php if (!empty($footer_bottom['credit']['url'])) { ?><a class="footer-bottom__credit" <?php cta_attrs($footer_bottom['credit']); ?>><?php echo esc_html($footer_bottom['credit']['title']); ?></a><?php } ?>
         </p>
         <?php if ($footer_bottom['links']) { ?>

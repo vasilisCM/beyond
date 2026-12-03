@@ -575,7 +575,7 @@
                     "name": "copyright",
                     "aria-label": "",
                     "type": "text",
-                    "instructions": "Text before the credit link.",
+                    "instructions": "Text before the credit link. The year after © updates automatically every year.",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
