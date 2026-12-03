@@ -1,0 +1,71 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BEYOND theme\n"
+"Language: el\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Back to home"
+msgstr "Επιστροφή στην αρχική"
+
+msgid "Co-organised by / Under the auspices of"
+msgstr "Συνδιοργάνωση / Υπό την αιγίδα"
+
+msgid "Days"
+msgstr "Ημέρες"
+
+msgid "Hours"
+msgstr "Ώρες"
+
+msgid "Join us:"
+msgstr "Ακολούθησέ μας:"
+
+msgid "Location"
+msgstr "Τοποθεσία"
+
+msgid "Minutes"
+msgstr "Λεπτά"
+
+msgid "Mute"
+msgstr "Σίγαση"
+
+msgid "Organised by"
+msgstr "Διοργάνωση"
+
+msgid "Page not found"
+msgstr "Η σελίδα δεν βρέθηκε"
+
+msgid "Pause video"
+msgstr "Παύση βίντεο"
+
+msgid "Play video"
+msgstr "Αναπαραγωγή βίντεο"
+
+msgid "Seconds"
+msgstr "Δευτερόλεπτα"
+
+msgid "See the programme"
+msgstr "Δες το πρόγραμμα"
+
+msgid "Select language:"
+msgstr "Επίλεξε γλώσσα:"
+
+msgid "Sound on"
+msgstr "Ήχος"
+
+msgid "Subscribe here"
+msgstr "Εγγραφή"
+
+msgid "The link may be broken or the page may have moved. Let’s get you back on track."
+msgstr "Ο σύνδεσμος ίσως δεν λειτουργεί ή η σελίδα έχει μετακινηθεί. Πάμε να βρεις ξανά τον δρόμο σου."
+
+msgid "This page went beyond our map."
+msgstr "Αυτή η σελίδα βγήκε εκτός χάρτη."
+
+msgid "Turn sound on"
+msgstr "Ενεργοποίηση ήχου"
+
+msgid "Write your e-mail here"
+msgstr "Γράψε το e-mail σου εδώ"

@@ -21,6 +21,11 @@ add_filter('use_block_editor_for_post', '__return_false');
 add_filter('big_image_size_threshold', '__return_false');
 add_filter('use_widgets_block_editor', '__return_false');
 
+// Theme strings (_e/__ with 'boilerplate') — Greek in languages/el.mo, used automatically on /el/ (WPML switches the locale)
+add_action('after_setup_theme', function () {
+  load_theme_textdomain('boilerplate', get_template_directory() . '/languages');
+});
+
 // Featured image box on pages/posts — inner-page heroes use the featured image as their background
 add_theme_support('post-thumbnails');
 // <title> is printed by WordPress / Rank Math (the theme has no hardcoded <title>)
