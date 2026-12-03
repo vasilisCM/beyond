@@ -1,6 +1,32 @@
 // BEYOND shared UI — pieces repeated on several pages (buttons, panels, cards, tiles, glows).
 // Kept in one project file instead of duplicating them in every page file.
 
+// Hover gradient for boxes (cards, tiles): fades in instead of switching instantly, softer colour steps.
+// Sits on ::before behind the content; .tile keeps its ::after accent bar.
+$box-gradient: linear-gradient(110deg, #1b1b8d 0%, #2f2bb4 22%, #4334cf 40%, #5b3fdc 55%, $secondary 72%, #9149d2 86%, #af52c4 100%);
+
+@mixin hover-gradient {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-image: $box-gradient;
+    opacity: 0;
+    transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  &:hover::before,
+  &:focus-within::before {
+    opacity: 1;
+  }
+}
+
 // Alpha whites (Figma variables alpha/white-*)
 .white-85 {
   color: rgba($white, 0.85);
@@ -173,11 +199,7 @@ h2,
   padding: cross-media(24px, $box, 29px);
   border-radius: 18px;
   background-color: rgba($white, 0.1);
-  transition: background ease 300ms;
-
-  &:hover {
-    background-image: linear-gradient(90deg, #1b1b8d 0%, #4334cf 38%, $secondary 70%, #af52c4 100%);
-  }
+  @include hover-gradient;
 
   &__icon {
     margin-bottom: cross-media(16px, $box, 48px);
@@ -226,9 +248,7 @@ h2,
     }
   }
 
-  &:hover {
-    background-image: linear-gradient(90deg, #1b1b8d 0%, #4334cf 38%, $secondary 70%, #af52c4 100%);
-  }
+  @include hover-gradient;
 }
 
 // Decorative glows (Figma "Glow · left / right", ellipses + glow ring) — background only

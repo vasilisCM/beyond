@@ -1951,10 +1951,22 @@ h2,
   padding: clamp(24px, 2.4576271186vw, 29px);
   border-radius: 18px;
   background-color: rgba(255, 255, 255, 0.1);
-  transition: background ease 300ms;
+  position: relative;
+  isolation: isolate;
 }
-.card:hover {
-  background-image: linear-gradient(90deg, #1b1b8d 0%, #4334cf 38%, #7545e7 70%, #af52c4 100%);
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-image: linear-gradient(110deg, #1b1b8d 0%, #2f2bb4 22%, #4334cf 40%, #5b3fdc 55%, #7545e7 72%, #9149d2 86%, #af52c4 100%);
+  opacity: 0;
+  transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.card:hover::before, .card:focus-within::before {
+  opacity: 1;
 }
 .card__icon {
   margin-bottom: clamp(16px, 4.0677966102vw, 48px);
@@ -1976,6 +1988,8 @@ h2,
   border-radius: 14px;
   background-color: rgba(255, 255, 255, 0.05);
   transition: background ease 300ms;
+  position: relative;
+  isolation: isolate;
 }
 .tile:after {
   content: "";
@@ -1996,8 +2010,19 @@ h2,
 .tile--center:after {
   display: none;
 }
-.tile:hover {
-  background-image: linear-gradient(90deg, #1b1b8d 0%, #4334cf 38%, #7545e7 70%, #af52c4 100%);
+.tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-image: linear-gradient(110deg, #1b1b8d 0%, #2f2bb4 22%, #4334cf 40%, #5b3fdc 55%, #7545e7 72%, #9149d2 86%, #af52c4 100%);
+  opacity: 0;
+  transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.tile:hover::before, .tile:focus-within::before {
+  opacity: 1;
 }
 
 .glow {
@@ -2982,8 +3007,8 @@ h2,
     padding: clamp(44px, 1.4895833333vw, 57.2px);
   }
 }
-.audiences-exhibitor-solutions-catalogue__cards .card:first-child {
-  background-image: linear-gradient(90deg, #1b1b8d 0%, #4334cf 38%, #7545e7 70%, #af52c4 100%);
+.audiences-exhibitor-solutions-catalogue__cards .card:first-child::before {
+  opacity: 1;
 }
 .audiences-exhibitor-solutions-catalogue__cards .card__icon {
   margin-bottom: clamp(12px, 1.6949152542vw, 20px);

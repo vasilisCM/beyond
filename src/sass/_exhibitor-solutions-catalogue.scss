@@ -35,8 +35,9 @@
         padding: cross-media(44px, 3840px, calc(44px * $xxl-scale));
       }
 
-      &:first-child {
-        background-image: linear-gradient(90deg, #1b1b8d 0%, #4334cf 38%, $secondary 70%, #af52c4 100%);
+      // First card is always "on" (Figma)
+      &:first-child::before {
+        opacity: 1;
       }
     }
 
