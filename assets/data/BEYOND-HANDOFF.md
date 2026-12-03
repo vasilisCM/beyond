@@ -123,4 +123,4 @@ Link για Figma MCP: `https://www.figma.com/design/bC2o6eJuE1L3iHozaytmXz/?nod
 - Δεν μπήκαν (δεν υπάρχουν πεδία/design ή είναι σε [ ] = «όταν επιβεβαιωθούν»): 4η κάρτα Home «Showcase your product / Get listed», πακέτο Solution Provider [€5,000] / shared showcase / founding rate [date], Visit Business & Group Pass [price] + «You don't pay to get in…», κουμπιά «Get your Business Pass · Bring your team» στο Visit.
 - Redirect: παλιό Startup Village (`/beyond-startup-village-2026-be-part-of-innovation/`, `/startup-application-form-beyond-startup-village/`) → `/solution-providers/`.
 - ⚠️ Εκκρεμεί: Complianz banner στα ελληνικά — θέλει WPML String Translation, που σταμάτησε («not enough PHP memory» → αύξηση memory_limit στο Plesk).
-- ⚠️ Εκκρεμεί μετά το deploy: εισαγωγή PDF Documents (EN/GR) με το προσωρινό `inc/import-docs.php` (/wp-admin/?beyond_import_docs=1) και μετά αφαίρεσή του + `assets/import/`.
+- PDF Documents (EN/GR) + ελληνικό InfoKit ανέβηκαν στο Media Library (IDs 334–338) και συνδέθηκαν.
