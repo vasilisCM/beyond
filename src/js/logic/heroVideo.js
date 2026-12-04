@@ -76,12 +76,21 @@ export default function heroVideo(selector = "[data-hero-video]") {
     ).observe(section);
   }
 
+  // iOS Low Power Mode / data saver block autoplay: start on the visitor's first touch anywhere on the page
+  const kick = () => {
+    if (!state.playing && !state.pausedByUser) api.play();
+  };
+  ["touchstart", "pointerdown", "scroll"].forEach((evt) => window.addEventListener(evt, kick, { once: true, passive: true }));
+
   render();
 }
 
 function vimeo(mount, id, state, render, reduceMotion) {
   const player = new Player(mount, {
     url: `https://vimeo.com/${id}`, // "123456789" or "123456789/hash" (unlisted)
+    // background mode = Vimeo's own "hero video" mode: muted inline autoplay + loop, no UI. Most reliable autoplay on iOS.
+    // Sound can still be turned on with our button (setVolume).
+    background: !reduceMotion,
     autoplay: !reduceMotion,
     muted: true,
     loop: true,
@@ -112,6 +121,14 @@ function vimeo(mount, id, state, render, reduceMotion) {
   });
 
   player.ready().then(async () => {
+    // iOS sometimes ignores the autoplay flag: start it ourselves (muted, so it is allowed)
+    if (!state.pausedByUser) {
+      try {
+        await player.setVolume(0);
+        await player.play();
+      } catch (e) {}
+    }
+
     try {
       const [width, height] = await Promise.all([player.getVideoWidth(), player.getVideoHeight()]);
       if (width && height) section.style.setProperty("--video-ratio", width / height);

@@ -17,6 +17,13 @@
     --header-h: #{cross-media(121px, 3840px, calc(121px * $xxl-scale))};
   }
 
+  // Mobile / tablet / portrait screens: the hero takes the video's own ratio, so the whole video is visible (no cropped edges)
+  @media only screen and (max-width: 1024px), (orientation: portrait) {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: var(--video-ratio);
+  }
+
   &__poster {
     position: absolute;
     inset: 0;

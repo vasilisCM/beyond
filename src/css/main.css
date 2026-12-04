@@ -2234,6 +2234,13 @@ h2,
     --header-h: clamp(121px, 4.0963541667vw, 157.3px);
   }
 }
+@media only screen and (max-width: 1024px), (orientation: portrait) {
+  .hero-home {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: var(--video-ratio);
+  }
+}
 .hero-home__poster {
   position: absolute;
   inset: 0;
