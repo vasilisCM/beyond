@@ -1353,47 +1353,53 @@ body:has(.hamburger--pressed) .header .header__countdown .accent {
   max-width: 724px;
 }
 .footer__newsletter-form {
+  width: 100%;
+  text-align: left;
+}
+.footer__newsletter-form .nf-form-fields-required, .footer__newsletter-form .nf-before-form-content, .footer__newsletter-form .nf-field-label {
+  display: none;
+}
+.footer__newsletter-form .nf-form-content {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+.footer__newsletter-form nf-fields-wrap {
   display: grid;
   grid-template-columns: 258fr 466fr;
-  width: 100%;
 }
 @media only screen and (max-width: 767px) {
-  .footer__newsletter-form {
+  .footer__newsletter-form nf-fields-wrap {
     grid-template-columns: 1fr;
     gap: 12px;
   }
 }
-.footer__newsletter-button {
-  margin: 0;
-  padding: 0;
-  border: none;
-  outline: none;
-  background-color: transparent;
-  text-decoration: none;
-  list-style-type: none;
+.footer__newsletter-form nf-field:has(.nf-newsletter-submit) {
   order: -1;
-  height: clamp(52px, 5.6779661017vw, 67px);
-  background-color: rgba(255, 255, 255, 0.1);
-  color: #fff;
-  font-size: 16px;
-  cursor: pointer;
 }
 @media only screen and (max-width: 767px) {
-  .footer__newsletter-button {
+  .footer__newsletter-form nf-field:has(.nf-newsletter-submit) {
     order: 2;
   }
 }
-.footer__newsletter-button:hover {
-  background-color: rgba(255, 255, 255, 0.2);
+.footer__newsletter-form .nf-field-container {
+  margin: 0;
 }
-.footer__newsletter-field {
+.footer__newsletter-form .nf-newsletter-email .nf-field-element {
   position: relative;
-  display: flex;
-  align-items: center;
-  height: clamp(52px, 5.6779661017vw, 67px);
-  background-color: #fff;
 }
-.footer__newsletter-input {
+.footer__newsletter-form .nf-newsletter-email .nf-field-element:after {
+  content: "›";
+  position: absolute;
+  top: 50%;
+  right: clamp(20px, 3.5593220339vw, 42px);
+  transform: translateY(-50%);
+  color: #7545e7;
+  font-size: 30px;
+  line-height: 1;
+  pointer-events: none;
+}
+.footer__newsletter-form .nf-newsletter-email .nf-element {
   margin: 0;
   padding: 0;
   border: none;
@@ -1402,20 +1408,62 @@ body:has(.hamburger--pressed) .header .header__countdown .accent {
   text-decoration: none;
   list-style-type: none;
   width: 100%;
-  height: 100%;
+  height: clamp(52px, 5.6779661017vw, 67px);
   padding-inline: clamp(20px, 3.0508474576vw, 36px) 60px;
+  border: 1px solid transparent;
+  background-color: #fff;
   color: #0f0d3a;
+  font: inherit;
+  font-size: 16px;
 }
-.footer__newsletter-input::placeholder {
+.footer__newsletter-form .nf-newsletter-email .nf-element::placeholder {
   color: #4e4878;
   font-size: 14px;
 }
-.footer__newsletter-arrow {
-  position: absolute;
-  right: clamp(20px, 3.5593220339vw, 42px);
-  font-size: 30px;
-  line-height: 1;
-  pointer-events: none;
+.footer__newsletter-form .nf-newsletter-email .nf-element:focus {
+  border-color: #7545e7;
+  outline: none;
+}
+.footer__newsletter-form .nf-newsletter-submit .nf-element {
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  text-decoration: none;
+  list-style-type: none;
+  width: 100%;
+  height: clamp(52px, 5.6779661017vw, 67px);
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color ease 300ms;
+}
+.footer__newsletter-form .nf-newsletter-submit .nf-element:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+.footer__newsletter-form .nf-error-msg {
+  margin-top: 6px;
+  color: #f8f800;
+  font-size: 13px;
+  line-height: 18px;
+}
+.footer__newsletter-form .nf-error .nf-element {
+  border-color: #f8f800 !important;
+}
+.footer__newsletter-form .nf-error.field-wrap .nf-field-element:after {
+  content: "›";
+}
+.footer__newsletter-form .nf-response-msg {
+  color: #fff;
+  text-align: center;
+}
+.footer__newsletter-form .nf-response-msg p {
+  margin: 0;
 }
 .footer__contacts {
   display: flex;

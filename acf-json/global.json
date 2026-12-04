@@ -361,6 +361,29 @@
             "append": ""
         },
         {
+            "key": "field_nl7f3a2c9e41b",
+            "label": "Newsletter form",
+            "name": "newsletter_form",
+            "aria-label": "",
+            "type": "number",
+            "instructions": "Ninja Forms form ID for the footer newsletter (EN: 6, GR: 7). Sign-ups: Ninja Forms → Submissions.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "min": "",
+            "max": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "step": 1,
+            "prepend": "",
+            "append": ""
+        },
+        {
             "key": "field_9a9d5a92b359b",
             "label": "Footer contacts",
             "name": "contacts",
@@ -673,5 +696,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1796381369
+    "modified": 1796383199
 }

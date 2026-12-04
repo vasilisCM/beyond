@@ -1,5 +1,6 @@
 <?php
 $newsletter_text = get_field('newsletter_text', 'option');
+$newsletter_form = get_field('newsletter_form', 'option');
 $contacts = get_field('contacts', 'option');
 $sponsor = get_field('sponsor', 'option');
 $img = get_template_directory_uri() . '/assets/img';
@@ -10,14 +11,12 @@ $img = get_template_directory_uri() . '/assets/img';
     <!-- Newsletter -->
     <div class="footer__newsletter text-center">
       <div class="heading-ms regular accent"><?php echo $newsletter_text; ?></div>
-      <!-- TODO: connect to the newsletter service (not decided yet) -->
-      <form class="footer__newsletter-form" action="#" method="post">
-        <button type="submit" class="footer__newsletter-button white extrabold uppercase"><?php _e('Subscribe here', 'boilerplate'); ?></button>
-        <label class="footer__newsletter-field">
-          <input type="email" name="email" class="footer__newsletter-input text" placeholder="<?php esc_attr_e('Write your e-mail here', 'boilerplate'); ?>" required>
-          <span class="footer__newsletter-arrow secondary" aria-hidden="true">›</span>
-        </label>
-      </form>
+      <!-- Ninja Forms (Global → Newsletter form): stores sign-ups + notification e-mail -->
+      <?php if ($newsletter_form) { ?>
+        <div class="footer__newsletter-form">
+          <?php echo do_shortcode('[ninja_form id="' . absint($newsletter_form) . '"]'); ?>
+        </div>
+      <?php } ?>
     </div>
 
     <!-- Contacts -->
