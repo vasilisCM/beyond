@@ -52,13 +52,13 @@ add_action('login_enqueue_scripts', function () {
       color: #f8f800 !important;
     }
 
-    .login .button-primary {
+    .login.wp-core-ui .button-primary {
       border-color: #7545e7;
       background-color: #7545e7;
     }
 
-    .login .button-primary:hover,
-    .login .button-primary:focus {
+    .login.wp-core-ui .button-primary:hover,
+    .login.wp-core-ui .button-primary:focus {
       border-color: #0f0d3a;
       background-color: #0f0d3a;
     }
