@@ -13,7 +13,9 @@
     if ($hero['video_type']) {
       $video_type = $hero['video_type'];
     }
-    if ($video_type === 'youtube') {
+    if ($video_type === 'file') {
+      $video_id = $hero['video_file']; // MP4 URL from the Media Library
+    } elseif ($video_type === 'youtube') {
       $video_id = trim($hero['youtube']);
       // Accept a full YouTube link or just the ID
       if (preg_match('/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/', $video_id, $matches)) {
@@ -34,7 +36,11 @@
     <div class="hero-home__poster" style="background-image: url('<?php echo esc_url($poster); ?>');" aria-hidden="true"></div>
     <?php if ($video_id) { ?>
       <div class="hero-home__video" aria-hidden="true">
-        <div class="hero-home__player" data-hero-player></div>
+        <?php if ($video_type === 'file') { ?>
+          <video class="hero-home__player" data-hero-player src="<?php echo esc_url($video_id); ?>" muted autoplay loop playsinline preload="auto" poster="<?php echo esc_url($poster); ?>"></video>
+        <?php } else { ?>
+          <div class="hero-home__player" data-hero-player></div>
+        <?php } ?>
       </div>
       <div class="hero-home__controls">
         <button class="hero-home__control hero-home__control--play" type="button" data-hero-play aria-label="<?php esc_attr_e('Pause video', 'boilerplate'); ?>" data-label-play="<?php esc_attr_e('Play video', 'boilerplate'); ?>" data-label-pause="<?php esc_attr_e('Pause video', 'boilerplate'); ?>">

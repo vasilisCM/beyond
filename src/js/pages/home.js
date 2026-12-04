@@ -12,10 +12,10 @@ function home() {
   const accordion = new Accordion(".accordion");
   const galleryLightbox = new GalleryLightbox(".gallery");
 
-  carousel.init();
-  tabs.init();
-  accordion.init();
-  galleryLightbox.init();
+  // carousel.init();
+  // tabs.init();
+  // accordion.init();
+  // galleryLightbox.init();
 }
 
 document.addEventListener("DOMContentLoaded", () => {

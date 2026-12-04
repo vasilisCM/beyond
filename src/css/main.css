@@ -2267,6 +2267,10 @@ h2,
   border: 0;
   transform: translate(-50%, -50%);
 }
+.hero-home__video video[data-hero-player] {
+  display: block;
+  object-fit: cover;
+}
 .hero-home__video [data-hero-player] iframe {
   top: 0;
   left: 0;

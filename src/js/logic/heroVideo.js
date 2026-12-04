@@ -37,7 +37,9 @@ export default function heroVideo(selector = "[data-hero-video]") {
 
   let api = null; // { play, pause, mute, unmute }
 
-  if (type === "youtube") {
+  if (type === "file") {
+    api = nativeVideo(mount, state, render, setRatio, reduceMotion);
+  } else if (type === "youtube") {
     api = youtube(mount, id, state, render, setRatio, reduceMotion);
   } else {
     api = vimeo(mount, id, state, render, reduceMotion);
@@ -220,5 +222,39 @@ function youtube(mount, id, state, render, setRatio, reduceMotion) {
         state.muted = false;
         render();
       }),
+  };
+}
+
+// MP4 straight from the site (<video muted playsinline autoplay loop>): plays on every phone/browser, no iframe
+function nativeVideo(video, state, render, setRatio, reduceMotion) {
+  video.muted = true;
+  video.defaultMuted = true;
+  if (reduceMotion) {
+    video.removeAttribute("autoplay");
+    video.pause();
+  }
+
+  const sync = () => {
+    state.playing = !video.paused;
+    state.muted = video.muted;
+    render();
+  };
+  ["play", "playing", "pause", "volumechange"].forEach((evt) => video.addEventListener(evt, sync));
+  video.addEventListener("loadedmetadata", () => setRatio(video.videoWidth, video.videoHeight));
+  if (video.readyState >= 1) setRatio(video.videoWidth, video.videoHeight);
+
+  const play = () => video.play().catch(() => {});
+  if (!reduceMotion) play();
+
+  return {
+    play,
+    pause: () => video.pause(),
+    mute: () => {
+      video.muted = true;
+    },
+    unmute: () => {
+      video.muted = false;
+      video.volume = 1;
+    },
   };
 }

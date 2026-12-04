@@ -32,6 +32,7 @@ class Carousel {
 
   init() {
     this.carouselElement = document.querySelector(this.carouselSelector);
+    if (!this.carouselElement) return null;
 
     // Navigation Buttons
     const previousButton = this.carouselElement.querySelector(

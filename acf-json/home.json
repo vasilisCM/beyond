@@ -42,7 +42,7 @@
                     "name": "video_type",
                     "aria-label": "",
                     "type": "button_group",
-                    "instructions": "",
+                    "instructions": "MP4 file = the video plays straight from the site (most reliable autoplay on every phone/browser, incl. Chrome on iPhone).",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -52,7 +52,8 @@
                     },
                     "choices": {
                         "vimeo": "Vimeo",
-                        "youtube": "YouTube"
+                        "youtube": "YouTube",
+                        "file": "MP4 file"
                     },
                     "default_value": "vimeo",
                     "return_format": "value",
@@ -117,6 +118,35 @@
                     "placeholder": "",
                     "prepend": "",
                     "append": ""
+                },
+                {
+                    "key": "field_hv4f1e8a2c7d3",
+                    "label": "Video file",
+                    "name": "video_file",
+                    "aria-label": "",
+                    "type": "file",
+                    "instructions": "MP4 (H.264), 1920×1080, ideally under ~15 MB, no sound needed (it plays muted until the visitor turns sound on).",
+                    "required": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_7b7de0e8e4feb",
+                                "operator": "==",
+                                "value": "file"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "url",
+                    "library": "all",
+                    "min_size": "",
+                    "max_size": "",
+                    "mime_types": "mp4,webm",
+                    "allow_in_bindings": 0
                 },
                 {
                     "key": "field_42567a2438592",
@@ -1338,5 +1368,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1796213905
+    "modified": 1796391433
 }

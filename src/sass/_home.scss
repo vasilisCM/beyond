@@ -56,6 +56,12 @@
       transform: translate(-50%, -50%);
     }
 
+    // MP4: the <video> itself is the player
+    & video[data-hero-player] {
+      display: block;
+      object-fit: cover;
+    }
+
     // Vimeo puts its iframe inside the mount div: just fill it (YouTube replaces the div with the iframe)
     & [data-hero-player] iframe {
       top: 0;
