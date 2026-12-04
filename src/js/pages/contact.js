@@ -15,7 +15,10 @@ function enhanceForm(root) {
   const lang = (document.documentElement.lang || "en").slice(0, 2);
 
   root.querySelectorAll(".nf-country select").forEach((select) => {
-    if (!select.querySelector('option[value=""]')) {
+    const empty = select.querySelector('option[value=""]');
+    if (empty) {
+      empty.textContent = countryPlaceholder[lang] || countryPlaceholder.en;
+    } else {
       const option = document.createElement("option");
       option.value = "";
       option.textContent = countryPlaceholder[lang] || countryPlaceholder.en;
