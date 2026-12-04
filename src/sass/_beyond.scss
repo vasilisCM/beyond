@@ -3,7 +3,16 @@
 
 // Hover gradient for boxes (cards, tiles): fades in instead of switching instantly, softer colour steps.
 // Sits on ::before behind the content; .tile keeps its ::after accent bar.
-$box-gradient: linear-gradient(110deg, #1b1b8d 0%, #2f2bb4 22%, #4334cf 40%, #5b3fdc 55%, $secondary 72%, #9149d2 86%, #af52c4 100%);
+$box-gradient: linear-gradient(
+  110deg,
+  #1b1b8d 0%,
+  #2f2bb4 22%,
+  #4334cf 40%,
+  #5b3fdc 55%,
+  $secondary 72%,
+  #9149d2 86%,
+  #af52c4 100%
+);
 
 @mixin hover-gradient {
   position: relative;
@@ -220,7 +229,8 @@ h2,
   position: relative;
   display: flex;
   align-items: flex-start;
-  padding: cross-media(18px, $box, 26px) cross-media(18px, $box, 25px) cross-media(36px, $box, 42px);
+  padding: cross-media(18px, $box, 26px) cross-media(18px, $box, 25px)
+    cross-media(36px, $box, 42px);
   border: 1px solid rgba($white, 0.35);
   border-radius: 14px;
   background-color: rgba($white, 0.05);
@@ -258,7 +268,11 @@ h2,
   width: cross-media(806px, $box, 1612px);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba($secondary, 0.55) 0%, rgba($secondary, 0) 70%);
+  background: radial-gradient(
+    circle,
+    rgba($secondary, 0.55) 0%,
+    rgba($secondary, 0) 70%
+  );
   pointer-events: none;
 
   &--left {
@@ -279,14 +293,18 @@ h2,
   width: cross-media(480px, $box, 973px);
   aspect-ratio: 973 / 904;
   border-radius: 0;
-  background: url("../../assets/img/glow-ring-full.svg") center / contain no-repeat;
+  background: url("../../assets/img/glow-ring-full.svg") center / contain
+    no-repeat;
 
   &.glow--left {
     transform: translate(-30%, -50%);
   }
 
   &.glow--right {
-    transform: translate(21.5%, 10%); // Figma: ring starts at x≈1260 of 1920, partly behind the right column of boxes
+    transform: translate(
+      21.5%,
+      10%
+    ); // Figma: ring starts at x≈1260 of 1920, partly behind the right column of boxes
   }
 }
 
@@ -323,6 +341,7 @@ h2,
     @include view(md-max) {
       position: relative;
       height: 240px;
+      background-position: right;
     }
   }
 

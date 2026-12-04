@@ -2185,6 +2185,7 @@ h2,
   .page-hero__image {
     position: relative;
     height: 240px;
+    background-position: right;
   }
 }
 .page-hero__container {
@@ -3772,3 +3773,5 @@ h2,
   max-width: 560px;
   margin: 0 0 clamp(8px, 1.3559322034vw, 16px);
 }
+
+/*# sourceMappingURL=main.css.map */
