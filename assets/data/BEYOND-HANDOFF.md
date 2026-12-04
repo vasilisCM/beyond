@@ -122,5 +122,15 @@ Link για Figma MCP: `https://www.figma.com/design/bC2o6eJuE1L3iHozaytmXz/?nod
 - Theme strings (_e/__ 'boilerplate'): `languages/el.po` + `el.mo` (`load_theme_textdomain`). Νέα string → πρόσθεσέ το και ξαναφτιάξε το .mo.
 - Δεν μπήκαν (δεν υπάρχουν πεδία/design ή είναι σε [ ] = «όταν επιβεβαιωθούν»): 4η κάρτα Home «Showcase your product / Get listed», πακέτο Solution Provider [€5,000] / shared showcase / founding rate [date], Visit Business & Group Pass [price] + «You don't pay to get in…», κουμπιά «Get your Business Pass · Bring your team» στο Visit.
 - Redirect: παλιό Startup Village (`/beyond-startup-village-2026-be-part-of-innovation/`, `/startup-application-form-beyond-startup-village/`) → `/solution-providers/`.
-- ⚠️ Εκκρεμεί: Complianz banner στα ελληνικά — θέλει WPML String Translation, που σταμάτησε («not enough PHP memory» → αύξηση memory_limit στο Plesk).
+- Complianz banner στα ελληνικά: μεταφρασμένο (WPML String Translation, domain «complianz»). Η ελληνική «Πολιτική Cookies» (332) συνδέθηκε ως μετάφραση της αγγλικής (291).
 - PDF Documents (EN/GR) + ελληνικό InfoKit ανέβηκαν στο Media Library (IDs 334–338) και συνδέθηκαν.
+
+## 7f. Contact, favicon, sponsor, QR εφαρμογής (04/12/2026)
+- **Ανέβασμα στον server:** όχι μέσω git. Το Virgo Auto-FTP στο Cursor (φάκελος beyond ανοιχτός) ανεβάζει κάθε αλλαγή αρχείου. Αν κάτι δεν φαίνεται στο staging, έλεγξε ότι το Virgo είναι ενεργό.
+- **Contact** (`contact.php`, ACF «Contact» → `hero__contact`, `contact__contact`): EN σελίδα 362 `/contact/` (τίτλος «Contact us»), GR 363 `/el/contact/` («Επικοινωνία»). Featured image = ίδια με Visit (media 248).
+- **Φόρμα = Ninja Forms**: EN «Contact (EN)» id **4**, GR «Contact (GR)» id **5** (το πεδίο `form` της σελίδας κρατά το ID). Ενέργειες: αποθήκευση υποβολής (Ninja Forms → Submissions), email ειδοποίησης σε `{wp:admin_email}` ⚠️ (να μπει ο τελικός παραλήπτης), μήνυμα επιτυχίας. Στυλ στο `_contact.scss`, placeholder χώρας στο `src/js/pages/contact.js`.
+- Παλιές άδειες φόρμες id 2 και 3 (λάθος δημιουργία) — να σβηστούν. Η «Contact Me» (id 1) είναι η προεπιλεγμένη του plugin.
+- Όλα τα «Register free / Register for free / Δωρεάν εγγραφή» (Home, About, Visit, Programme) → Contact της ίδιας γλώσσας.
+- **Favicon**: «O» του λογοτύπου (`assets/img/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `inc/branding.php`). Αν οριστεί Site Icon στο Settings → General, υπερισχύει. Login: λογότυπο BEYOND σε μπλε φόντο.
+- **Platinum sponsor**: Global → «Platinum sponsor» (τίτλος, λογότυπο, link προαιρετικό). Εμφανίζεται πάνω από το footer σε όλες τις σελίδες μόλις μπει λογότυπο.
+- **App**: iOS «BEYOND AI EXPO» https://apps.apple.com/app/beyond-ai-expo/id6761518591 · Android «Beyond» (Eventora) https://play.google.com/store/apps/details?id=com.eventora.Beyond. QR στο theme (`assets/img/qr-app-store.svg`, `qr-google-play.svg`), κάθε QR πάνω από το badge του store (Figma Home V4 ενημερώθηκε). Αν μπει εικόνα στα ACF image/image_2 της αρχικής, υπερισχύει. Στο κινητό τα QR κρύβονται, μένουν τα badges.
