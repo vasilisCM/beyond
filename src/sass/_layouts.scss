@@ -881,6 +881,8 @@
 
     & img {
       max-width: cross-media(300px, $box, 372px);
+      max-height: cross-media(88px, $box, 108px);
+      object-fit: contain;
     }
   }
 

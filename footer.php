@@ -41,9 +41,13 @@ $img = get_template_directory_uri() . '/assets/img';
     <?php if ($sponsor && $sponsor['image']) { ?>
       <div class="footer__sponsor text-center">
         <div class="button extrabold uppercase"><?php echo $sponsor['text']; ?></div>
-        <a href="<?php echo $sponsor['link']; ?>" target="_blank" rel="noopener">
-          <img src="<?php echo $sponsor['image']; ?>" alt="">
-        </a>
+        <?php if ($sponsor['link']) { ?>
+          <a href="<?php echo esc_url($sponsor['link']); ?>" target="_blank" rel="noopener">
+            <img src="<?php echo esc_url($sponsor['image']); ?>" alt="">
+          </a>
+        <?php } else { ?>
+          <img src="<?php echo esc_url($sponsor['image']); ?>" alt="">
+        <?php } ?>
       </div>
     <?php } ?>
   </div>

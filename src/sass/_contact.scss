@@ -1,179 +1,398 @@
-.contact-form {
-  &__fields-group {
+// Contact page (Figma "Beyond-Contact · Desktop/Mobile · EN")
+// Hero: shorter than the other inner pages (460 instead of 667)
+.page-hero--short .page-hero__container {
+  min-height: cross-media(0px, $box, 460px);
+  padding-top: cross-media(32px, $box, 130px);
+  padding-bottom: cross-media(32px, $box, 96px);
+
+  @include view(xxl) {
+    min-height: cross-media(460px, 3840px, calc(460px * $xxl-scale));
+    padding-top: cross-media(130px, 3840px, calc(130px * $xxl-scale));
+    padding-bottom: cross-media(96px, 3840px, calc(96px * $xxl-scale));
+  }
+}
+
+.contact-contact {
+  padding-top: cross-media(16px, $box, 38px);
+
+  @include view(xxl) {
+    padding-top: cross-media(38px, 3840px, calc(38px * $xxl-scale));
+  }
+
+  // White panel: 1440 wide around the 1140 column (same bleed as .panel), 80px inside
+  &__panel {
+    --panel-bleed: min(13.158%, calc((100vw - 100%) / 2));
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    grid-template-columns: minmax(0, 440fr) minmax(0, 760fr);
+    grid-template-areas:
+      "intro form"
+      "info form";
+    grid-template-rows: auto 1fr;
+    column-gap: cross-media(24px, $box, 80px);
+    margin-inline: calc(var(--panel-bleed) * -1);
+    padding: cross-media(20px, $box, 80px);
+    border-radius: 18px;
+    background-color: $white;
 
     @include view(xxl) {
-      gap: cross-media(10px, $xxl-breakpoint, calc(10px * $xxl-scale));
+      column-gap: cross-media(80px, 3840px, calc(80px * $xxl-scale));
+      padding: cross-media(80px, 3840px, calc(80px * $xxl-scale));
+    }
+
+    @include view(md-max) {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        "intro"
+        "form"
+        "info";
+      grid-template-rows: auto;
     }
 
     @include view(sm-max) {
-      grid-template-columns: 1fr;
-      gap: 0;
+      margin-inline: -10px;
     }
   }
 
-  &__field {
-    display: block;
+  &__intro {
+    grid-area: intro;
+    display: flex;
+    flex-direction: column;
+    gap: cross-media(12px, $box, 20px);
 
-    & input,
-    & textarea {
-      border: none;
-      border-radius: 6px;
-      background-color: $white;
-      width: 100%;
-      padding: cross-media(16px, $box-sm, 24px);
-      margin-bottom: cross-media(16px, $box-sm, 24px);
-      font-size: cross-media(12px, $box-sm, 15px);
-
-      &:focus-visible {
-        outline-color: rgba($accent, 0.2);
-      }
-
-      @include view(xxl) {
-        padding: cross-media(24px, $xxl-breakpoint, calc(24px * $xxl-scale));
-        margin-bottom: cross-media(
-          24px,
-          $xxl-breakpoint,
-          calc(24px * $xxl-scale)
-        );
-        font-size: cross-media(15px, $xxl-breakpoint, calc(15px * $xxl-scale));
-      }
+    & h2 {
+      margin: 0;
+      line-height: 52 / 44;
+      letter-spacing: -0.02em;
     }
-  }
-
-  &__acceptance {
-    margin-top: cross-media(10px, $box, 20px);
-    width: 100%;
 
     @include view(xxl) {
-      margin-top: cross-media(20px, $xxl-breakpoint, calc(20px * $xxl-scale));
+      gap: cross-media(20px, 3840px, calc(20px * $xxl-scale));
     }
+  }
+
+  &__info {
+    grid-area: info;
+    padding-top: cross-media(32px, $box, 40px);
+
+    @include view(xxl) {
+      padding-top: cross-media(40px, 3840px, calc(40px * $xxl-scale));
+    }
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-block: cross-media(16px, $box, 20px);
+    border-top: 1px solid $ink;
+
+    &:last-child {
+      border-bottom: 1px solid $ink;
+    }
+
+    & a {
+      width: fit-content;
+      transition: color ease 300ms;
+
+      &:hover {
+        color: $primary;
+      }
+    }
+
+    @include view(xxl) {
+      padding-block: cross-media(20px, 3840px, calc(20px * $xxl-scale));
+    }
+  }
+
+  &__location {
+    display: flex;
+    flex-direction: column;
+    gap: cross-media(8px, $box, 12px);
+    padding-top: cross-media(32px, $box, 40px);
+
+    & .eyebrow {
+      margin-bottom: 0;
+    }
+
+    @include view(xxl) {
+      gap: cross-media(12px, 3840px, calc(12px * $xxl-scale));
+      padding-top: cross-media(40px, 3840px, calc(40px * $xxl-scale));
+    }
+  }
+
+  &__directions {
+    width: fit-content;
+
+    &:after {
+      content: " →";
+      transition: margin ease 300ms;
+    }
+
+    &:hover:after {
+      margin-left: 6px;
+    }
+  }
+
+  // Lilac form panel
+  &__form {
+    grid-area: form;
+    align-self: start;
+    padding: cross-media(16px, $box, 40px);
+    border-radius: cross-media(20px, $box, 30px);
+    background-color: #f4f2fd;
+
+    @include view(md-max) {
+      margin-top: cross-media(28px, $box, 40px);
+    }
+
+    @include view(xxl) {
+      padding: cross-media(40px, 3840px, calc(40px * $xxl-scale));
+      border-radius: cross-media(30px, 3840px, calc(30px * $xxl-scale));
+    }
+  }
+
+  &__form-heading {
+    margin-bottom: cross-media(16px, $box, 24px);
+    letter-spacing: -0.01em;
+
+    @include view(xxl) {
+      margin-bottom: cross-media(24px, 3840px, calc(24px * $xxl-scale));
+    }
+  }
+
+  // Ninja Forms markup, restyled to the Figma fields
+  & .nf-form-cont {
+    color: $ink;
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  & .nf-form-fields-required,
+  & .nf-before-form-content {
+    display: none;
+  }
+
+  & .nf-form-content {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  & nf-fields-wrap {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: cross-media(16px, $box, 24px);
+    row-gap: cross-media(16px, $box, 20px);
+
+    @include view(sm-max) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    @include view(xxl) {
+      column-gap: cross-media(24px, 3840px, calc(24px * $xxl-scale));
+      row-gap: cross-media(20px, 3840px, calc(20px * $xxl-scale));
+    }
+  }
+
+  & nf-field {
+    grid-column: 1 / -1;
+
+    &:has(.nf-half) {
+      grid-column: auto;
+
+      @include view(sm-max) {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+
+  & .nf-field-container {
+    margin: 0;
+  }
+
+  & .nf-field-label {
+    margin: 0 0 5px;
+
+    & label {
+      margin: 0;
+      color: $black;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 26px;
+    }
+  }
+
+  & .ninja-forms-req-symbol {
+    color: inherit;
+  }
+
+  & .nf-element:not([type="button"]):not([type="checkbox"]) {
+    width: 100%;
+    height: 50px;
+    padding: 0 16px;
+    border: 1px solid transparent;
+    border-radius: 0;
+    background-color: $white;
+    color: $ink;
+    font: inherit;
+    transition: border-color ease 300ms;
+
+    &:focus {
+      border-color: $secondary;
+      outline: none;
+    }
+
+    @include view(sm-max) {
+      height: 48px;
+    }
+  }
+
+  & textarea.nf-element {
+    height: cross-media(140px, $box, 160px) !important;
+    padding-block: 12px !important;
+    resize: vertical;
+  }
+
+  // Selects: own caret (Figma 18×9 chevron), placeholder colour
+  & select.nf-element {
+    appearance: none;
+    padding-right: 44px !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='9' viewBox='0 0 18 9'%3E%3Cpath d='M0 0h18L9 9z' fill='%23000'/%3E%3C/svg%3E");
+    background-position: right 16px center;
+    background-repeat: no-repeat;
+    cursor: pointer;
+
+    &.is-placeholder {
+      color: rgba($ink, 0.55);
+    }
+  }
+
+  & .list-select-wrap .nf-field-element > div {
+    border: 0;
+    background: none;
+
+    &:after {
+      display: none;
+    }
+  }
+
+  // Consent checkbox (label on the right)
+  & .checkbox-container .field-wrap {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  & .checkbox-container .nf-field-label {
+    order: 2;
+    margin: 0;
+    padding: 0;
+
+    & label {
+      color: $ink;
+      font-size: 14px;
+      line-height: 22px;
+
+      &:after,
+      &:before {
+        display: none;
+      }
+    }
+
+    & a {
+      color: $secondary;
+      text-decoration: underline;
+    }
+  }
+
+  & .checkbox-container .nf-field-element {
+    order: 1;
+    flex: 0 0 auto;
+  }
+
+  & input[type="checkbox"].nf-element {
+    display: block;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    accent-color: $secondary;
+    cursor: pointer;
+  }
+
+  // Submit + "* Required fields" on one row
+  & .submit-container,
+  & .nf-note {
+    align-self: center;
+  }
+
+  & .nf-note {
+    font-size: 14px;
+    line-height: 22px;
+    text-align: right;
 
     & p {
       margin: 0;
-      // text-align: center;
     }
 
-    & label {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      color: $black;
-
-      @include view(xxl) {
-        gap: cross-media(12px, $xxl-breakpoint, calc(12px * $xxl-scale));
-      }
-
-      & input {
-        width: revert;
-        padding: revert;
-        border-radius: revert;
-        color: revert;
-      }
-
-      & a {
-        color: $primary;
-        transition: 0.3s ease;
-
-        &:hover {
-          color: $accent;
-        }
-      }
-    }
-
-    & .wpcf7-list-item {
-      margin: 0;
-    }
-
-    input[type="checkbox"] {
-      appearance: none;
-      background-color: $white;
-      margin: 0;
-      padding: 0;
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      position: relative;
-      &::before {
-        content: "";
-        position: absolute;
-        width: 18px;
-        height: 18px;
-        clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
-        top: 2px;
-        left: 2px;
-        background-color: $accent;
-        transform: scale(0);
-        transition: all 0.3s ease;
-      }
-      &:checked::before {
-        transform: scale(1);
-      }
-
-      @include view(xxl) {
-        width: cross-media(24px, $xxl-breakpoint, calc(24px * $xxl-scale));
-        height: cross-media(24px, $xxl-breakpoint, calc(24px * $xxl-scale));
-
-        &::before {
-          width: cross-media(18px, $xxl-breakpoint, calc(18px * $xxl-scale));
-          height: cross-media(18px, $xxl-breakpoint, calc(18px * $xxl-scale));
-          top: cross-media(2px, $xxl-breakpoint, calc(2px * $xxl-scale));
-          left: cross-media(2px, $xxl-breakpoint, calc(2px * $xxl-scale));
-        }
-      }
-    }
-
-    @include view(lg-min) {
-      grid-column: span 2;
-      justify-self: center;
+    @include view(sm-max) {
+      text-align: left;
     }
   }
 
-  &__button {
-    position: relative;
-    float: right;
-    min-width: 140px;
-    min-height: 40px;
-
-    @include view(xxl) {
-      min-width: cross-media(140px, $xxl-breakpoint, calc(140px * $xxl-scale));
-      min-height: cross-media(40px, $xxl-breakpoint, calc(40px * $xxl-scale));
-    }
-
-    & input {
-      @include clear-styles;
-      position: absolute;
-      margin-bottom: 0;
-      cursor: pointer;
-      width: 100%;
-      height: 100%;
-      inset: 0;
-      color: $white;
-      transition: 0.3s ease;
-    }
+  & input[type="button"].nf-element {
+    height: 48px;
+    padding: 0 44px;
+    border: 0;
+    border-radius: 999px;
+    background-color: $secondary;
+    color: $accent;
+    font: inherit;
+    font-weight: 700;
+    line-height: 20px;
+    cursor: pointer;
+    transition:
+      background-color ease 300ms,
+      color ease 300ms;
 
     &:hover {
-      & input {
-        color: $accent;
-      }
+      background-color: $ink;
     }
 
-    &:has(input:disabled) {
-      opacity: 0.7;
-
-      &:hover {
-        background-color: $accent;
-
-        & input {
-          color: $white;
-        }
-      }
+    &:disabled {
+      opacity: 0.6;
     }
 
-    & .wpcf7-spinner {
-      display: none;
+    @include view(sm-max) {
+      width: 100%;
+    }
+  }
+
+  & .nf-error-msg,
+  & .nf-error .nf-error-msg {
+    margin-top: 4px;
+    color: #d6264b;
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  & .nf-error .nf-element:not([type="button"]):not([type="checkbox"]) {
+    border-color: #d6264b;
+  }
+
+  & .nf-error.field-wrap .nf-field-element:after {
+    display: none;
+  }
+
+  & .nf-form-errors {
+    margin-top: 12px;
+  }
+
+  & .nf-response-msg {
+    font-size: 16px;
+    line-height: 26px;
+
+    & p {
+      margin: 0;
     }
   }
 }

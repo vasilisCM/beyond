@@ -473,7 +473,7 @@
             "name": "sponsor",
             "aria-label": "",
             "type": "group",
-            "instructions": "",
+            "instructions": "Shown above the footer on every page as soon as a logo image is set. Leave the image empty to hide it.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -489,7 +489,7 @@
                     "name": "text",
                     "aria-label": "",
                     "type": "text",
-                    "instructions": "",
+                    "instructions": "Title above the logo, e.g. \"PLATINUM SPONSOR\"",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -510,7 +510,7 @@
                     "name": "image",
                     "aria-label": "",
                     "type": "image",
-                    "instructions": "",
+                    "instructions": "Sponsor logo (PNG/JPG, ideally white or transparent, max 372×108).",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -536,7 +536,7 @@
                     "name": "link",
                     "aria-label": "",
                     "type": "text",
-                    "instructions": "",
+                    "instructions": "Sponsor website (optional, opens in a new tab).",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -673,5 +673,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1796292455
+    "modified": 1796381369
 }

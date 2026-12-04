@@ -212,19 +212,24 @@
         <div class="registration-home__col">
           <div class="heading extrabold accent"><?php echo $card_2_heading; ?></div>
           <div class="text-ml"><?php echo $card_2_text; ?></div>
+          <!-- Each store: QR on top, its store badge right under it (QR hidden on mobile, badge stays) -->
           <div class="registration-home__apps">
-            <div class="registration-home__app">
-              <a href="<?php echo $card_2_text_2; ?>" target="_blank" rel="noopener"><img src="<?php echo $img; ?>/app-store.svg" alt="Download on the App Store"></a>
-              <div class="registration-home__qr hidden-mobile">
-                <?php if ($card_2_image) { ?><img src="<?php echo $card_2_image; ?>" alt=""><?php } else { ?><span class="text-s semibold">QR</span><?php } ?>
-              </div>
-            </div>
-            <div class="registration-home__app">
-              <a href="<?php echo $card_2_text_3; ?>" target="_blank" rel="noopener"><img src="<?php echo $img; ?>/google-play.svg" alt="Get it on Google Play"></a>
-              <div class="registration-home__qr hidden-mobile">
-                <?php if ($card_2_image_2) { ?><img src="<?php echo $card_2_image_2; ?>" alt=""><?php } else { ?><span class="text-s semibold">QR</span><?php } ?>
-              </div>
-            </div>
+            <?php
+            $apps = array(
+              array('url' => $card_2_text_2, 'qr' => $card_2_image, 'qr_default' => 'qr-app-store.svg', 'badge' => 'app-store.svg', 'name' => 'App Store'),
+              array('url' => $card_2_text_3, 'qr' => $card_2_image_2, 'qr_default' => 'qr-google-play.svg', 'badge' => 'google-play.svg', 'name' => 'Google Play'),
+            );
+            foreach ($apps as $app) {
+              $qr = $app['qr'];
+              if (!$qr) {
+                $qr = $img . '/' . $app['qr_default'];
+              }
+            ?>
+              <a class="registration-home__app" href="<?php echo esc_url($app['url']); ?>" target="_blank" rel="noopener">
+                <span class="registration-home__qr hidden-mobile"><img src="<?php echo esc_url($qr); ?>" alt="<?php echo esc_attr(sprintf(__('QR code: BEYOND app on %s', 'boilerplate'), $app['name'])); ?>"></span>
+                <img class="registration-home__badge" src="<?php echo $img . '/' . $app['badge']; ?>" alt="<?php echo esc_attr($app['name']); ?>">
+              </a>
+            <?php } ?>
           </div>
         </div>
       </div>
