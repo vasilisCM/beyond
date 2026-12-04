@@ -129,7 +129,6 @@ Link για Figma MCP: `https://www.figma.com/design/bC2o6eJuE1L3iHozaytmXz/?nod
 - **Ανέβασμα στον server:** όχι μέσω git. Το Virgo Auto-FTP στο Cursor (φάκελος beyond ανοιχτός) ανεβάζει κάθε αλλαγή αρχείου. Αν κάτι δεν φαίνεται στο staging, έλεγξε ότι το Virgo είναι ενεργό.
 - **Contact** (`contact.php`, ACF «Contact» → `hero__contact`, `contact__contact`): EN σελίδα 362 `/contact/` (τίτλος «Contact us»), GR 363 `/el/contact/` («Επικοινωνία»). Featured image = ίδια με Visit (media 248).
 - **Φόρμα = Ninja Forms**: EN «Contact (EN)» id **4**, GR «Contact (GR)» id **5** (το πεδίο `form` της σελίδας κρατά το ID). Ενέργειες: αποθήκευση υποβολής (Ninja Forms → Submissions), email ειδοποίησης σε beyond@helexpo.gr (reply-to = email του αποστολέα), μήνυμα επιτυχίας. Στυλ στο `_contact.scss`, placeholder χώρας στο `src/js/pages/contact.js`.
-- Παλιές άδειες φόρμες id 2 και 3 (λάθος δημιουργία) — να σβηστούν. Η «Contact Me» (id 1) είναι η προεπιλεγμένη του plugin.
 - Όλα τα «Register free / Register for free / Δωρεάν εγγραφή» (Home, About, Visit, Programme) → Contact της ίδιας γλώσσας.
 - **Favicon**: «O» του λογοτύπου (`assets/img/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `inc/branding.php`). Αν οριστεί Site Icon στο Settings → General, υπερισχύει. Login: λογότυπο BEYOND σε μπλε φόντο.
 - **Platinum sponsor**: Global → «Platinum sponsor» (τίτλος, λογότυπο, link προαιρετικό). Εμφανίζεται πάνω από το footer σε όλες τις σελίδες μόλις μπει λογότυπο.
