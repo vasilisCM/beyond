@@ -35,6 +35,7 @@ add_post_type_support('page', 'thumbnail');
 // CTA link helper (cta_attrs)
 require_once get_template_directory() . '/inc/cta.php';
 require_once get_template_directory() . '/inc/branding.php';
+require_once get_template_directory() . '/inc/wpml-sync.php';
 
 // Menus
 function theme_menus()
