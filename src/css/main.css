@@ -2287,6 +2287,27 @@ h2,
     left: clamp(40px, 4.7457627119vw, 56px);
   }
 }
+@media only screen and (max-width: 767px) {
+  .hero-home__controls {
+    left: 12px;
+    bottom: 12px;
+    gap: 8px;
+  }
+  .hero-home__controls .hero-home__control {
+    min-width: 36px;
+    height: 36px;
+    padding-inline: 9px;
+    gap: 6px;
+    border-width: 1px;
+  }
+  .hero-home__controls .hero-home__icon {
+    width: 18px;
+    height: 18px;
+  }
+  .hero-home__controls .hero-home__sound-label {
+    font-size: 11px;
+  }
+}
 .hero-home__control {
   margin: 0;
   padding: 0;

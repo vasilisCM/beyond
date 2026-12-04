@@ -78,6 +78,30 @@
     @include view(lg-min) {
       left: cross-media(40px, $box, 56px);
     }
+
+    // Small hero on phones (video ratio): compact buttons in the corner
+    @include view(sm-max) {
+      left: 12px;
+      bottom: 12px;
+      gap: 8px;
+
+      & .hero-home__control {
+        min-width: 36px;
+        height: 36px;
+        padding-inline: 9px;
+        gap: 6px;
+        border-width: 1px;
+      }
+
+      & .hero-home__icon {
+        width: 18px;
+        height: 18px;
+      }
+
+      & .hero-home__sound-label {
+        font-size: 11px;
+      }
+    }
   }
 
   &__control {
