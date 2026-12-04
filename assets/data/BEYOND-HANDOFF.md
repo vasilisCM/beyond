@@ -133,3 +133,10 @@ Link για Figma MCP: `https://www.figma.com/design/bC2o6eJuE1L3iHozaytmXz/?nod
 - **Favicon**: «O» του λογοτύπου (`assets/img/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `inc/branding.php`). Αν οριστεί Site Icon στο Settings → General, υπερισχύει. Login: λογότυπο BEYOND σε μπλε φόντο.
 - **Platinum sponsor**: Global → «Platinum sponsor» (τίτλος, λογότυπο, link προαιρετικό). Εμφανίζεται πάνω από το footer σε όλες τις σελίδες μόλις μπει λογότυπο.
 - **App**: iOS «BEYOND AI EXPO» https://apps.apple.com/app/beyond-ai-expo/id6761518591 · Android «Beyond» (Eventora) https://play.google.com/store/apps/details?id=com.eventora.Beyond. QR στο theme (`assets/img/qr-app-store.svg`, `qr-google-play.svg`), κάθε QR πάνω από το badge του store (Figma Home V4 ενημερώθηκε). Αν μπει εικόνα στα ACF image/image_2 της αρχικής, υπερισχύει. Στο κινητό τα QR κρύβονται, μένουν τα badges.
+
+## 7g. Hero images εσωτερικών σελίδων (04/12/2026)
+- Νέα hero από Figma «Presentation V4» (+ Contact), με το crop του design, WebP 2560 px (media 387–392): About 387, Solution Providers & Programme 388, Hosted Buyers 389, Catalogue 390, Visit 391, Contact 392.
+- Μέγιστο μέγεθος upload: 2560 px (`big_image_size_threshold` στο functions.php).
+- `inc/wpml-sync.php`: όταν αλλάζει το featured image στην αγγλική σελίδα, περνάει αυτόματα σε όλες τις μεταφράσεις.
+- Οι αρχικές εικόνες στο Figma για SP/HB/Catalogue/Visit/Contact είναι 1708×1050 → σε 2K/4K είναι λίγο πιο «μαλακές». Για απόλυτη ευκρίνεια χρειάζονται πηγές ≥2560 px από τον designer. Το About είναι σε υψηλή ανάλυση (4096 px).
+- Αχρησιμοποίητα: media 381–386 (πρώτη εκδοχή 3840 px) και φάκελος `.tmp-heroes/` στον server (προσωρινός, δεν διαγράφεται αυτόματα από το FTP).
