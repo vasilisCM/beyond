@@ -17,8 +17,10 @@ if (function_exists('acf_add_options_page')) {
 // No Gutenberg: classic editor for posts/pages, classic widgets
 add_filter('use_block_editor_for_post', '__return_false');
 
-// Keep full-size uploads (WP otherwise shrinks images wider than 2560px) — the Home hero image is zoomed in and needs the extra pixels on 4K screens
-add_filter('big_image_size_threshold', '__return_false');
+// Uploads wider/taller than 2560px are scaled down to 2560px (enough for 2K/4K screens, keeps pages light)
+add_filter('big_image_size_threshold', function () {
+  return 2560;
+});
 add_filter('use_widgets_block_editor', '__return_false');
 
 // Theme strings (_e/__ with 'boilerplate') — Greek in languages/el.mo, used automatically on /el/ (WPML switches the locale)
