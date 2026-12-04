@@ -123,25 +123,31 @@ function vimeo(mount, id, state, render, reduceMotion) {
   });
 
   player.ready().then(async () => {
-    // iOS sometimes ignores the autoplay flag: start it ourselves (muted, so it is allowed)
-    if (!state.pausedByUser) {
-      try {
-        await player.setVolume(0);
-        await player.play();
-      } catch (e) {}
-    }
-
     try {
       const [width, height] = await Promise.all([player.getVideoWidth(), player.getVideoHeight()]);
       if (width && height) section.style.setProperty("--video-ratio", width / height);
     } catch (e) {}
 
-    // Highest available quality (needs a Vimeo plan that allows quality selection)
-    try {
-      const qualities = (await player.getQualities()).map((q) => q.id);
-      const best = QUALITY_ORDER.find((q) => qualities.includes(q));
-      if (best) await player.setQuality(best);
-    } catch (e) {}
+    // Highest quality only outside background mode (there Vimeo picks it itself, and setQuality stalls playback)
+    if (reduceMotion) {
+      try {
+        const qualities = (await player.getQualities()).map((q) => q.id);
+        const best = QUALITY_ORDER.find((q) => qualities.includes(q));
+        if (best) await player.setQuality(best);
+      } catch (e) {}
+    }
+
+    // Watchdog: some browsers (iOS, some desktop Chrome sessions) report "play" but stay at 0:00 → start it again
+    const ensurePlaying = async () => {
+      if (state.pausedByUser) return;
+      try {
+        const [paused, time] = await Promise.all([player.getPaused(), player.getCurrentTime()]);
+        if (paused || time === 0) await player.play();
+      } catch (e) {}
+    };
+    ensurePlaying();
+    setTimeout(ensurePlaying, 1500);
+    setTimeout(ensurePlaying, 4000);
   });
 
   return {
