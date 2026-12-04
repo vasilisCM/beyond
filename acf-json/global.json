@@ -381,7 +381,8 @@
             "placeholder": "",
             "step": 1,
             "prepend": "",
-            "append": ""
+            "append": "",
+            "wpml_cf_preferences": 2
         },
         {
             "key": "field_9a9d5a92b359b",
@@ -696,5 +697,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1796383199
+    "modified": 1796383301
 }
