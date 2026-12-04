@@ -139,4 +139,4 @@ Link για Figma MCP: `https://www.figma.com/design/bC2o6eJuE1L3iHozaytmXz/?nod
 - Μέγιστο μέγεθος upload: 2560 px (`big_image_size_threshold` στο functions.php).
 - `inc/wpml-sync.php`: όταν αλλάζει το featured image στην αγγλική σελίδα, περνάει αυτόματα σε όλες τις μεταφράσεις.
 - Οι αρχικές εικόνες στο Figma για SP/HB/Catalogue/Visit/Contact είναι 1708×1050 → σε 2K/4K είναι λίγο πιο «μαλακές». Για απόλυτη ευκρίνεια χρειάζονται πηγές ≥2560 px από τον designer. Το About είναι σε υψηλή ανάλυση (4096 px).
-- Αχρησιμοποίητα: media 381–386 (πρώτη εκδοχή 3840 px) και φάκελος `.tmp-heroes/` στον server (προσωρινός, δεν διαγράφεται αυτόματα από το FTP).
+- Οι πρώτες εικόνες 3840 px (media 381–386) διαγράφηκαν. Μένει ο φάκελος `.tmp-heroes/` στον server (προσωρινός, δεν διαγράφεται αυτόματα από το FTP).
