@@ -140,3 +140,5 @@ Link για Figma MCP: `https://www.figma.com/design/bC2o6eJuE1L3iHozaytmXz/?nod
 - `inc/wpml-sync.php`: όταν αλλάζει το featured image στην αγγλική σελίδα, περνάει αυτόματα σε όλες τις μεταφράσεις.
 - Οι αρχικές εικόνες στο Figma για SP/HB/Catalogue/Visit/Contact είναι 1708×1050 → σε 2K/4K είναι λίγο πιο «μαλακές». Για απόλυτη ευκρίνεια χρειάζονται πηγές ≥2560 px από τον designer. Το About είναι σε υψηλή ανάλυση (4096 px).
 - Οι πρώτες εικόνες 3840 px (media 381–386) διαγράφηκαν. Μένει ο φάκελος `.tmp-heroes/` στον server (προσωρινός, δεν διαγράφεται αυτόματα από το FTP).
+- 05/12/2026: νέες εικόνες από τους designers (5694×3500, Media Library 399–404) κόπηκαν με το crop του Figma → WebP 2560 px: About 405, Solution Providers & Programme 406, Hosted Buyers 407, Catalogue 408, Visit 409, Contact 410 (το «about.jpg» χωρίς γραφικό πήγε στη Contact, το «AI.jpg» στο About, όπως στο Figma). Οι 387–392 δεν χρησιμοποιούνται πια.
+- ⚠️ Ο server κλείνει προσωρινά τις θύρες 80/443 για την IP του γραφείου μετά από σειρά ανεβασμάτων (ανοίγει ξανά μόνος του σε λίγα λεπτά). Δεν εμφανίζεται στο Fail2Ban του Plesk — μάλλον firewall/ModSecurity του hosting.
