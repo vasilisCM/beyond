@@ -11,6 +11,7 @@ module.exports = {
 
     about: path.resolve(__dirname, "src/js/pages/about.js"), // About
     contact: path.resolve(__dirname, "src/js/pages/contact.js"), // Contact
+    visit: path.resolve(__dirname, "src/js/pages/visit.js"), // Visit
 
     // woocommerce: path.resolve(__dirname, "src/js/woocommerce/woocommerce.js"), // Woocommerce
     // archiveProduct: path.resolve(

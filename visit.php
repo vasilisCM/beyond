@@ -64,6 +64,17 @@
         <?php if ($list) { ?>
           <div class="practical-info-visit__list">
             <?php foreach ($list as $index => $item) { ?>
+              <?php
+              // Photo card (e.g. the access map): thumbnail that opens larger in a lightbox
+              if (!empty($item['photo'])) {
+                $photo_full = wp_get_attachment_image_url($item['photo'], 'full');
+                $photo_alt = $item['item'] ? $item['item'] : get_post_meta($item['photo'], '_wp_attachment_image_alt', true);
+              ?>
+                <button type="button" class="white-bg practical-info-visit__item practical-info-visit__item--photo" data-lightbox-src="<?php echo esc_url($photo_full); ?>" data-lightbox-alt="<?php echo esc_attr($photo_alt); ?>" aria-label="<?php echo esc_attr(sprintf(__('Open larger: %s', 'boilerplate'), $photo_alt)); ?>">
+                  <?php echo wp_get_attachment_image($item['photo'], 'large', false, array('class' => 'practical-info-visit__photo', 'alt' => $photo_alt, 'loading' => 'lazy')); ?>
+                  <span class="practical-info-visit__zoom" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="8.5" cy="8.5" r="6" stroke="currentColor" stroke-width="2" /><path d="M13 13l5 5M8.5 5.5v6M5.5 8.5h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></span>
+                </button>
+              <?php continue; } ?>
               <div class="white-bg practical-info-visit__item">
                 <div class="practical-info-visit__icon">
                   <?php if ($item['image']) { ?>
@@ -94,6 +105,11 @@
         </div>
       </div>
     </div>
+
+    <dialog class="photo-lightbox" aria-label="<?php esc_attr_e('Image', 'boilerplate'); ?>">
+      <button type="button" class="photo-lightbox__close" aria-label="<?php esc_attr_e('Close', 'boilerplate'); ?>"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></button>
+      <img class="photo-lightbox__img" src="" alt="">
+    </dialog>
   </section>
 </main>
 

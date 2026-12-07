@@ -3496,6 +3496,110 @@ h2,
   display: block;
 }
 
+.practical-info-visit__item--photo {
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  border: 0;
+  font: inherit;
+  cursor: zoom-in;
+}
+@media only screen and (max-width: 1024px) {
+  .practical-info-visit__item--photo {
+    flex-direction: column;
+  }
+}
+@media only screen and (min-width: 1921px) {
+  .practical-info-visit__item--photo {
+    padding: clamp(8px, 0.2708333333vw, 10.4px) clamp(16px, 0.5416666667vw, 20.8px);
+  }
+}
+.practical-info-visit__item--photo:focus-visible {
+  outline: 2px solid #7545e7;
+  outline-offset: 2px;
+}
+
+.practical-info-visit__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 335/237;
+  object-fit: contain;
+  transition: transform ease 300ms;
+}
+.practical-info-visit__item--photo:hover .practical-info-visit__photo {
+  transform: scale(1.02);
+}
+
+.practical-info-visit__zoom {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #7545e7;
+  color: #fff;
+  transition: background-color ease 300ms;
+}
+.practical-info-visit__item--photo:hover .practical-info-visit__zoom {
+  background-color: #0f0d3a;
+}
+
+.photo-lightbox {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: clamp(56px, 6.7796610169vw, 80px) clamp(12px, 4.0677966102vw, 48px);
+  border: 0;
+  background: transparent;
+  cursor: zoom-out;
+}
+.photo-lightbox[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.photo-lightbox::backdrop {
+  background-color: rgba(0, 0, 0, 0.85);
+}
+.photo-lightbox__img {
+  display: block;
+  max-width: min(100%, 1400px);
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  border-radius: 8px;
+  background-color: #fff;
+  cursor: default;
+}
+.photo-lightbox__close {
+  position: absolute;
+  top: clamp(12px, 2.0338983051vw, 24px);
+  right: clamp(12px, 2.0338983051vw, 24px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color ease 300ms;
+}
+.photo-lightbox__close:hover {
+  background-color: #7545e7;
+}
+
 @media only screen and (max-width: 1024px) {
   .hero-programme .btn-row {
     flex-direction: column;

@@ -417,6 +417,33 @@
                             "allow_in_bindings": 0,
                             "preview_size": "medium",
                             "parent_repeater": "field_38341d758d602"
+                        },
+                        {
+                            "key": "field_vp7c2e91a4d58",
+                            "label": "Photo (instead of text, opens larger on click)",
+                            "name": "photo",
+                            "aria-label": "",
+                            "type": "image",
+                            "instructions": "If set, the card shows only this photo (e.g. the access map); clicking it opens it larger.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "id",
+                            "library": "all",
+                            "min_width": "",
+                            "min_height": "",
+                            "min_size": "",
+                            "max_width": "",
+                            "max_height": "",
+                            "max_size": "",
+                            "mime_types": "",
+                            "allow_in_bindings": 0,
+                            "preview_size": "medium",
+                            "parent_repeater": "field_38341d758d602"
                         }
                     ]
                 },
@@ -525,5 +552,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1796205944
+    "modified": 1796650332
 }

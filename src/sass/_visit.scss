@@ -143,3 +143,115 @@
     }
   }
 }
+
+// Photo card (3rd card, Figma: access map inset 16/8 inside the white card), opens in the lightbox
+.practical-info-visit__item--photo {
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  border: 0;
+  font: inherit;
+  cursor: zoom-in;
+
+  @include view(md-max) {
+    flex-direction: column;
+  }
+
+  @include view(xxl) {
+    padding: cross-media(8px, 3840px, calc(8px * $xxl-scale)) cross-media(16px, 3840px, calc(16px * $xxl-scale));
+  }
+
+  &:focus-visible {
+    outline: 2px solid $secondary;
+    outline-offset: 2px;
+  }
+}
+
+.practical-info-visit__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 335 / 237;
+  object-fit: contain;
+  transition: transform ease 300ms;
+
+  .practical-info-visit__item--photo:hover & {
+    transform: scale(1.02);
+  }
+}
+
+.practical-info-visit__zoom {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: $secondary;
+  color: $white;
+  transition: background-color ease 300ms;
+
+  .practical-info-visit__item--photo:hover & {
+    background-color: $ink;
+  }
+}
+
+// Single-image lightbox (native <dialog>)
+.photo-lightbox {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: cross-media(56px, $box, 80px) cross-media(12px, $box, 48px);
+  border: 0;
+  background: transparent;
+  cursor: zoom-out;
+
+  &[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &::backdrop {
+    background-color: rgba($black, 0.85);
+  }
+
+  &__img {
+    display: block;
+    max-width: min(100%, 1400px);
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    border-radius: 8px;
+    background-color: $white;
+    cursor: default;
+  }
+
+  &__close {
+    position: absolute;
+    top: cross-media(12px, $box, 24px);
+    right: cross-media(12px, $box, 24px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: rgba($white, 0.12);
+    color: $white;
+    cursor: pointer;
+    transition: background-color ease 300ms;
+
+    &:hover {
+      background-color: $secondary;
+    }
+  }
+}

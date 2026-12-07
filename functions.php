@@ -114,6 +114,11 @@ function load_js()
   elseif (is_page_template('contact.php')) {
     wp_enqueue_script('contact', get_template_directory_uri() . '/dist/contact.bundle.js', array(), filemtime(get_template_directory() . '/dist/contact.bundle.js'), true);
   }
+
+  // Visit
+  elseif (is_page_template('visit.php')) {
+    wp_enqueue_script('visit', get_template_directory_uri() . '/dist/visit.bundle.js', array(), filemtime(get_template_directory() . '/dist/visit.bundle.js'), true);
+  }
 }
 add_action('wp_enqueue_scripts', 'load_js');
 
