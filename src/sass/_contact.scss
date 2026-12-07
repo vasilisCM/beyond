@@ -6,7 +6,8 @@
   padding-bottom: cross-media(32px, $box, 96px);
 
   @include view(xxl) {
-    min-height: cross-media(460px, 3840px, calc(460px * $xxl-scale));
+    // 2K/4K: keep the design ratio (1920 × 460) so the image is never cropped more than in Figma (the prism stays whole)
+    min-height: calc(100vw * 460 / 1920);
     padding-top: cross-media(130px, 3840px, calc(130px * $xxl-scale));
     padding-bottom: cross-media(96px, 3840px, calc(96px * $xxl-scale));
   }
