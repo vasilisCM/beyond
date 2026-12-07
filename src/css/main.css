@@ -3600,6 +3600,190 @@ h2,
   background-color: #7545e7;
 }
 
+.access-visit {
+  padding-top: clamp(4px, 0.8474576271vw, 10px);
+}
+@media only screen and (min-width: 1921px) {
+  .access-visit {
+    padding-top: clamp(10px, 0.3385416667vw, 13px);
+  }
+}
+.access-visit__panel {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 3.3898305085vw, 40px);
+  padding-block: clamp(48px, 6.7796610169vw, 80px);
+}
+@media only screen and (min-width: 1921px) {
+  .access-visit__panel {
+    gap: clamp(40px, 1.3541666667vw, 52px);
+    padding-block: clamp(80px, 2.7083333333vw, 104px);
+  }
+}
+.access-visit__heading {
+  margin: 0;
+}
+.access-visit__tabs {
+  display: grid;
+  grid-template-columns: minmax(0, 440fr) minmax(0, 620fr);
+  grid-auto-flow: row;
+  column-gap: clamp(40px, 6.7796610169vw, 80px);
+  align-items: start;
+}
+@media only screen and (max-width: 1024px) {
+  .access-visit__tabs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media only screen and (min-width: 1921px) {
+  .access-visit__tabs {
+    column-gap: clamp(80px, 2.7083333333vw, 104px);
+  }
+}
+.access-visit__tab {
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: clamp(64px, 6.1016949153vw, 72px);
+  padding: 12px 24px;
+  border: 0;
+  border-bottom: 1px solid rgba(15, 13, 58, 0.2);
+  border-radius: 0;
+  background-color: transparent;
+  color: #0f0d3a;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color ease 300ms, color ease 300ms, border-radius ease 300ms;
+}
+.access-visit__tab:hover {
+  color: #7545e7;
+}
+.access-visit__tab:focus-visible {
+  outline: 2px solid #7545e7;
+  outline-offset: 2px;
+}
+.access-visit__tab.is-active {
+  border-bottom-color: transparent;
+  border-radius: 14px;
+  background-color: #fff;
+  color: #7545e7;
+}
+@media only screen and (max-width: 1024px) {
+  .access-visit__tab {
+    padding-inline: 16px;
+  }
+  .access-visit__tab.is-active {
+    border-radius: 14px 14px 0 0;
+  }
+}
+@media only screen and (min-width: 1921px) {
+  .access-visit__tab {
+    gap: clamp(16px, 0.5416666667vw, 20.8px);
+    min-height: clamp(72px, 2.4375vw, 93.6px);
+    padding-inline: clamp(24px, 0.8125vw, 31.2px);
+  }
+}
+.access-visit__icon {
+  flex-shrink: 0;
+  width: clamp(22px, 2.0338983051vw, 24px);
+  height: auto;
+}
+@media only screen and (min-width: 1921px) {
+  .access-visit__icon {
+    width: clamp(24px, 0.8125vw, 31.2px);
+  }
+}
+.access-visit__label {
+  flex: 1;
+}
+.access-visit__arrow {
+  flex-shrink: 0;
+  width: clamp(18px, 1.6949152542vw, 20px);
+  height: auto;
+  transition: transform ease 300ms;
+}
+@media only screen and (max-width: 1024px) {
+  .access-visit__tab.is-active .access-visit__arrow {
+    transform: rotate(-90deg);
+  }
+}
+@media only screen and (min-width: 1921px) {
+  .access-visit__arrow {
+    width: clamp(20px, 0.6770833333vw, 26px);
+  }
+}
+.access-visit__content {
+  display: none;
+  grid-column: 2;
+  grid-row: 1/span var(--access-rows, 6);
+  flex-direction: column;
+  gap: clamp(12px, 2.0338983051vw, 24px);
+  padding-top: 20px;
+}
+.access-visit__content.is-active {
+  display: flex;
+}
+@media only screen and (max-width: 1024px) {
+  .access-visit__content {
+    grid-column: 1;
+    grid-row: auto;
+    padding: 0 16px 24px;
+    border-radius: 0 0 14px 14px;
+    background-color: #fff;
+  }
+  .access-visit__content .access-visit__title {
+    display: none;
+  }
+}
+@media only screen and (min-width: 1921px) {
+  .access-visit__content {
+    gap: clamp(24px, 0.8125vw, 31.2px);
+    padding-top: clamp(20px, 0.6770833333vw, 26px);
+  }
+}
+.access-visit__title {
+  margin: 0;
+}
+.access-visit__text {
+  line-height: 1.6;
+}
+.access-visit__text p {
+  margin: 0 0 0.75em;
+}
+.access-visit__text p:last-child {
+  margin-bottom: 0;
+}
+.access-visit__text ul {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.3559322034vw, 16px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.access-visit__text li {
+  position: relative;
+  padding-left: 22px;
+}
+.access-visit__text li:before {
+  content: "";
+  position: absolute;
+  top: 0.65em;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #7545e7;
+}
+@media only screen and (max-width: 1024px) {
+  .access-visit__text {
+    font-size: 16px;
+  }
+}
+
 @media only screen and (max-width: 1024px) {
   .hero-programme .btn-row {
     flex-direction: column;

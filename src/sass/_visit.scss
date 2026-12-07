@@ -255,3 +255,205 @@
     }
   }
 }
+
+// Access (Figma "05 Section · Access"): lavender panel under Practical info.
+// Desktop (≥1025): tabs list (440) left, active content right. Tablet/mobile: accordion (same markup).
+.access-visit {
+  padding-top: cross-media(4px, $box, 10px);
+
+  @include view(xxl) {
+    padding-top: cross-media(10px, 3840px, calc(10px * $xxl-scale));
+  }
+
+  &__panel {
+    display: flex;
+    flex-direction: column;
+    gap: cross-media(24px, $box, 40px);
+    padding-block: cross-media(48px, $box, 80px);
+
+    @include view(xxl) {
+      gap: cross-media(40px, 3840px, calc(40px * $xxl-scale));
+      padding-block: cross-media(80px, 3840px, calc(80px * $xxl-scale));
+    }
+  }
+
+  &__heading {
+    margin: 0;
+  }
+
+  &__tabs {
+    display: grid;
+    grid-template-columns: minmax(0, 440fr) minmax(0, 620fr);
+    grid-auto-flow: row;
+    column-gap: cross-media(40px, $box, 80px);
+    align-items: start;
+
+    @include view(md-max) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    @include view(xxl) {
+      column-gap: cross-media(80px, 3840px, calc(80px * $xxl-scale));
+    }
+  }
+
+  &__tab {
+    grid-column: 1;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    min-height: cross-media(64px, $box, 72px);
+    padding: 12px 24px;
+    border: 0;
+    border-bottom: 1px solid rgba($ink, 0.2);
+    border-radius: 0;
+    background-color: transparent;
+    color: $ink;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      background-color ease 300ms,
+      color ease 300ms,
+      border-radius ease 300ms;
+
+    &:hover {
+      color: $secondary;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $secondary;
+      outline-offset: 2px;
+    }
+
+    &.is-active {
+      border-bottom-color: transparent;
+      border-radius: 14px;
+      background-color: $white;
+      color: $secondary;
+    }
+
+    @include view(md-max) {
+      padding-inline: 16px;
+
+      // open accordion item: white card made of the tab (top) + its content (bottom)
+      &.is-active {
+        border-radius: 14px 14px 0 0;
+      }
+    }
+
+    @include view(xxl) {
+      gap: cross-media(16px, 3840px, calc(16px * $xxl-scale));
+      min-height: cross-media(72px, 3840px, calc(72px * $xxl-scale));
+      padding-inline: cross-media(24px, 3840px, calc(24px * $xxl-scale));
+    }
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    width: cross-media(22px, $box, 24px);
+    height: auto;
+
+    @include view(xxl) {
+      width: cross-media(24px, 3840px, calc(24px * $xxl-scale));
+    }
+  }
+
+  &__label {
+    flex: 1;
+  }
+
+  &__arrow {
+    flex-shrink: 0;
+    width: cross-media(18px, $box, 20px);
+    height: auto;
+    transition: transform ease 300ms;
+
+    @include view(md-max) {
+      .access-visit__tab.is-active & {
+        transform: rotate(-90deg);
+      }
+    }
+
+    @include view(xxl) {
+      width: cross-media(20px, 3840px, calc(20px * $xxl-scale));
+    }
+  }
+
+  &__content {
+    display: none;
+    grid-column: 2;
+    grid-row: 1 / span var(--access-rows, 6);
+    flex-direction: column;
+    gap: cross-media(12px, $box, 24px);
+    padding-top: 20px;
+
+    &.is-active {
+      display: flex;
+    }
+
+    @include view(md-max) {
+      grid-column: 1;
+      grid-row: auto;
+      padding: 0 16px 24px;
+      border-radius: 0 0 14px 14px;
+      background-color: $white;
+
+      // the title is already on the accordion button
+      .access-visit__title {
+        display: none;
+      }
+    }
+
+    @include view(xxl) {
+      gap: cross-media(24px, 3840px, calc(24px * $xxl-scale));
+      padding-top: cross-media(20px, 3840px, calc(20px * $xxl-scale));
+    }
+  }
+
+  &__title {
+    margin: 0;
+  }
+
+  &__text {
+    line-height: 1.6;
+
+    & p {
+      margin: 0 0 0.75em;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    & ul {
+      display: flex;
+      flex-direction: column;
+      gap: cross-media(10px, $box, 16px);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    & li {
+      position: relative;
+      padding-left: 22px;
+
+      &:before {
+        content: "";
+        position: absolute;
+        top: 0.65em;
+        left: 0;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: $secondary;
+      }
+    }
+
+    @include view(md-max) {
+      font-size: 16px;
+    }
+  }
+}

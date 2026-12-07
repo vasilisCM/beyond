@@ -1,3 +1,5 @@
+import accessTabs from "../logic/accessTabs";
+
 // Visit page: photo cards (e.g. the access map) open larger in a native <dialog> lightbox
 
 function visit() {
@@ -32,4 +34,7 @@ function visit() {
   });
 }
 
-document.addEventListener("DOMContentLoaded", visit);
+document.addEventListener("DOMContentLoaded", () => {
+  visit();
+  accessTabs();
+});
