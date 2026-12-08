@@ -1,0 +1,7 @@
+# Block public access to internal project files (docs, configs, ACF JSON, source maps).
+# The site only needs PHP templates, compiled CSS/JS and assets.
+<FilesMatch "\.(md|json|map|lock|scss|log|yml|yaml)$|^webpack\.config\.js$">
+  Require all denied
+</FilesMatch>
+
+RedirectMatch 403 ^/wp-content/themes/[^/]+/(assets/data|acf-json|node_modules|src/sass|src/js|ftp-watcher)(/|$)

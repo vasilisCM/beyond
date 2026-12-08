@@ -146,3 +146,14 @@ Link για Figma MCP: `https://www.figma.com/design/bC2o6eJuE1L3iHozaytmXz/?nod
 - 05/12/2026: νέες εικόνες από τους designers (5694×3500, Media Library 399–404) κόπηκαν με το crop του Figma → WebP 2560 px: About 405, Solution Providers & Programme 406, Hosted Buyers 407, Catalogue 408, Visit 409, Contact 410 (το «about.jpg» χωρίς γραφικό πήγε στη Contact, το «AI.jpg» στο About, όπως στο Figma). Οι 387–392 διαγράφηκαν.
 - ⚠️ Ο server κλείνει προσωρινά τις θύρες 80/443 για την IP του γραφείου μετά από σειρά ανεβασμάτων (ανοίγει ξανά μόνος του σε λίγα λεπτά). Δεν εμφανίζεται στο Fail2Ban του Plesk — μάλλον firewall/ModSecurity του hosting.
 - 07/12/2026: νέες εικόνες στο Figma (4096×2518) → WebP 2560 px με το crop του Figma (v3): About & Programme 411 (το Programme παίρνει πλέον την εικόνα του About, όπως στο Figma), Solution Providers 412, Hosted Buyers 413, Catalogue 414, Visit 415, Contact 416. Οι 405–410 (v2) διαγράφηκαν.
+
+## 7h. Launch στο beyond-expo.gr (08/12/2026)
+- **Deploy:** το Virgo (`.virgo-ftp.json`) ανεβάζει πλέον στο **live** (beyond-expo.gr), όχι στο staging. Στο `ignore` μπήκαν τα `.md`, `assets/data/**`, `src/sass/**`, `src/js/**`, configs και το ίδιο το `.virgo-ftp.json`.
+- **`.htaccess` στο θέμα:** μπλοκάρει από το web τα `.md/.json/.map/.lock/.scss` και τους φακέλους `assets/data`, `acf-json`, `src/sass`, `src/js`, `node_modules`. (Το PHP/ACF τα διαβάζει κανονικά.)
+- **Ninja Forms:** όλα τα email ειδοποίησης (Contact EN/GR 4/5, Newsletter EN/GR 6/7) στέλνονται From `contact@beyond-expo.gr`, όνομα «BEYOND», reply-to = email του χρήστη.
+- **Rank Math:** 14 νέα 301 από παλιά URLs (Wayback) + τα 7 αρχικά. Knowledge Graph = Organization «BEYOND» με social profiles. Sitemap χωρίς posts/categories/authors, author archives off. Τίτλος & meta description σε όλες τις σελίδες EN/GR (Home με δικό του τίτλο). Site title = «BEYOND».
+- **WPML:** ενεργό το hreflang στο head (URLs and SEO → SEO Options).
+- **Καθαρισμός:** «Sample Page» και «Hello world» → πρόχειρα (κάνουν 301 στην αρχική).
+- **WP Rocket:** minify CSS/JS, defer JS, delay JS (εξαιρούνται: θέμα `dist/`, Vimeo, Complianz, jQuery/Backbone/Ninja Forms), Remove Unused CSS με safelist (`.is-*`, BEM `--`/`__`, `.nf-*`, `.cmplz-*`, lightbox, lang switcher), lazyload εικόνων/iframes/YouTube (εκτός Vimeo, logo, hero), image dimensions, Google Fonts τοπικά + preload, preload cache, εβδομαδιαίο DB cleanup (spam, auto drafts, optimize tables — όχι revisions). Δοκιμασμένα: video hero, cookie banner, Access tabs, lightbox, φόρμες.
+- **Site Kit:** GA4 snippet **off** (το GA4 G-3DTY2F08CP φορτώνει μόνο από το GTM). Search Console/PageSpeed ενεργά.
+- ⚠️ Εκκρεμεί: Publish του GTM workspace «BEYOND new site - Complianz consent (publish at launch)» — μέχρι τότε GA4 + Pixel μετράνε και μετά από «Deny».
