@@ -155,5 +155,6 @@ Link για Figma MCP: `https://www.figma.com/design/bC2o6eJuE1L3iHozaytmXz/?nod
 - **WPML:** ενεργό το hreflang στο head (URLs and SEO → SEO Options).
 - **Καθαρισμός:** «Sample Page» και «Hello world» → πρόχειρα (κάνουν 301 στην αρχική).
 - **WP Rocket:** minify CSS/JS, defer JS, delay JS (εξαιρούνται: θέμα `dist/`, Vimeo, Complianz, jQuery/Backbone/Ninja Forms), Remove Unused CSS με safelist (`.is-*`, BEM `--`/`__`, `.nf-*`, `.cmplz-*`, lightbox, lang switcher), lazyload εικόνων/iframes/YouTube (εκτός Vimeo, logo, hero), image dimensions, Google Fonts τοπικά + preload, preload cache, εβδομαδιαίο DB cleanup (spam, auto drafts, optimize tables — όχι revisions). Δοκιμασμένα: video hero, cookie banner, Access tabs, lightbox, φόρμες.
+- **Lenis + WP Rocket:** στο safelist του Remove Unused CSS μπήκαν `.lenis(.*)`, `html.lenis(.*)`, `(.*)data-lenis(.*)`. Στο `_libraries.scss` μπήκε το επίσημο CSS του Lenis, μαζί με `.lenis.lenis-smooth iframe{pointer-events:none}`, ώστε ο χάρτης και το Vimeo να μη «σταματούν» το scroll. Μετά από αλλαγή CSS: WP Rocket → Clear Used CSS.
 - **Site Kit:** GA4 snippet **off** (το GA4 G-3DTY2F08CP φορτώνει μόνο από το GTM). Search Console/PageSpeed ενεργά.
 - GTM workspace «BEYOND new site - Complianz consent» δημοσιεύτηκε 08/12: με Deny ή πριν από επιλογή φορτώνει μόνο το gtm.js (χωρίς GA4/Pixel).
