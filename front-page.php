@@ -44,12 +44,23 @@
       </div>
       <div class="hero-home__controls">
         <button class="hero-home__control hero-home__control--play" type="button" data-hero-play aria-label="<?php esc_attr_e('Pause video', 'boilerplate'); ?>" data-label-play="<?php esc_attr_e('Play video', 'boilerplate'); ?>" data-label-pause="<?php esc_attr_e('Pause video', 'boilerplate'); ?>">
-          <svg class="hero-home__icon hero-home__icon--pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
-          <svg class="hero-home__icon hero-home__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" /></svg>
+          <svg class="hero-home__icon hero-home__icon--pause" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="6" y="5" width="4" height="14" rx="1" />
+            <rect x="14" y="5" width="4" height="14" rx="1" />
+          </svg>
+          <svg class="hero-home__icon hero-home__icon--play" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" />
+          </svg>
         </button>
         <button class="hero-home__control hero-home__control--sound" type="button" data-hero-sound aria-label="<?php esc_attr_e('Turn sound on', 'boilerplate'); ?>" data-label-on="<?php esc_attr_e('Turn sound on', 'boilerplate'); ?>" data-label-off="<?php esc_attr_e('Mute', 'boilerplate'); ?>">
-          <svg class="hero-home__icon hero-home__icon--muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" /><path d="M16 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
-          <svg class="hero-home__icon hero-home__icon--sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" /><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+          <svg class="hero-home__icon hero-home__icon--muted" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />
+            <path d="M16 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <svg class="hero-home__icon hero-home__icon--sound" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
           <span class="hero-home__sound-label button bold uppercase"><?php _e('Sound on', 'boilerplate'); ?></span>
         </button>
       </div>
@@ -215,7 +226,7 @@
           <div class="text-ml"><?php echo $card_text; ?></div>
           <?php if ($card_button['label']) { ?><a class="btn btn--accent" <?php cta_attrs($card_button['link']); ?>><?php echo $card_button['label']; ?></a><?php } ?>
         </div>
-        <div class="registration-home__col">
+        <div class="registration-home__col hidden">
           <div class="heading extrabold accent"><?php echo $card_2_heading; ?></div>
           <div class="text-ml"><?php echo $card_2_text; ?></div>
           <!-- Each store: QR on top, its store badge right under it (QR hidden on mobile, badge stays) -->
