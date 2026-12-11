@@ -278,6 +278,11 @@
       grid-template-columns: repeat(3, 1fr);
     }
 
+    // Small phones: 2 columns so the tiles don't overflow the screen
+    @include view(xs) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     & .tile {
       aspect-ratio: 145 / 143;
 

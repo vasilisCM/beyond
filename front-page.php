@@ -204,7 +204,7 @@
   </section>
 
   <!-- Registration -->
-  <section class="last-section registration-home">
+  <section class="last-section registration-home hidden">
     <?php
     $registration = get_field('registration__home');
     $card = $registration['card'];

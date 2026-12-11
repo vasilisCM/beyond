@@ -1849,6 +1849,7 @@ body:has(.hamburger--pressed) .header .header__countdown .accent {
 
 .back-to-top {
   position: fixed;
+  z-index: 98;
   bottom: 0;
   right: 0;
   margin: clamp(24px, 4.0677966102vw, 48px);
@@ -1856,8 +1857,9 @@ body:has(.hamburger--pressed) .header .header__countdown .accent {
   background-color: #f8f800;
   color: #080360;
   opacity: 0;
+  visibility: hidden;
   transform: rotate(-90deg);
-  transition: opacity ease 0.2s;
+  transition: opacity ease 0.2s, visibility ease 0.2s;
   cursor: pointer;
 }
 .back-to-top--visible {
@@ -2460,6 +2462,11 @@ h2,
 @media only screen and (max-width: 1024px) {
   .objectives-home__industries {
     grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media only screen and (max-width: 640px) {
+  .objectives-home__industries {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 .objectives-home__industries .tile {

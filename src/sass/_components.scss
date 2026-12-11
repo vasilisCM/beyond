@@ -157,6 +157,8 @@
 // Back to Top
 .back-to-top {
   position: fixed;
+  // Above all page content, below the menu (.main-menu 99, .header 100)
+  z-index: 98;
   bottom: 0;
   right: 0;
   margin: cross-media(24px, $box, 48px);
@@ -164,8 +166,11 @@
   background-color: $accent;
   color: #080360; // arrow colour (design)
   opacity: 0;
+  visibility: hidden; // not clickable while invisible
   transform: rotate(-90deg);
-  transition: opacity ease 0.2s;
+  transition:
+    opacity ease 0.2s,
+    visibility ease 0.2s;
   cursor: pointer;
 
   &--visible {
