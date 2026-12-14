@@ -1535,8 +1535,31 @@ body:has(.hamburger--pressed) .header .header__countdown .accent {
 .footer__partner:first-child img {
   width: clamp(227px, 24.0677966102vw, 284px);
 }
-.footer__partner:last-child img {
-  width: clamp(340px, 44.8305084746vw, 529px);
+.footer__logos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(20px, 3.3898305085vw, 40px);
+}
+.footer__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s ease;
+}
+.footer__logo[href]:hover {
+  opacity: 0.75;
+}
+.footer__logo img {
+  display: block;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.footer__logos .footer__logo img {
+  max-width: clamp(96px, 13.8983050847vw, 164px);
+  max-height: clamp(40px, 4.4915254237vw, 53px);
 }
 .footer__co-organisers {
   padding-block: clamp(24px, 2.3728813559vw, 28px);
@@ -1552,9 +1575,37 @@ body:has(.hamburger--pressed) .header .header__countdown .accent {
   align-items: center;
   gap: clamp(20px, 1.8644067797vw, 22px);
 }
-.footer__co-organisers-container img {
-  width: 100%;
-  max-width: 1137px;
+.footer__co-organisers-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(24px, 2.0338983051vw, 24px) clamp(24px, 4.0677966102vw, 48px);
+}
+.footer__co-organisers-list .footer__logo img {
+  max-width: clamp(120px, 13.9830508475vw, 165px);
+  max-height: clamp(64px, 8.4745762712vw, 100px);
+  mix-blend-mode: multiply;
+}
+@media only screen and (max-width: 640px) {
+  .footer__co-organisers-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
+    width: 100%;
+  }
+  .footer__co-organisers-list .footer__logo {
+    min-height: 80px;
+  }
+  .footer__co-organisers-list .footer__logo img {
+    max-width: 100%;
+    max-height: 80px;
+  }
+  .footer__co-organisers-list .footer__logo:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+    justify-self: center;
+    width: 50%;
+  }
 }
 
 .lang-switcher {

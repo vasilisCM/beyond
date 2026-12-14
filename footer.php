@@ -3,6 +3,24 @@ $newsletter_text = get_field('newsletter_text', 'option');
 $newsletter_form = get_field('newsletter_form', 'option');
 $contacts = get_field('contacts', 'option');
 $sponsor = get_field('sponsor', 'option');
+$organisers = get_field('organisers', 'option');
+$co_organisers = get_field('co_organisers', 'option');
+
+// Footer logo: <a> when the row has a link, otherwise a plain <img>
+if (!function_exists('footer_logo')) {
+  function footer_logo($row)
+  {
+    if (empty($row['image']['url'])) return;
+    $link = $row['link'];
+    $alt = !empty($link['title']) ? $link['title'] : $row['image']['alt'];
+    $img = '<img src="' . esc_url($row['image']['url']) . '" alt="' . esc_attr($alt) . '" width="' . absint($row['image']['width']) . '" height="' . absint($row['image']['height']) . '" loading="lazy">';
+    if (!empty($link['url'])) {
+      echo '<a class="footer__logo" href="' . esc_url($link['url']) . '" target="_blank" rel="noopener">' . $img . '</a>';
+    } else {
+      echo '<span class="footer__logo">' . $img . '</span>';
+    }
+  }
+}
 $img = get_template_directory_uri() . '/assets/img';
 ?>
 <footer class="footer">
@@ -58,22 +76,40 @@ $img = get_template_directory_uri() . '/assets/img';
         <span class="button extrabold"><?php _e('Location', 'boilerplate'); ?></span>
         <img src="<?php echo $img; ?>/metropolitan.svg" alt="Metropolitan Expo">
       </div>
-      <div class="footer__partner">
-        <span class="button extrabold"><?php _e('Organised by', 'boilerplate'); ?></span>
-        <img src="<?php echo $img; ?>/organisers.png" alt="BE BEST, HELEXPO, Industry Disruptors">
-      </div>
+      <?php if ($organisers) { ?>
+        <div class="footer__partner footer__partner--organisers">
+          <span class="button extrabold"><?php _e('Organised by', 'boilerplate'); ?></span>
+          <div class="footer__logos">
+            <?php foreach ($organisers as $row) footer_logo($row); ?>
+          </div>
+        </div>
+      <?php } else { ?>
+        <div class="footer__partner">
+          <span class="button extrabold"><?php _e('Organised by', 'boilerplate'); ?></span>
+          <img src="<?php echo $img; ?>/organisers.png" alt="BE BEST, HELEXPO, Industry Disruptors" style="width:min(100%,529px)">
+        </div>
+      <?php } ?>
     </div>
   </div>
 
   <!-- Co-organisers -->
-  <div class="footer__co-organisers white-bg">
-    <div class="boxed centered footer__co-organisers-container text-center">
-      <div class="button extrabold uppercase black"><?php _e('Co-organised by / Under the auspices of', 'boilerplate'); ?></div>
-      <div>
-        <img src="<?php echo $img; ?>/co-organisers.png" alt="">
+  <?php if ($co_organisers) { ?>
+    <div class="footer__co-organisers white-bg">
+      <div class="boxed centered footer__co-organisers-container text-center">
+        <div class="button extrabold uppercase black"><?php _e('Co-organised by / Under the auspices of', 'boilerplate'); ?></div>
+        <div class="footer__co-organisers-list">
+          <?php foreach ($co_organisers as $row) footer_logo($row); ?>
+        </div>
       </div>
     </div>
-  </div>
+  <?php } else { ?>
+    <div class="footer__co-organisers white-bg">
+      <div class="boxed centered footer__co-organisers-container text-center">
+        <div class="button extrabold uppercase black"><?php _e('Co-organised by / Under the auspices of', 'boilerplate'); ?></div>
+        <img src="<?php echo $img; ?>/co-organisers.png" alt="" style="width:100%;max-width:1137px">
+      </div>
+    </div>
+  <?php } ?>
 
   <!-- Footer bottom: copyright + legal links (Global → Footer bottom) -->
   <?php $footer_bottom = get_field('footer_bottom', 'option'); ?>
