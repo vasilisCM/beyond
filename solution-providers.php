@@ -75,7 +75,7 @@
         <?php if ($list) { ?>
           <div class="documents-solution-providers__list">
             <?php foreach ($list as $item) { ?>
-              <a class="documents-solution-providers__card white-bg"<?php if ($item['text']) { ?> href="<?php echo $item['text']; ?>" target="_blank" rel="noopener"<?php } ?>>
+              <a class="documents-solution-providers__card white-bg" <?php cta_attrs($item['link']); ?>>
                 <span class="text-ml bold ink documents-solution-providers__title"><?php echo $item['item']; ?></span>
                 <span class="button bold uppercase secondary eyebrow documents-solution-providers__label">PDF ↓</span>
               </a>
