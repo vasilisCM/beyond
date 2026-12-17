@@ -2507,12 +2507,12 @@ h2,
 }
 .objectives-home__industries {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: clamp(10px, 1.6949152542vw, 20px);
 }
 @media only screen and (max-width: 1024px) {
   .objectives-home__industries {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 @media only screen and (max-width: 640px) {
@@ -2522,6 +2522,8 @@ h2,
 }
 .objectives-home__industries .tile {
   aspect-ratio: 145/143;
+  hyphens: auto;
+  overflow-wrap: anywhere;
 }
 @media only screen and (max-width: 1024px) {
   .objectives-home__industries .tile {

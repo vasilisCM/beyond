@@ -271,11 +271,12 @@
 
   &__industries {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    // minmax(0, 1fr): a long single word (e.g. GR "Αγροδιατροφή") must not widen its column past the grid
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: cross-media(10px, $box, 20px);
 
     @include view(md-max) {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     // Small phones: 2 columns so the tiles don't overflow the screen
@@ -285,6 +286,8 @@
 
     & .tile {
       aspect-ratio: 145 / 143;
+      hyphens: auto; // uses the page language (el/en) to hyphenate long words
+      overflow-wrap: anywhere; // fallback where the browser has no hyphenation dictionary
 
       @include view(md-max) {
         aspect-ratio: 110 / 88;
