@@ -48,7 +48,7 @@
               <?php foreach ($list as $item) { ?>
                 <div class="contact-contact__item">
                   <div class="button regular ink"><?php echo $item['item']; ?></div>
-                  <a class="text bold secondary" href="mailto:<?php echo antispambot($item['text']); ?>"><?php echo antispambot($item['text']); ?></a>
+                  <a class="text bold primary" href="mailto:<?php echo antispambot($item['text']); ?>"><?php echo antispambot($item['text']); ?></a>
                 </div>
               <?php } ?>
             </div>
