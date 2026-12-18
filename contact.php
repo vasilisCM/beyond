@@ -55,7 +55,7 @@
           <?php } ?>
 
           <div class="contact-contact__location">
-            <div class="eyebrow bold uppercase button secondary"><?php echo $text_2; ?></div>
+            <div class="eyebrow bold uppercase button ink"><?php echo $text_2; ?></div>
             <div class="text ink"><?php echo $text_3; ?></div>
             <?php if ($button['label']) { ?><a class="text bold primary contact-contact__directions" <?php cta_attrs($button['link']); ?>><?php echo $button['label']; ?></a><?php } ?>
           </div>
